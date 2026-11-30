@@ -22,10 +22,10 @@ FONTS = """
 @font-face { font-family: 'Lufga'; src: url('assets/fonts/lufga-alt-500.woff2') format('woff2'); font-weight: 500; }
 @font-face { font-family: 'Lufga'; src: url('assets/fonts/lufga-alt-700.woff2') format('woff2'); font-weight: 700; }
 """
-# Zona livre: entre o queixo (~y 900) e o CC que já vem no vídeo (~y 1370–1470).
+# Zona dos textos: uns 3 cm abaixo do queixo (y 1250–1510). O vídeo não tem mais CC.
 CSS = FONTS + f"""
 #root {{ position: absolute; inset: 0; }}
-.zone {{ position: absolute; left: 80px; right: 80px; top: 960px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }}
+.zone {{ position: absolute; left: 80px; right: 80px; top: 1250px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }}
 .sub {{ font-family: 'Lufga'; font-weight: 500; color: {CREME}; font-size: 40px; letter-spacing: .02em;
         text-shadow: 0 2px 6px rgba(0,0,0,.8); }}
 .big {{ font-family: 'Cakelan'; font-weight: 600; color: #fff; font-size: 76px; line-height: 1.0; text-transform: uppercase;
@@ -65,16 +65,17 @@ def scene(sid, dur, body, js):
 # (id, início, fim, corpo, js, sons)  — âncora + ~0,4 s; tempos do js são locais
 S = [
     # brasileiro 0.90 → 1.3 ; Espanha 1.76 → 2.2 ; aluguel 3.70 → 4.1 ; piso 5.54 → 5.9 ; buscar 8.20 → 8.6
-    ("hook", 1.3, 10.9, """    <div id="hook-out" class="zone">
+    ("hook", 1.3, 4.0, """    <div id="hook-out" class="zone">
       <div id="hook-s" class="sub">se você é brasileiro</div>
       <div id="hook-t" class="big">e mora na <span class="ul gold">Espanha<span id="hook-l" class="line"></span></span></div>
-      <div class="list" style="margin-top:14px">
-        <div id="hook-1" class="item"><span class="sq"></span>Cansado de pagar aluguel</div>
-        <div id="hook-2" class="item"><span class="sq"></span>De compartilhar piso</div>
-        <div id="hook-3" class="item"><span class="sq"></span>De buscar aluguel</div>
+    </div>""", 'IN("#hook-s", 0); POP("#hook-t", 0.9); DRAW("#hook-l", 1.3);', [(0.9, "whoosh-short")]),
+    ("dor", 4.1, 10.9, """    <div id="dor-out" class="zone">
+      <div class="list">
+        <div id="dor-1" class="item"><span class="sq"></span>Cansado de pagar aluguel</div>
+        <div id="dor-2" class="item"><span class="sq"></span>De compartilhar piso</div>
+        <div id="dor-3" class="item"><span class="sq"></span>De buscar aluguel</div>
       </div>
-    </div>""", 'IN("#hook-s", 0); POP("#hook-t", 0.9); DRAW("#hook-l", 1.3); SL("#hook-1", 2.8); SL("#hook-2", 4.6); SL("#hook-3", 7.3);',
-     [(0.9, "whoosh-short")]),
+    </div>""", 'SL("#dor-1", 0); SL("#dor-2", 1.8); SL("#dor-3", 4.5);', []),
     # mensagem 11.20 → 11.6
     ("msg", 11.6, 14.2, """    <div id="msg-out" class="zone"><div id="msg-t" class="big">Essa mensagem<br>é para <span class="gold">você</span></div></div>""",
      'POP("#msg-t", 0);', []),
