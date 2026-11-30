@@ -25,7 +25,7 @@ FONTS = """
 # Zona dos textos: uns 3 cm abaixo do queixo (y 1250–1510). O vídeo não tem mais CC.
 CSS = FONTS + f"""
 #root {{ position: absolute; inset: 0; }}
-.zone {{ position: absolute; left: 80px; right: 80px; top: 1250px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }}
+.zone {{ position: absolute; left: 80px; right: 80px; top: 1260px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }}
 .sub {{ font-family: 'Lufga'; font-weight: 500; color: {CREME}; font-size: 40px; letter-spacing: .02em;
         text-shadow: 0 2px 6px rgba(0,0,0,.8); }}
 .big {{ font-family: 'Cakelan'; font-weight: 600; color: #fff; font-size: 76px; line-height: 1.0; text-transform: uppercase;
