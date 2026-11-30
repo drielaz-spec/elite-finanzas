@@ -17,7 +17,7 @@ FONTS = """
 """
 CSS = FONTS + """
 #root { position: absolute; inset: 0; }
-.top { position: absolute; left: 80px; right: 80px; top: 250px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.top { position: absolute; left: 80px; right: 80px; top: 1090px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
 .serif { font-family: 'Instrument Serif'; color: #fff; font-size: 74px; line-height: 1.0; text-shadow: 0 2px 4px rgba(0,0,0,.7), 0 0 18px rgba(0,0,0,.45); }
 .tipo { font-family: 'Courier Prime'; font-weight: 700; font-style: italic; color: #fff; font-size: 40px;
         text-shadow: 0 2px 4px rgba(0,0,0,.95), 0 0 16px rgba(0,0,0,.75); }
@@ -65,8 +65,8 @@ S = [
      '    POP("#quem-t", 0);'),
     # âncoras: residência 30.46 → 30.9 ; trabalho 34.54 → 35.0 ; dívidas 36.60 → 37.0 ; principal 41.44 → 41.9
     ("lista", 30.9, 52.3, """    <div id="lista-out">
-      <div class="top"><div id="lista-h" class="cur" style="font-size:52px">✅ Requisito principal<br>para pedir hipoteca</div></div>
-      <div class="list" style="position:absolute; left:120px; right:80px; top:1190px">
+      <div class="top"><div id="lista-h" class="cur" style="font-size:46px">✅ Requisito principal para pedir hipoteca</div></div>
+      <div class="list" style="position:absolute; left:120px; right:80px; top:1245px">
         <div id="lista-1" class="li">1. Residência legal na Espanha</div>
         <div id="lista-2" class="li">2. Trabalho estável</div>
         <div id="lista-3" class="li">3. Sem dívidas muito altas</div>
@@ -104,7 +104,7 @@ for i, (t, s, e) in enumerate(words):
 open("compositions/palavras.html", "w").write(f"""<template>
   <style>{FONTS}
     #root {{ position: absolute; inset: 0; }}
-    .pw {{ position: absolute; left: 660px; width: 340px; top: 1060px; text-align: center; font-family: 'Instrument Serif';
+    .pw {{ position: absolute; left: 80px; right: 80px; top: 1440px; text-align: center; font-family: 'Instrument Serif';
            font-size: 52px; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,.8), 0 0 12px rgba(0,0,0,.5); opacity: 0; visibility: hidden; }}
   </style>
   <div id="root" data-composition-id="palavras" data-width="{W}" data-height="{H}">
@@ -140,7 +140,6 @@ open("index.html", "w").write(f"""<!doctype html>
         <video id="footage" class="clip" src="{VIDEO}" data-start="0" data-duration="{DUR}" data-track-index="0"
                playsinline data-has-audio="true" data-volume="1"></video>
       </div>
-      <div id="scrim" class="clip" data-start="0" data-duration="{DUR}" data-track-index="1" data-layout-ignore></div>
 {chr(10).join(hosts)}
       <div id="palavras" data-composition-id="palavras" data-composition-src="compositions/palavras.html" data-start="0"
            data-duration="{DUR}" data-track-index="3" data-track-kind="captions" data-width="{W}" data-height="{H}" style="z-index:4"></div>
