@@ -1,0 +1,27 @@
+<template>
+  <style>
+@font-face { font-family: 'Cakelan'; src: url('assets/fonts/cakelan-alt.woff2') format('woff2'); font-weight: 600; }
+@font-face { font-family: 'Lufga'; src: url('assets/fonts/lufga-alt-500.woff2') format('woff2'); font-weight: 500; }
+@font-face { font-family: 'Lufga'; src: url('assets/fonts/lufga-alt-700.woff2') format('woff2'); font-weight: 700; }
+
+    #root { position: absolute; inset: 0; }
+
+    .wrap { position: absolute; left: 60px; right: 60px; top: 230px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .p1 { background: #ECCB99; color: #202020; font-family: 'Cakelan'; font-weight: 600; font-size: 54px; line-height: 1.05;
+           padding: 10px 26px 12px; border-radius: 14px; text-align: center; }
+    .p2 { background: #202020; color: #ECCB99; font-family: 'Lufga'; font-weight: 700; font-size: 34px; padding: 8px 22px; border-radius: 12px; }
+
+  </style>
+  <div id="root" data-composition-id="titulo" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div class="wrap">
+      <div id="t1" class="p1">Você consegue comprar casa na Espanha?</div>
+      <div id="t2" class="p2">Os 5 números que você precisa</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#t1", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 0.1);
+    tl.fromTo("#t2", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 0.35);
+    window.__timelines["titulo"] = tl;
+  </script>
+</template>
