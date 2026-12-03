@@ -262,7 +262,7 @@ open("index.html", "w").write(f"""<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="{W}" data-height="{H}">
       <div id="cam">
         <video id="footage" class="clip" src="{VIDEO}" data-start="0" data-duration="{DUR}" data-track-index="0"
-               playsinline data-has-audio="true" data-volume="1"></video>
+               playsinline data-has-audio="true" data-volume="0.75"></video>
       </div>
 {chr(10).join(hosts)}
       <div id="legenda" data-composition-id="legenda" data-composition-src="compositions/legenda.html" data-start="0"
