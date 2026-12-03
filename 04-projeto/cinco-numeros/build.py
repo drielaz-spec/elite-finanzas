@@ -7,7 +7,7 @@ python3 build.py  → index.html + compositions/*.html
 """
 import html, json, os, re
 
-VIDEO, DUR, W, H = "assets/source.mp4", 85.2, 1080, 1920
+VIDEO, DUR, W, H = "assets/source-cut.mp4", 83.9, 1080, 1920
 CREME, OURO, PRETO = "#ECCB99", "#BD9B68", "#202020"
 FONTS = """
 @font-face { font-family: 'Cakelan'; src: url('assets/fonts/cakelan-alt.woff2') format('woff2'); font-weight: 600; }
@@ -34,10 +34,10 @@ def comp(cid, css, body, js):
 
 # ---------- Título fixo ----------
 titulo = comp("titulo", f"""
-    .wrap {{ position: absolute; left: 60px; right: 60px; top: 230px; display: flex; flex-direction: column; align-items: center; gap: 12px; }}
-    .p1 {{ background: {CREME}; color: {PRETO}; font-family: 'Cakelan'; font-weight: 600; font-size: 54px; line-height: 1.05;
+    .wrap {{ position: absolute; left: 80px; right: 180px; top: 1290px; display: flex; flex-direction: column; align-items: center; gap: 8px; }}
+    .p1 {{ background: {CREME}; color: {PRETO}; font-family: 'Cakelan'; font-weight: 600; font-size: 44px; line-height: 1.05;
            padding: 10px 26px 12px; border-radius: 14px; text-align: center; }}
-    .p2 {{ background: {PRETO}; color: {CREME}; font-family: 'Lufga'; font-weight: 700; font-size: 34px; padding: 8px 22px; border-radius: 12px; }}
+    .p2 {{ background: {PRETO}; color: {CREME}; font-family: 'Lufga'; font-weight: 700; font-size: 30px; padding: 6px 20px; border-radius: 12px; }}
 """, """    <div class="wrap">
       <div id="t1" class="p1">Você consegue comprar casa na Espanha?</div>
       <div id="t2" class="p2">Os 5 números que você precisa</div>
@@ -45,30 +45,38 @@ titulo = comp("titulo", f"""
 """    tl.fromTo("#t1", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 0.1);
     tl.fromTo("#t2", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 0.35);""")
 
-# ---------- Painel com a lista (âncora + ~0,4 s; só números falados) ----------
-# (id, texto, entra) — linhas com "+" acrescentam ao final da linha anterior
-L = [
-    ("l1a", "1. Preço × 0,2", 3.9),            # «multiplique por 0,2»
-    ("l1b", "= entrada (20%)", 6.9),           # «entrada de 20%»
-    ("l2", "2. + 10% gastos da compra", 17.6), # «sume mais 10%»
-    ("l3a", "3. 160.000 € · 3% · 30 anos", 44.4),  # «160 mil… a 3% em 30 anos»
-    ("l3b", "→ parcela ≈ 675 €/mês", 46.6),   # «675 euros ao mês»
-    ("l3c", "→ renda ≥ 1.950 €/mês", 51.9),   # «pelo menos 1950 por mês»
-    ("l4", "4. Salário líquido × 0,35", 59.2), # «multiplique… por 0,35»
-    ("l5", "5. Salário líquido × 2", 66.2),    # «multiplique… por 2»
+# ---------- Números grandes em cima da cabeça (um item por vez; só números falados) ----------
+# (n, linha1, entra1, linha2, entra2, [linha2 nova, entra]) — âncora + ~0,4 s no vídeo cortado
+ITENS = [
+    (1, "Preço × 0,2", 4.0, "= entrada de 20%", 6.8, None),
+    (2, "+ 10% de gastos", 17.4, "imposto · cartório · registro", 19.9, None),
+    (3, "160.000 € · 3% · 30 anos", 43.7, "parcela ≈ 675 €/mês", 46.0, ("renda ≥ 1.950 €/mês", 51.3)),
+    (4, "Salário líquido × 0,35", 58.4, "= parcela máxima", 61.0, None),
+    (5, "Salário líquido × 2", 65.2, "= reserva de emergência", 67.4, None),
 ]
-rows = "\n".join(
-    f'      <div id="{i}" class="{"sub" if i[-1] in "bc" else "row"}">{html.escape(t)}</div>' for i, t, _ in L)
+body, js = [], []
+for k, (n, l1, t1, l2, t2, l3) in enumerate(ITENS):
+    fim = ITENS[k + 1][2] - 0.05 if k + 1 < len(ITENS) else DUR - 0.05
+    body.append(f'''    <div id="it{n}" class="it">
+      <div class="nb">Número {n}</div>
+      <div id="it{n}a" class="l1">{html.escape(l1)}</div>
+      <div class="l2wrap"><div id="it{n}b" class="l2">{html.escape(l2)}</div>{f'<div id="it{n}c" class="l2">{html.escape(l3[0])}</div>' if l3 else ''}</div>
+    </div>''')
+    js.append(f'    tl.set("#it{n}", {{ visibility: "visible" }}, {t1 - 0.01}); tl.fromTo("#it{n}", {{ opacity: 0, y: -10 }}, {{ opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }}, {t1});')
+    js.append(f'    tl.fromTo("#it{n}b", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.25 }}, {t2});')
+    if l3:
+        js.append(f'    tl.to("#it{n}b", {{ opacity: 0, duration: 0.15 }}, {l3[1] - 0.15}); tl.fromTo("#it{n}c", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.25 }}, {l3[1]});')
+    js.append(f'    tl.to("#it{n}", {{ opacity: 0, duration: 0.15 }}, {fim - 0.15}); tl.set("#it{n}", {{ visibility: "hidden" }}, {fim});')
 painel = comp("painel", f"""
-    .panel {{ position: absolute; left: 590px; right: 40px; top: 1215px; padding: 14px 20px; border-radius: 16px;
-              background: rgba(32,32,32,.62); border: 2px solid {OURO}; display: flex; flex-direction: column; gap: 3px; }}
-    .row {{ font-family: 'Lufga'; font-weight: 700; color: {CREME}; font-size: 29px; white-space: nowrap; }}
-    .sub {{ font-family: 'Lufga'; font-weight: 500; color: #fff; font-size: 28px; padding-left: 28px; }}
-""", f"""    <div id="pn" class="panel">
-{rows}
-    </div>""",
-    '    tl.fromTo("#pn", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.6);\n' +
-    "\n".join(f'    tl.fromTo("#{i}", {{ opacity: 0, x: -14 }}, {{ opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }}, {t});' for i, t, _ in [(a, c, b) for a, b, c in L]))
+    .it {{ position: absolute; left: 60px; right: 60px; top: 226px; display: flex; flex-direction: column; align-items: center;
+           gap: 6px; text-align: center; visibility: hidden; background: rgba(32,32,32,.62); border-radius: 18px; padding: 14px 18px 16px; }}
+    .nb {{ font-family: 'Lufga'; font-weight: 700; color: {PRETO}; background: {OURO}; font-size: 30px; padding: 2px 16px; border-radius: 10px; }}
+    .l1 {{ font-family: 'Lufga'; font-weight: 700; color: #fff; font-size: 64px; line-height: 1.05;
+           text-shadow: 0 2px 6px rgba(0,0,0,.75), 0 0 18px rgba(0,0,0,.45); }}
+    .l2wrap {{ position: relative; height: 60px; width: 100%; }}
+    .l2 {{ position: absolute; left: 0; right: 0; font-family: 'Lufga'; font-weight: 700; color: {CREME}; font-size: 46px;
+           text-shadow: 0 2px 6px rgba(0,0,0,.85), 0 0 16px rgba(0,0,0,.5); }}
+""", "\n".join(body), "\n".join(js))
 
 # ---------- Legenda curta com palavra-chave dourada ----------
 d = json.load(open("assets/transcript-whisper.json"))
@@ -80,7 +88,9 @@ for t, s, e in Wd:
         M[-1][0] += t; M[-1][2] = e
     else:
         M.append([t, s, e])
-M = [[t.replace("salários", "").strip() or t, s, e] for t, s, e in M]
+for i in range(len(M) - 1):
+    if M[i][0] == "Se" and M[i + 1][0] == "acaso":   # «Cada caso é diferente»
+        M[i][0], M[i + 1][0] = "Cada", "caso"
 groups, cur = [], []
 for i, w in enumerate(M):
     cur.append(w)
@@ -97,8 +107,8 @@ for g, ws in enumerate(groups):
     body.append(f'    <div id="cg{g}" class="cg">{spans}</div>')
     js.append(f'    tl.set("#cg{g}", {{ visibility: "visible", opacity: 1 }}, {st:.3f}); tl.set("#cg{g}", {{ opacity: 0, visibility: "hidden" }}, {en:.3f});')
 legenda = comp("legenda", f"""
-    .cg {{ position: absolute; left: 40px; width: 530px; top: 1300px; text-align: left; line-height: 1.25; opacity: 0; visibility: hidden;
-           font-family: 'Lufga'; font-weight: 700; font-size: 50px; letter-spacing: .01em; color: #fff;
+    .cg {{ position: absolute; left: 80px; right: 180px; top: 1435px; text-align: center; line-height: 1.2; opacity: 0; visibility: hidden;
+           font-family: 'Lufga'; font-weight: 700; font-size: 46px; letter-spacing: .01em; color: #fff;
            text-shadow: 0 2px 4px rgba(0,0,0,.85), 0 0 12px rgba(0,0,0,.5); }}
     .k {{ background: {OURO}; color: {PRETO}; padding: 0 10px; border-radius: 8px; text-shadow: none; }}
 """, "\n".join(body), "\n".join(js))
