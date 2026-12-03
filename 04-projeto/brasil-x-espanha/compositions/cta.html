@@ -1,0 +1,51 @@
+<template>
+  <style>
+@font-face { font-family: 'Cakelan'; src: url('assets/fonts/cakelan-alt.woff2') format('woff2'); font-weight: 600; }
+@font-face { font-family: 'Lufga'; src: url('assets/fonts/lufga-alt-500.woff2') format('woff2'); font-weight: 500; }
+@font-face { font-family: 'Lufga'; src: url('assets/fonts/lufga-alt-700.woff2') format('woff2'); font-weight: 700; }
+
+#root { position: absolute; inset: 0; }
+.zone { position: absolute; left: 70px; right: 180px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.card { width: 100%; background: #FFFBF5; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 34px rgba(0,0,0,.28); }
+.hd { font-family: 'Lufga'; font-weight: 700; font-size: 36px; letter-spacing: .06em; text-transform: uppercase; color: #fff;
+       padding: 10px 22px; text-align: center; }
+.br { background: #987342; } .es { background: #BD9B68; } .nt { background: #202020; color: #ECCB99; }
+.bd { padding: 14px 24px 18px; display: flex; flex-direction: column; gap: 8px; }
+.row { font-family: 'Lufga'; font-weight: 700; color: #202020; font-size: 50px; line-height: 1.1; display: flex; align-items: baseline; gap: 14px; }
+.big { font-family: 'Lufga'; font-weight: 700; color: #202020; font-size: 76px; line-height: 1; text-align: center; }
+.small { font-family: 'Lufga'; font-weight: 500; color: #5a4a36; font-size: 32px; text-align: center; }
+.pill { font-family: 'Lufga'; font-weight: 700; font-size: 32px; padding: 8px 22px; border-radius: 40px; letter-spacing: .04em; }
+.p-dark { background: #202020; color: #ECCB99; } .p-rosa { background: #F9E0E0; color: #202020; } .p-ouro { background: #BD9B68; color: #202020; }
+.title { font-family: 'Cakelan'; font-weight: 600; font-size: 66px; line-height: 1.02; color: #fff; text-align: center; text-transform: uppercase;
+          background: rgba(32,32,32,.82); padding: 14px 26px 16px; border-radius: 18px; }
+.title .g { color: #ECCB99; }
+.cols { display: flex; gap: 14px; width: 100%; }
+.col { flex: 1; }
+.chk { color: #987342; }
+[data-hidden-start] { opacity: 0; }
+.coins { display: flex; flex-direction: column-reverse; align-items: center; gap: 0; height: 120px; justify-content: flex-start; }
+.coin { width: 110px; height: 22px; border-radius: 50%; background: linear-gradient(#ECCB99, #BD9B68); border: 2px solid #987342; margin-top: -6px; }
+</style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="cta-out">
+      <div class="zone" style="top:225px">
+        <div id="ct-1" data-hidden-start class="title" style="font-size:54px">Mora na Espanha e quer<br><span class="g">sair do aluguel?</span></div>
+        <div id="ct-2" data-hidden-start class="pill p-ouro" style="font-size:50px;padding:12px 34px">COMENTA “CASA” 🏠</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const POP = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.86, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "back.out(1.7)" }, t);
+    const IN = (s, t) => tl.fromTo(s, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, t);
+    const FADE = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.25 }, t);
+    const OUT = (s, t) => tl.to(s, { opacity: 0, duration: 0.15 }, t);
+    const COUNT = (sel, to, t, fmt) => { const o = { v: 0 }; const el = document.querySelector(sel);
+      tl.fromTo(o, { v: 0 }, { v: to, duration: 0.9, ease: "power2.out", onUpdate: () => { el.textContent = fmt(o.v); } }, t); };
+    const BRL = (v) => "R$ " + Math.round(v).toLocaleString("pt-BR");
+    const EUR = (v) => Math.round(v).toLocaleString("pt-BR") + " €";
+    POP("#ct-1", 0.3); POP("#ct-2", 6.3);
+    tl.to("#cta-out", { opacity: 0, duration: 0.18, ease: "power2.in" }, 9.60);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>
