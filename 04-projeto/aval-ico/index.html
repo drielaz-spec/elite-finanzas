@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #footage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="63.86" data-width="1080" data-height="1920">
+      <video id="footage" class="clip" src="assets/source.mp4" data-start="0" data-duration="63.86" data-track-index="0"
+             playsinline data-has-audio="true" data-volume="1"></video>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0.4" data-duration="6.0" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="aval" data-composition-id="aval" data-composition-src="compositions/aval.html" data-start="7.7" data-duration="8.2" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="prazo" data-composition-id="prazo" data-composition-src="compositions/prazo.html" data-start="17.1" data-duration="6.2" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="real" data-composition-id="real" data-composition-src="compositions/real.html" data-start="25.4" data-duration="5.4" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="cond" data-composition-id="cond" data-composition-src="compositions/cond.html" data-start="31.3" data-duration="10.9" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="dep" data-composition-id="dep" data-composition-src="compositions/dep.html" data-start="43.6" data-duration="5.9" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="50.7" data-duration="13.16" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <audio id="sfx0" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="3.6" data-duration="0.55" data-track-index="5" data-volume="0.22"></audio>
+      <audio id="sfx1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="7.7" data-duration="0.55" data-track-index="5" data-volume="0.22"></audio>
+      <audio id="sfx2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="31.3" data-duration="0.55" data-track-index="5" data-volume="0.22"></audio>
+      <audio id="sfx3" class="clip" src="assets/sfx/pop.mp3" data-start="57.6" data-duration="0.55" data-track-index="5" data-volume="0.22"></audio>
+      <div id="legenda" data-composition-id="legenda" data-composition-src="compositions/legenda.html" data-start="0" data-duration="63.86" data-track-index="4" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:4"></div>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

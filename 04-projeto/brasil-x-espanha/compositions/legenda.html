@@ -1,0 +1,846 @@
+<template>
+  <style>
+@font-face { font-family: 'Cakelan'; src: url('assets/fonts/cakelan-alt.woff2') format('woff2'); font-weight: 600; }
+@font-face { font-family: 'Lufga'; src: url('assets/fonts/lufga-alt-500.woff2') format('woff2'); font-weight: 500; }
+@font-face { font-family: 'Lufga'; src: url('assets/fonts/lufga-alt-700.woff2') format('woff2'); font-weight: 700; }
+
+    #root { position: absolute; inset: 0; }
+    .w { position: absolute; left: 70px; right: 180px; top: 1428px; text-align: center; opacity: 0; visibility: hidden; }
+    .w span { display: inline-block; font-family: 'Lufga'; font-weight: 700; font-size: 40px; color: #202020; background: rgba(255,251,245,.94);
+               padding: 6px 22px; border-radius: 30px; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  </style>
+  <div id="root" data-composition-id="legenda" data-width="1080" data-height="1920">
+    <div id="w0" class="w"><span>Você</span></div>
+    <div id="w1" class="w"><span>sabe</span></div>
+    <div id="w2" class="w"><span>qual</span></div>
+    <div id="w3" class="w"><span>é</span></div>
+    <div id="w4" class="w"><span>a</span></div>
+    <div id="w5" class="w"><span>diferença</span></div>
+    <div id="w6" class="w"><span>de</span></div>
+    <div id="w7" class="w"><span>financiar</span></div>
+    <div id="w8" class="w"><span>uma</span></div>
+    <div id="w9" class="w"><span>casa</span></div>
+    <div id="w10" class="w"><span>na</span></div>
+    <div id="w11" class="w"><span>Espanha</span></div>
+    <div id="w12" class="w"><span>e</span></div>
+    <div id="w13" class="w"><span>financiar</span></div>
+    <div id="w14" class="w"><span>uma</span></div>
+    <div id="w15" class="w"><span>casa</span></div>
+    <div id="w16" class="w"><span>no</span></div>
+    <div id="w17" class="w"><span>Brasil</span></div>
+    <div id="w18" class="w"><span>E</span></div>
+    <div id="w19" class="w"><span>não</span></div>
+    <div id="w20" class="w"><span>não</span></div>
+    <div id="w21" class="w"><span>estou</span></div>
+    <div id="w22" class="w"><span>falando</span></div>
+    <div id="w23" class="w"><span>dos</span></div>
+    <div id="w24" class="w"><span>preços</span></div>
+    <div id="w25" class="w"><span>dos</span></div>
+    <div id="w26" class="w"><span>imóveis</span></div>
+    <div id="w27" class="w"><span>Estou</span></div>
+    <div id="w28" class="w"><span>falando</span></div>
+    <div id="w29" class="w"><span>dos</span></div>
+    <div id="w30" class="w"><span>juros</span></div>
+    <div id="w31" class="w"><span>que</span></div>
+    <div id="w32" class="w"><span>você</span></div>
+    <div id="w33" class="w"><span>paga</span></div>
+    <div id="w34" class="w"><span>ao</span></div>
+    <div id="w35" class="w"><span>banco</span></div>
+    <div id="w36" class="w"><span>E</span></div>
+    <div id="w37" class="w"><span>a</span></div>
+    <div id="w38" class="w"><span>diferença</span></div>
+    <div id="w39" class="w"><span>aqui</span></div>
+    <div id="w40" class="w"><span>é</span></div>
+    <div id="w41" class="w"><span>enorme</span></div>
+    <div id="w42" class="w"><span>Fica</span></div>
+    <div id="w43" class="w"><span>até</span></div>
+    <div id="w44" class="w"><span>o</span></div>
+    <div id="w45" class="w"><span>final</span></div>
+    <div id="w46" class="w"><span>que</span></div>
+    <div id="w47" class="w"><span>eu</span></div>
+    <div id="w48" class="w"><span>vou</span></div>
+    <div id="w49" class="w"><span>te</span></div>
+    <div id="w50" class="w"><span>mostrar</span></div>
+    <div id="w51" class="w"><span>Vamos</span></div>
+    <div id="w52" class="w"><span>fazer</span></div>
+    <div id="w53" class="w"><span>uma</span></div>
+    <div id="w54" class="w"><span>simulação</span></div>
+    <div id="w55" class="w"><span>de</span></div>
+    <div id="w56" class="w"><span>um</span></div>
+    <div id="w57" class="w"><span>financiamento</span></div>
+    <div id="w58" class="w"><span>de</span></div>
+    <div id="w59" class="w"><span>100</span></div>
+    <div id="w60" class="w"><span>mil</span></div>
+    <div id="w61" class="w"><span>reais</span></div>
+    <div id="w62" class="w"><span>no</span></div>
+    <div id="w63" class="w"><span>Brasil</span></div>
+    <div id="w64" class="w"><span>e</span></div>
+    <div id="w65" class="w"><span>outra</span></div>
+    <div id="w66" class="w"><span>de</span></div>
+    <div id="w67" class="w"><span>100</span></div>
+    <div id="w68" class="w"><span>mil</span></div>
+    <div id="w69" class="w"><span>euros</span></div>
+    <div id="w70" class="w"><span>na</span></div>
+    <div id="w71" class="w"><span>Espanha</span></div>
+    <div id="w72" class="w"><span>Ambos</span></div>
+    <div id="w73" class="w"><span>com</span></div>
+    <div id="w74" class="w"><span>um</span></div>
+    <div id="w75" class="w"><span>prazo</span></div>
+    <div id="w76" class="w"><span>de</span></div>
+    <div id="w77" class="w"><span>30</span></div>
+    <div id="w78" class="w"><span>anos</span></div>
+    <div id="w79" class="w"><span>A</span></div>
+    <div id="w80" class="w"><span>ideia</span></div>
+    <div id="w81" class="w"><span>é</span></div>
+    <div id="w82" class="w"><span>comparar</span></div>
+    <div id="w83" class="w"><span>como</span></div>
+    <div id="w84" class="w"><span>os</span></div>
+    <div id="w85" class="w"><span>juros</span></div>
+    <div id="w86" class="w"><span>influenciam</span></div>
+    <div id="w87" class="w"><span>a</span></div>
+    <div id="w88" class="w"><span>prestação</span></div>
+    <div id="w89" class="w"><span>de</span></div>
+    <div id="w90" class="w"><span>cada</span></div>
+    <div id="w91" class="w"><span>país</span></div>
+    <div id="w92" class="w"><span>No</span></div>
+    <div id="w93" class="w"><span>Brasil</span></div>
+    <div id="w94" class="w"><span>dependendo</span></div>
+    <div id="w95" class="w"><span>da</span></div>
+    <div id="w96" class="w"><span>modalidade</span></div>
+    <div id="w97" class="w"><span>e</span></div>
+    <div id="w98" class="w"><span>do</span></div>
+    <div id="w99" class="w"><span>banco</span></div>
+    <div id="w100" class="w"><span>os</span></div>
+    <div id="w101" class="w"><span>juros</span></div>
+    <div id="w102" class="w"><span>do</span></div>
+    <div id="w103" class="w"><span>crédito</span></div>
+    <div id="w104" class="w"><span>imobiliário</span></div>
+    <div id="w105" class="w"><span>podem</span></div>
+    <div id="w106" class="w"><span>passar</span></div>
+    <div id="w107" class="w"><span>dos</span></div>
+    <div id="w108" class="w"><span>10%</span></div>
+    <div id="w109" class="w"><span>e</span></div>
+    <div id="w110" class="w"><span>chegar</span></div>
+    <div id="w111" class="w"><span>a</span></div>
+    <div id="w112" class="w"><span>12%</span></div>
+    <div id="w113" class="w"><span>ao</span></div>
+    <div id="w114" class="w"><span>ano</span></div>
+    <div id="w115" class="w"><span>mais</span></div>
+    <div id="w116" class="w"><span>TR</span></div>
+    <div id="w117" class="w"><span>Na</span></div>
+    <div id="w118" class="w"><span>Espanha</span></div>
+    <div id="w119" class="w"><span>a</span></div>
+    <div id="w120" class="w"><span>taxa</span></div>
+    <div id="w121" class="w"><span>média</span></div>
+    <div id="w122" class="w"><span>das</span></div>
+    <div id="w123" class="w"><span>novas</span></div>
+    <div id="w124" class="w"><span>hipotecas</span></div>
+    <div id="w125" class="w"><span>ficou</span></div>
+    <div id="w126" class="w"><span>em</span></div>
+    <div id="w127" class="w"><span>aproximadamente</span></div>
+    <div id="w128" class="w"><span>3,05%</span></div>
+    <div id="w129" class="w"><span>ao</span></div>
+    <div id="w130" class="w"><span>ano</span></div>
+    <div id="w131" class="w"><span>segundo</span></div>
+    <div id="w132" class="w"><span>os</span></div>
+    <div id="w133" class="w"><span>dados</span></div>
+    <div id="w134" class="w"><span>mais</span></div>
+    <div id="w135" class="w"><span>recentes</span></div>
+    <div id="w136" class="w"><span>do</span></div>
+    <div id="w137" class="w"><span>INE</span></div>
+    <div id="w138" class="w"><span>E</span></div>
+    <div id="w139" class="w"><span>olha</span></div>
+    <div id="w140" class="w"><span>a</span></div>
+    <div id="w141" class="w"><span>diferença</span></div>
+    <div id="w142" class="w"><span>No</span></div>
+    <div id="w143" class="w"><span>exemplo</span></div>
+    <div id="w144" class="w"><span>brasileiro</span></div>
+    <div id="w145" class="w"><span>usando</span></div>
+    <div id="w146" class="w"><span>uma</span></div>
+    <div id="w147" class="w"><span>taxa</span></div>
+    <div id="w148" class="w"><span>de</span></div>
+    <div id="w149" class="w"><span>12%</span></div>
+    <div id="w150" class="w"><span>ao</span></div>
+    <div id="w151" class="w"><span>ano</span></div>
+    <div id="w152" class="w"><span>a</span></div>
+    <div id="w153" class="w"><span>prestação</span></div>
+    <div id="w154" class="w"><span>ficaria</span></div>
+    <div id="w155" class="w"><span>em</span></div>
+    <div id="w156" class="w"><span>torno</span></div>
+    <div id="w157" class="w"><span>de</span></div>
+    <div id="w158" class="w"><span>R$1.030</span></div>
+    <div id="w159" class="w"><span>Na</span></div>
+    <div id="w160" class="w"><span>Espanha</span></div>
+    <div id="w161" class="w"><span>utilizando</span></div>
+    <div id="w162" class="w"><span>uma</span></div>
+    <div id="w163" class="w"><span>taxa</span></div>
+    <div id="w164" class="w"><span>de</span></div>
+    <div id="w165" class="w"><span>3,05%</span></div>
+    <div id="w166" class="w"><span>ficaria</span></div>
+    <div id="w167" class="w"><span>em</span></div>
+    <div id="w168" class="w"><span>torno</span></div>
+    <div id="w169" class="w"><span>aos</span></div>
+    <div id="w170" class="w"><span>424</span></div>
+    <div id="w171" class="w"><span>euros</span></div>
+    <div id="w172" class="w"><span>mensais</span></div>
+    <div id="w173" class="w"><span>Tudo</span></div>
+    <div id="w174" class="w"><span>isso</span></div>
+    <div id="w175" class="w"><span>considerando</span></div>
+    <div id="w176" class="w"><span>o</span></div>
+    <div id="w177" class="w"><span>mesmo</span></div>
+    <div id="w178" class="w"><span>prazo</span></div>
+    <div id="w179" class="w"><span>de</span></div>
+    <div id="w180" class="w"><span>30</span></div>
+    <div id="w181" class="w"><span>anos</span></div>
+    <div id="w182" class="w"><span>e</span></div>
+    <div id="w183" class="w"><span>o</span></div>
+    <div id="w184" class="w"><span>sistema</span></div>
+    <div id="w185" class="w"><span>de</span></div>
+    <div id="w186" class="w"><span>amortização</span></div>
+    <div id="w187" class="w"><span>Price</span></div>
+    <div id="w188" class="w"><span>E</span></div>
+    <div id="w189" class="w"><span>para</span></div>
+    <div id="w190" class="w"><span>você</span></div>
+    <div id="w191" class="w"><span>ter</span></div>
+    <div id="w192" class="w"><span>uma</span></div>
+    <div id="w193" class="w"><span>referência</span></div>
+    <div id="w194" class="w"><span>o</span></div>
+    <div id="w195" class="w"><span>salário</span></div>
+    <div id="w196" class="w"><span>mínimo</span></div>
+    <div id="w197" class="w"><span>brasileiro</span></div>
+    <div id="w198" class="w"><span>em</span></div>
+    <div id="w199" class="w"><span>2026</span></div>
+    <div id="w200" class="w"><span>é</span></div>
+    <div id="w201" class="w"><span>de</span></div>
+    <div id="w202" class="w"><span>R$1.621</span></div>
+    <div id="w203" class="w"><span>Na</span></div>
+    <div id="w204" class="w"><span>Espanha</span></div>
+    <div id="w205" class="w"><span>o</span></div>
+    <div id="w206" class="w"><span>salário</span></div>
+    <div id="w207" class="w"><span>mínimo</span></div>
+    <div id="w208" class="w"><span>é</span></div>
+    <div id="w209" class="w"><span>de</span></div>
+    <div id="w210" class="w"><span>1.221 €</span></div>
+    <div id="w211" class="w"><span>Pagos</span></div>
+    <div id="w212" class="w"><span>em</span></div>
+    <div id="w213" class="w"><span>14</span></div>
+    <div id="w214" class="w"><span>salários</span></div>
+    <div id="w215" class="w"><span>Mas</span></div>
+    <div id="w216" class="w"><span>atenção</span></div>
+    <div id="w217" class="w"><span>esses</span></div>
+    <div id="w218" class="w"><span>valores</span></div>
+    <div id="w219" class="w"><span>são</span></div>
+    <div id="w220" class="w"><span>apenas</span></div>
+    <div id="w221" class="w"><span>referências</span></div>
+    <div id="w222" class="w"><span>A</span></div>
+    <div id="w223" class="w"><span>prestação</span></div>
+    <div id="w224" class="w"><span>não</span></div>
+    <div id="w225" class="w"><span>deve</span></div>
+    <div id="w226" class="w"><span>ser</span></div>
+    <div id="w227" class="w"><span>avaliada</span></div>
+    <div id="w228" class="w"><span>isoladamente</span></div>
+    <div id="w229" class="w"><span>pelo</span></div>
+    <div id="w230" class="w"><span>salário</span></div>
+    <div id="w231" class="w"><span>mínimo</span></div>
+    <div id="w232" class="w"><span>sim</span></div>
+    <div id="w233" class="w"><span>pela</span></div>
+    <div id="w234" class="w"><span>renda</span></div>
+    <div id="w235" class="w"><span>líquida</span></div>
+    <div id="w236" class="w"><span>e</span></div>
+    <div id="w237" class="w"><span>pelas</span></div>
+    <div id="w238" class="w"><span>demais</span></div>
+    <div id="w239" class="w"><span>despesas</span></div>
+    <div id="w240" class="w"><span>de</span></div>
+    <div id="w241" class="w"><span>cada</span></div>
+    <div id="w242" class="w"><span>família</span></div>
+    <div id="w243" class="w"><span>Mas</span></div>
+    <div id="w244" class="w"><span>calma</span></div>
+    <div id="w245" class="w"><span>não</span></div>
+    <div id="w246" class="w"><span>pense</span></div>
+    <div id="w247" class="w"><span>que</span></div>
+    <div id="w248" class="w"><span>conseguir</span></div>
+    <div id="w249" class="w"><span>uma</span></div>
+    <div id="w250" class="w"><span>hipoteca</span></div>
+    <div id="w251" class="w"><span>na</span></div>
+    <div id="w252" class="w"><span>Espanha</span></div>
+    <div id="w253" class="w"><span>é</span></div>
+    <div id="w254" class="w"><span>simplesmente</span></div>
+    <div id="w255" class="w"><span>chegar</span></div>
+    <div id="w256" class="w"><span>ao</span></div>
+    <div id="w257" class="w"><span>banco</span></div>
+    <div id="w258" class="w"><span>e</span></div>
+    <div id="w259" class="w"><span>pedir</span></div>
+    <div id="w260" class="w"><span>dinheiro</span></div>
+    <div id="w261" class="w"><span>Normalmente</span></div>
+    <div id="w262" class="w"><span>para</span></div>
+    <div id="w263" class="w"><span>um</span></div>
+    <div id="w264" class="w"><span>financiamento</span></div>
+    <div id="w265" class="w"><span>de</span></div>
+    <div id="w266" class="w"><span>80%</span></div>
+    <div id="w267" class="w"><span>Você</span></div>
+    <div id="w268" class="w"><span>precisa</span></div>
+    <div id="w269" class="w"><span>ter</span></div>
+    <div id="w270" class="w"><span>outros</span></div>
+    <div id="w271" class="w"><span>20%</span></div>
+    <div id="w272" class="w"><span>de</span></div>
+    <div id="w273" class="w"><span>entrada</span></div>
+    <div id="w274" class="w"><span>Além</span></div>
+    <div id="w275" class="w"><span>dos</span></div>
+    <div id="w276" class="w"><span>impostos</span></div>
+    <div id="w277" class="w"><span>e</span></div>
+    <div id="w278" class="w"><span>despesas</span></div>
+    <div id="w279" class="w"><span>da</span></div>
+    <div id="w280" class="w"><span>conta</span></div>
+    <div id="w281" class="w"><span>E</span></div>
+    <div id="w282" class="w"><span>aqui</span></div>
+    <div id="w283" class="w"><span>o</span></div>
+    <div id="w284" class="w"><span>banco</span></div>
+    <div id="w285" class="w"><span>vai</span></div>
+    <div id="w286" class="w"><span>avaliar</span></div>
+    <div id="w287" class="w"><span>o</span></div>
+    <div id="w288" class="w"><span>seu</span></div>
+    <div id="w289" class="w"><span>trabalho</span></div>
+    <div id="w290" class="w"><span>Antiguidade</span></div>
+    <div id="w291" class="w"><span>profissional</span></div>
+    <div id="w292" class="w"><span>histórico</span></div>
+    <div id="w293" class="w"><span>financeiro</span></div>
+    <div id="w294" class="w"><span>e</span></div>
+    <div id="w295" class="w"><span>nível</span></div>
+    <div id="w296" class="w"><span>de</span></div>
+    <div id="w297" class="w"><span>endividamento</span></div>
+    <div id="w298" class="w"><span>E</span></div>
+    <div id="w299" class="w"><span>se</span></div>
+    <div id="w300" class="w"><span>você</span></div>
+    <div id="w301" class="w"><span>é</span></div>
+    <div id="w302" class="w"><span>brasileiro</span></div>
+    <div id="w303" class="w"><span>e</span></div>
+    <div id="w304" class="w"><span>está</span></div>
+    <div id="w305" class="w"><span>morando</span></div>
+    <div id="w306" class="w"><span>na</span></div>
+    <div id="w307" class="w"><span>Espanha</span></div>
+    <div id="w308" class="w"><span>legalmente</span></div>
+    <div id="w309" class="w"><span>Trabalha</span></div>
+    <div id="w310" class="w"><span>aqui</span></div>
+    <div id="w311" class="w"><span>você</span></div>
+    <div id="w312" class="w"><span>pode</span></div>
+    <div id="w313" class="w"><span>solicitar</span></div>
+    <div id="w314" class="w"><span>uma</span></div>
+    <div id="w315" class="w"><span>hipoteca</span></div>
+    <div id="w316" class="w"><span>Aqui</span></div>
+    <div id="w317" class="w"><span>está</span></div>
+    <div id="w318" class="w"><span>algo</span></div>
+    <div id="w319" class="w"><span>importante</span></div>
+    <div id="w320" class="w"><span>Cada</span></div>
+    <div id="w321" class="w"><span>banco</span></div>
+    <div id="w322" class="w"><span>tem</span></div>
+    <div id="w323" class="w"><span>os</span></div>
+    <div id="w324" class="w"><span>seus</span></div>
+    <div id="w325" class="w"><span>próprios</span></div>
+    <div id="w326" class="w"><span>critérios</span></div>
+    <div id="w327" class="w"><span>para</span></div>
+    <div id="w328" class="w"><span>aprovar</span></div>
+    <div id="w329" class="w"><span>o</span></div>
+    <div id="w330" class="w"><span>financiamento</span></div>
+    <div id="w331" class="w"><span>É</span></div>
+    <div id="w332" class="w"><span>justamente</span></div>
+    <div id="w333" class="w"><span>aí</span></div>
+    <div id="w334" class="w"><span>que</span></div>
+    <div id="w335" class="w"><span>entra</span></div>
+    <div id="w336" class="w"><span>o</span></div>
+    <div id="w337" class="w"><span>meu</span></div>
+    <div id="w338" class="w"><span>trabalho</span></div>
+    <div id="w339" class="w"><span>Eu</span></div>
+    <div id="w340" class="w"><span>sou</span></div>
+    <div id="w341" class="w"><span>Driele</span></div>
+    <div id="w342" class="w"><span>sou</span></div>
+    <div id="w343" class="w"><span>broker</span></div>
+    <div id="w344" class="w"><span>hipotecária</span></div>
+    <div id="w345" class="w"><span>E</span></div>
+    <div id="w346" class="w"><span>ajudo</span></div>
+    <div id="w347" class="w"><span>os</span></div>
+    <div id="w348" class="w"><span>brasileiros</span></div>
+    <div id="w349" class="w"><span>que</span></div>
+    <div id="w350" class="w"><span>vivem</span></div>
+    <div id="w351" class="w"><span>na</span></div>
+    <div id="w352" class="w"><span>Espanha</span></div>
+    <div id="w353" class="w"><span>a</span></div>
+    <div id="w354" class="w"><span>encontrar</span></div>
+    <div id="w355" class="w"><span>soluções</span></div>
+    <div id="w356" class="w"><span>de</span></div>
+    <div id="w357" class="w"><span>financiamento</span></div>
+    <div id="w358" class="w"><span>adequadas</span></div>
+    <div id="w359" class="w"><span>a</span></div>
+    <div id="w360" class="w"><span>seu</span></div>
+    <div id="w361" class="w"><span>perfil</span></div>
+    <div id="w362" class="w"><span>analiso</span></div>
+    <div id="w363" class="w"><span>sua</span></div>
+    <div id="w364" class="w"><span>situação</span></div>
+    <div id="w365" class="w"><span>financeira</span></div>
+    <div id="w366" class="w"><span>identifico</span></div>
+    <div id="w367" class="w"><span>quais</span></div>
+    <div id="w368" class="w"><span>instituições</span></div>
+    <div id="w369" class="w"><span>podem</span></div>
+    <div id="w370" class="w"><span>trabalhar</span></div>
+    <div id="w371" class="w"><span>com</span></div>
+    <div id="w372" class="w"><span>a</span></div>
+    <div id="w373" class="w"><span>sua</span></div>
+    <div id="w374" class="w"><span>operação</span></div>
+    <div id="w375" class="w"><span>preparo</span></div>
+    <div id="w376" class="w"><span>sua</span></div>
+    <div id="w377" class="w"><span>documentação</span></div>
+    <div id="w378" class="w"><span>e</span></div>
+    <div id="w379" class="w"><span>acompanho</span></div>
+    <div id="w380" class="w"><span>as</span></div>
+    <div id="w381" class="w"><span>negociações</span></div>
+    <div id="w382" class="w"><span>com</span></div>
+    <div id="w383" class="w"><span>o</span></div>
+    <div id="w384" class="w"><span>banco</span></div>
+    <div id="w385" class="w"><span>Se</span></div>
+    <div id="w386" class="w"><span>você</span></div>
+    <div id="w387" class="w"><span>mora</span></div>
+    <div id="w388" class="w"><span>na</span></div>
+    <div id="w389" class="w"><span>Espanha</span></div>
+    <div id="w390" class="w"><span>está</span></div>
+    <div id="w391" class="w"><span>cansado</span></div>
+    <div id="w392" class="w"><span>de</span></div>
+    <div id="w393" class="w"><span>pagar</span></div>
+    <div id="w394" class="w"><span>aluguel</span></div>
+    <div id="w395" class="w"><span>E</span></div>
+    <div id="w396" class="w"><span>sonha</span></div>
+    <div id="w397" class="w"><span>com</span></div>
+    <div id="w398" class="w"><span>ter</span></div>
+    <div id="w399" class="w"><span>a</span></div>
+    <div id="w400" class="w"><span>sua</span></div>
+    <div id="w401" class="w"><span>própria</span></div>
+    <div id="w402" class="w"><span>casa</span></div>
+    <div id="w403" class="w"><span>Comenta</span></div>
+    <div id="w404" class="w"><span>casa</span></div>
+    <div id="w405" class="w"><span>aqui</span></div>
+    <div id="w406" class="w"><span>abaixo</span></div>
+    <div id="w407" class="w"><span>E</span></div>
+    <div id="w408" class="w"><span>vamos</span></div>
+    <div id="w409" class="w"><span>estudar</span></div>
+    <div id="w410" class="w"><span>suas</span></div>
+    <div id="w411" class="w"><span>possibilidades</span></div>
+    <div id="w412" class="w"><span>de</span></div>
+    <div id="w413" class="w"><span>financiamento</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#w0", { visibility: "visible", opacity: 1 }, 0.100); tl.set("#w0", { opacity: 0, visibility: "hidden" }, 0.220);
+    tl.set("#w1", { visibility: "visible", opacity: 1 }, 0.140); tl.set("#w1", { opacity: 0, visibility: "hidden" }, 0.400);
+    tl.set("#w2", { visibility: "visible", opacity: 1 }, 0.400); tl.set("#w2", { opacity: 0, visibility: "hidden" }, 0.560);
+    tl.set("#w3", { visibility: "visible", opacity: 1 }, 0.560); tl.set("#w3", { opacity: 0, visibility: "hidden" }, 0.680);
+    tl.set("#w4", { visibility: "visible", opacity: 1 }, 0.640); tl.set("#w4", { opacity: 0, visibility: "hidden" }, 0.760);
+    tl.set("#w5", { visibility: "visible", opacity: 1 }, 0.700); tl.set("#w5", { opacity: 0, visibility: "hidden" }, 1.020);
+    tl.set("#w6", { visibility: "visible", opacity: 1 }, 1.020); tl.set("#w6", { opacity: 0, visibility: "hidden" }, 1.320);
+    tl.set("#w7", { visibility: "visible", opacity: 1 }, 1.320); tl.set("#w7", { opacity: 0, visibility: "hidden" }, 1.800);
+    tl.set("#w8", { visibility: "visible", opacity: 1 }, 1.800); tl.set("#w8", { opacity: 0, visibility: "hidden" }, 1.940);
+    tl.set("#w9", { visibility: "visible", opacity: 1 }, 1.940); tl.set("#w9", { opacity: 0, visibility: "hidden" }, 2.160);
+    tl.set("#w10", { visibility: "visible", opacity: 1 }, 2.160); tl.set("#w10", { opacity: 0, visibility: "hidden" }, 2.360);
+    tl.set("#w11", { visibility: "visible", opacity: 1 }, 2.360); tl.set("#w11", { opacity: 0, visibility: "hidden" }, 2.860);
+    tl.set("#w12", { visibility: "visible", opacity: 1 }, 2.860); tl.set("#w12", { opacity: 0, visibility: "hidden" }, 3.140);
+    tl.set("#w13", { visibility: "visible", opacity: 1 }, 3.140); tl.set("#w13", { opacity: 0, visibility: "hidden" }, 3.700);
+    tl.set("#w14", { visibility: "visible", opacity: 1 }, 3.700); tl.set("#w14", { opacity: 0, visibility: "hidden" }, 3.840);
+    tl.set("#w15", { visibility: "visible", opacity: 1 }, 3.840); tl.set("#w15", { opacity: 0, visibility: "hidden" }, 4.080);
+    tl.set("#w16", { visibility: "visible", opacity: 1 }, 4.080); tl.set("#w16", { opacity: 0, visibility: "hidden" }, 4.340);
+    tl.set("#w17", { visibility: "visible", opacity: 1 }, 4.340); tl.set("#w17", { opacity: 0, visibility: "hidden" }, 4.780);
+    tl.set("#w18", { visibility: "visible", opacity: 1 }, 4.780); tl.set("#w18", { opacity: 0, visibility: "hidden" }, 4.980);
+    tl.set("#w19", { visibility: "visible", opacity: 1 }, 4.980); tl.set("#w19", { opacity: 0, visibility: "hidden" }, 5.200);
+    tl.set("#w20", { visibility: "visible", opacity: 1 }, 5.200); tl.set("#w20", { opacity: 0, visibility: "hidden" }, 5.460);
+    tl.set("#w21", { visibility: "visible", opacity: 1 }, 5.460); tl.set("#w21", { opacity: 0, visibility: "hidden" }, 5.660);
+    tl.set("#w22", { visibility: "visible", opacity: 1 }, 5.660); tl.set("#w22", { opacity: 0, visibility: "hidden" }, 5.880);
+    tl.set("#w23", { visibility: "visible", opacity: 1 }, 5.880); tl.set("#w23", { opacity: 0, visibility: "hidden" }, 6.100);
+    tl.set("#w24", { visibility: "visible", opacity: 1 }, 6.100); tl.set("#w24", { opacity: 0, visibility: "hidden" }, 6.340);
+    tl.set("#w25", { visibility: "visible", opacity: 1 }, 6.340); tl.set("#w25", { opacity: 0, visibility: "hidden" }, 6.500);
+    tl.set("#w26", { visibility: "visible", opacity: 1 }, 6.500); tl.set("#w26", { opacity: 0, visibility: "hidden" }, 7.020);
+    tl.set("#w27", { visibility: "visible", opacity: 1 }, 7.020); tl.set("#w27", { opacity: 0, visibility: "hidden" }, 7.360);
+    tl.set("#w28", { visibility: "visible", opacity: 1 }, 7.360); tl.set("#w28", { opacity: 0, visibility: "hidden" }, 7.580);
+    tl.set("#w29", { visibility: "visible", opacity: 1 }, 7.580); tl.set("#w29", { opacity: 0, visibility: "hidden" }, 7.800);
+    tl.set("#w30", { visibility: "visible", opacity: 1 }, 7.800); tl.set("#w30", { opacity: 0, visibility: "hidden" }, 8.060);
+    tl.set("#w31", { visibility: "visible", opacity: 1 }, 8.060); tl.set("#w31", { opacity: 0, visibility: "hidden" }, 8.240);
+    tl.set("#w32", { visibility: "visible", opacity: 1 }, 8.240); tl.set("#w32", { opacity: 0, visibility: "hidden" }, 8.420);
+    tl.set("#w33", { visibility: "visible", opacity: 1 }, 8.420); tl.set("#w33", { opacity: 0, visibility: "hidden" }, 8.900);
+    tl.set("#w34", { visibility: "visible", opacity: 1 }, 8.900); tl.set("#w34", { opacity: 0, visibility: "hidden" }, 9.120);
+    tl.set("#w35", { visibility: "visible", opacity: 1 }, 9.120); tl.set("#w35", { opacity: 0, visibility: "hidden" }, 9.540);
+    tl.set("#w36", { visibility: "visible", opacity: 1 }, 9.540); tl.set("#w36", { opacity: 0, visibility: "hidden" }, 9.660);
+    tl.set("#w37", { visibility: "visible", opacity: 1 }, 9.660); tl.set("#w37", { opacity: 0, visibility: "hidden" }, 9.780);
+    tl.set("#w38", { visibility: "visible", opacity: 1 }, 9.760); tl.set("#w38", { opacity: 0, visibility: "hidden" }, 10.080);
+    tl.set("#w39", { visibility: "visible", opacity: 1 }, 10.080); tl.set("#w39", { opacity: 0, visibility: "hidden" }, 10.360);
+    tl.set("#w40", { visibility: "visible", opacity: 1 }, 10.360); tl.set("#w40", { opacity: 0, visibility: "hidden" }, 10.580);
+    tl.set("#w41", { visibility: "visible", opacity: 1 }, 10.580); tl.set("#w41", { opacity: 0, visibility: "hidden" }, 11.600);
+    tl.set("#w42", { visibility: "visible", opacity: 1 }, 11.700); tl.set("#w42", { opacity: 0, visibility: "hidden" }, 12.180);
+    tl.set("#w43", { visibility: "visible", opacity: 1 }, 12.180); tl.set("#w43", { opacity: 0, visibility: "hidden" }, 12.320);
+    tl.set("#w44", { visibility: "visible", opacity: 1 }, 12.320); tl.set("#w44", { opacity: 0, visibility: "hidden" }, 12.440);
+    tl.set("#w45", { visibility: "visible", opacity: 1 }, 12.360); tl.set("#w45", { opacity: 0, visibility: "hidden" }, 12.560);
+    tl.set("#w46", { visibility: "visible", opacity: 1 }, 12.560); tl.set("#w46", { opacity: 0, visibility: "hidden" }, 12.760);
+    tl.set("#w47", { visibility: "visible", opacity: 1 }, 12.760); tl.set("#w47", { opacity: 0, visibility: "hidden" }, 12.880);
+    tl.set("#w48", { visibility: "visible", opacity: 1 }, 12.840); tl.set("#w48", { opacity: 0, visibility: "hidden" }, 12.960);
+    tl.set("#w49", { visibility: "visible", opacity: 1 }, 12.960); tl.set("#w49", { opacity: 0, visibility: "hidden" }, 13.080);
+    tl.set("#w50", { visibility: "visible", opacity: 1 }, 13.020); tl.set("#w50", { opacity: 0, visibility: "hidden" }, 13.620);
+    tl.set("#w51", { visibility: "visible", opacity: 1 }, 13.640); tl.set("#w51", { opacity: 0, visibility: "hidden" }, 13.960);
+    tl.set("#w52", { visibility: "visible", opacity: 1 }, 13.960); tl.set("#w52", { opacity: 0, visibility: "hidden" }, 14.260);
+    tl.set("#w53", { visibility: "visible", opacity: 1 }, 14.260); tl.set("#w53", { opacity: 0, visibility: "hidden" }, 14.620);
+    tl.set("#w54", { visibility: "visible", opacity: 1 }, 14.620); tl.set("#w54", { opacity: 0, visibility: "hidden" }, 15.320);
+    tl.set("#w55", { visibility: "visible", opacity: 1 }, 15.320); tl.set("#w55", { opacity: 0, visibility: "hidden" }, 15.560);
+    tl.set("#w56", { visibility: "visible", opacity: 1 }, 15.560); tl.set("#w56", { opacity: 0, visibility: "hidden" }, 15.680);
+    tl.set("#w57", { visibility: "visible", opacity: 1 }, 15.640); tl.set("#w57", { opacity: 0, visibility: "hidden" }, 16.100);
+    tl.set("#w58", { visibility: "visible", opacity: 1 }, 16.100); tl.set("#w58", { opacity: 0, visibility: "hidden" }, 16.320);
+    tl.set("#w59", { visibility: "visible", opacity: 1 }, 16.320); tl.set("#w59", { opacity: 0, visibility: "hidden" }, 16.540);
+    tl.set("#w60", { visibility: "visible", opacity: 1 }, 16.540); tl.set("#w60", { opacity: 0, visibility: "hidden" }, 16.700);
+    tl.set("#w61", { visibility: "visible", opacity: 1 }, 16.700); tl.set("#w61", { opacity: 0, visibility: "hidden" }, 16.900);
+    tl.set("#w62", { visibility: "visible", opacity: 1 }, 16.900); tl.set("#w62", { opacity: 0, visibility: "hidden" }, 17.120);
+    tl.set("#w63", { visibility: "visible", opacity: 1 }, 17.120); tl.set("#w63", { opacity: 0, visibility: "hidden" }, 17.440);
+    tl.set("#w64", { visibility: "visible", opacity: 1 }, 17.440); tl.set("#w64", { opacity: 0, visibility: "hidden" }, 17.860);
+    tl.set("#w65", { visibility: "visible", opacity: 1 }, 17.860); tl.set("#w65", { opacity: 0, visibility: "hidden" }, 18.100);
+    tl.set("#w66", { visibility: "visible", opacity: 1 }, 18.100); tl.set("#w66", { opacity: 0, visibility: "hidden" }, 18.220);
+    tl.set("#w67", { visibility: "visible", opacity: 1 }, 18.220); tl.set("#w67", { opacity: 0, visibility: "hidden" }, 18.540);
+    tl.set("#w68", { visibility: "visible", opacity: 1 }, 18.540); tl.set("#w68", { opacity: 0, visibility: "hidden" }, 18.720);
+    tl.set("#w69", { visibility: "visible", opacity: 1 }, 18.720); tl.set("#w69", { opacity: 0, visibility: "hidden" }, 18.960);
+    tl.set("#w70", { visibility: "visible", opacity: 1 }, 18.960); tl.set("#w70", { opacity: 0, visibility: "hidden" }, 19.380);
+    tl.set("#w71", { visibility: "visible", opacity: 1 }, 19.380); tl.set("#w71", { opacity: 0, visibility: "hidden" }, 19.980);
+    tl.set("#w72", { visibility: "visible", opacity: 1 }, 19.980); tl.set("#w72", { opacity: 0, visibility: "hidden" }, 20.440);
+    tl.set("#w73", { visibility: "visible", opacity: 1 }, 20.440); tl.set("#w73", { opacity: 0, visibility: "hidden" }, 20.560);
+    tl.set("#w74", { visibility: "visible", opacity: 1 }, 20.520); tl.set("#w74", { opacity: 0, visibility: "hidden" }, 20.640);
+    tl.set("#w75", { visibility: "visible", opacity: 1 }, 20.640); tl.set("#w75", { opacity: 0, visibility: "hidden" }, 20.980);
+    tl.set("#w76", { visibility: "visible", opacity: 1 }, 20.980); tl.set("#w76", { opacity: 0, visibility: "hidden" }, 21.220);
+    tl.set("#w77", { visibility: "visible", opacity: 1 }, 21.220); tl.set("#w77", { opacity: 0, visibility: "hidden" }, 21.520);
+    tl.set("#w78", { visibility: "visible", opacity: 1 }, 21.520); tl.set("#w78", { opacity: 0, visibility: "hidden" }, 22.100);
+    tl.set("#w79", { visibility: "visible", opacity: 1 }, 22.100); tl.set("#w79", { opacity: 0, visibility: "hidden" }, 22.400);
+    tl.set("#w80", { visibility: "visible", opacity: 1 }, 22.400); tl.set("#w80", { opacity: 0, visibility: "hidden" }, 22.620);
+    tl.set("#w81", { visibility: "visible", opacity: 1 }, 22.620); tl.set("#w81", { opacity: 0, visibility: "hidden" }, 22.740);
+    tl.set("#w82", { visibility: "visible", opacity: 1 }, 22.720); tl.set("#w82", { opacity: 0, visibility: "hidden" }, 23.120);
+    tl.set("#w83", { visibility: "visible", opacity: 1 }, 23.120); tl.set("#w83", { opacity: 0, visibility: "hidden" }, 23.460);
+    tl.set("#w84", { visibility: "visible", opacity: 1 }, 23.460); tl.set("#w84", { opacity: 0, visibility: "hidden" }, 23.620);
+    tl.set("#w85", { visibility: "visible", opacity: 1 }, 23.620); tl.set("#w85", { opacity: 0, visibility: "hidden" }, 23.920);
+    tl.set("#w86", { visibility: "visible", opacity: 1 }, 23.920); tl.set("#w86", { opacity: 0, visibility: "hidden" }, 24.860);
+    tl.set("#w87", { visibility: "visible", opacity: 1 }, 24.860); tl.set("#w87", { opacity: 0, visibility: "hidden" }, 24.980);
+    tl.set("#w88", { visibility: "visible", opacity: 1 }, 24.940); tl.set("#w88", { opacity: 0, visibility: "hidden" }, 25.320);
+    tl.set("#w89", { visibility: "visible", opacity: 1 }, 25.320); tl.set("#w89", { opacity: 0, visibility: "hidden" }, 25.520);
+    tl.set("#w90", { visibility: "visible", opacity: 1 }, 25.520); tl.set("#w90", { opacity: 0, visibility: "hidden" }, 25.820);
+    tl.set("#w91", { visibility: "visible", opacity: 1 }, 25.820); tl.set("#w91", { opacity: 0, visibility: "hidden" }, 26.200);
+    tl.set("#w92", { visibility: "visible", opacity: 1 }, 26.200); tl.set("#w92", { opacity: 0, visibility: "hidden" }, 26.660);
+    tl.set("#w93", { visibility: "visible", opacity: 1 }, 26.660); tl.set("#w93", { opacity: 0, visibility: "hidden" }, 27.300);
+    tl.set("#w94", { visibility: "visible", opacity: 1 }, 27.300); tl.set("#w94", { opacity: 0, visibility: "hidden" }, 27.980);
+    tl.set("#w95", { visibility: "visible", opacity: 1 }, 27.980); tl.set("#w95", { opacity: 0, visibility: "hidden" }, 28.180);
+    tl.set("#w96", { visibility: "visible", opacity: 1 }, 28.180); tl.set("#w96", { opacity: 0, visibility: "hidden" }, 28.800);
+    tl.set("#w97", { visibility: "visible", opacity: 1 }, 28.800); tl.set("#w97", { opacity: 0, visibility: "hidden" }, 29.140);
+    tl.set("#w98", { visibility: "visible", opacity: 1 }, 29.140); tl.set("#w98", { opacity: 0, visibility: "hidden" }, 29.300);
+    tl.set("#w99", { visibility: "visible", opacity: 1 }, 29.300); tl.set("#w99", { opacity: 0, visibility: "hidden" }, 29.860);
+    tl.set("#w100", { visibility: "visible", opacity: 1 }, 29.860); tl.set("#w100", { opacity: 0, visibility: "hidden" }, 30.280);
+    tl.set("#w101", { visibility: "visible", opacity: 1 }, 30.280); tl.set("#w101", { opacity: 0, visibility: "hidden" }, 30.560);
+    tl.set("#w102", { visibility: "visible", opacity: 1 }, 30.560); tl.set("#w102", { opacity: 0, visibility: "hidden" }, 30.740);
+    tl.set("#w103", { visibility: "visible", opacity: 1 }, 30.740); tl.set("#w103", { opacity: 0, visibility: "hidden" }, 31.180);
+    tl.set("#w104", { visibility: "visible", opacity: 1 }, 31.180); tl.set("#w104", { opacity: 0, visibility: "hidden" }, 32.060);
+    tl.set("#w105", { visibility: "visible", opacity: 1 }, 32.060); tl.set("#w105", { opacity: 0, visibility: "hidden" }, 32.500);
+    tl.set("#w106", { visibility: "visible", opacity: 1 }, 32.500); tl.set("#w106", { opacity: 0, visibility: "hidden" }, 33.000);
+    tl.set("#w107", { visibility: "visible", opacity: 1 }, 33.000); tl.set("#w107", { opacity: 0, visibility: "hidden" }, 33.240);
+    tl.set("#w108", { visibility: "visible", opacity: 1 }, 33.240); tl.set("#w108", { opacity: 0, visibility: "hidden" }, 34.200);
+    tl.set("#w109", { visibility: "visible", opacity: 1 }, 34.200); tl.set("#w109", { opacity: 0, visibility: "hidden" }, 34.620);
+    tl.set("#w110", { visibility: "visible", opacity: 1 }, 34.620); tl.set("#w110", { opacity: 0, visibility: "hidden" }, 35.210);
+    tl.set("#w111", { visibility: "visible", opacity: 1 }, 35.210); tl.set("#w111", { opacity: 0, visibility: "hidden" }, 35.610);
+    tl.set("#w112", { visibility: "visible", opacity: 1 }, 35.610); tl.set("#w112", { opacity: 0, visibility: "hidden" }, 36.750);
+    tl.set("#w113", { visibility: "visible", opacity: 1 }, 36.750); tl.set("#w113", { opacity: 0, visibility: "hidden" }, 37.430);
+    tl.set("#w114", { visibility: "visible", opacity: 1 }, 37.430); tl.set("#w114", { opacity: 0, visibility: "hidden" }, 37.950);
+    tl.set("#w115", { visibility: "visible", opacity: 1 }, 37.950); tl.set("#w115", { opacity: 0, visibility: "hidden" }, 38.810);
+    tl.set("#w116", { visibility: "visible", opacity: 1 }, 38.810); tl.set("#w116", { opacity: 0, visibility: "hidden" }, 39.990);
+    tl.set("#w117", { visibility: "visible", opacity: 1 }, 40.110); tl.set("#w117", { opacity: 0, visibility: "hidden" }, 40.410);
+    tl.set("#w118", { visibility: "visible", opacity: 1 }, 40.410); tl.set("#w118", { opacity: 0, visibility: "hidden" }, 41.030);
+    tl.set("#w119", { visibility: "visible", opacity: 1 }, 41.030); tl.set("#w119", { opacity: 0, visibility: "hidden" }, 41.170);
+    tl.set("#w120", { visibility: "visible", opacity: 1 }, 41.170); tl.set("#w120", { opacity: 0, visibility: "hidden" }, 41.530);
+    tl.set("#w121", { visibility: "visible", opacity: 1 }, 41.530); tl.set("#w121", { opacity: 0, visibility: "hidden" }, 41.690);
+    tl.set("#w122", { visibility: "visible", opacity: 1 }, 41.690); tl.set("#w122", { opacity: 0, visibility: "hidden" }, 41.910);
+    tl.set("#w123", { visibility: "visible", opacity: 1 }, 41.910); tl.set("#w123", { opacity: 0, visibility: "hidden" }, 42.250);
+    tl.set("#w124", { visibility: "visible", opacity: 1 }, 42.250); tl.set("#w124", { opacity: 0, visibility: "hidden" }, 42.790);
+    tl.set("#w125", { visibility: "visible", opacity: 1 }, 42.790); tl.set("#w125", { opacity: 0, visibility: "hidden" }, 43.270);
+    tl.set("#w126", { visibility: "visible", opacity: 1 }, 43.270); tl.set("#w126", { opacity: 0, visibility: "hidden" }, 43.570);
+    tl.set("#w127", { visibility: "visible", opacity: 1 }, 43.570); tl.set("#w127", { opacity: 0, visibility: "hidden" }, 44.010);
+    tl.set("#w128", { visibility: "visible", opacity: 1 }, 44.010); tl.set("#w128", { opacity: 0, visibility: "hidden" }, 46.390);
+    tl.set("#w129", { visibility: "visible", opacity: 1 }, 46.390); tl.set("#w129", { opacity: 0, visibility: "hidden" }, 46.990);
+    tl.set("#w130", { visibility: "visible", opacity: 1 }, 46.990); tl.set("#w130", { opacity: 0, visibility: "hidden" }, 47.390);
+    tl.set("#w131", { visibility: "visible", opacity: 1 }, 47.390); tl.set("#w131", { opacity: 0, visibility: "hidden" }, 47.790);
+    tl.set("#w132", { visibility: "visible", opacity: 1 }, 47.790); tl.set("#w132", { opacity: 0, visibility: "hidden" }, 48.030);
+    tl.set("#w133", { visibility: "visible", opacity: 1 }, 48.030); tl.set("#w133", { opacity: 0, visibility: "hidden" }, 48.210);
+    tl.set("#w134", { visibility: "visible", opacity: 1 }, 48.210); tl.set("#w134", { opacity: 0, visibility: "hidden" }, 48.450);
+    tl.set("#w135", { visibility: "visible", opacity: 1 }, 48.450); tl.set("#w135", { opacity: 0, visibility: "hidden" }, 48.910);
+    tl.set("#w136", { visibility: "visible", opacity: 1 }, 48.910); tl.set("#w136", { opacity: 0, visibility: "hidden" }, 49.030);
+    tl.set("#w137", { visibility: "visible", opacity: 1 }, 49.030); tl.set("#w137", { opacity: 0, visibility: "hidden" }, 49.330);
+    tl.set("#w138", { visibility: "visible", opacity: 1 }, 49.330); tl.set("#w138", { opacity: 0, visibility: "hidden" }, 49.550);
+    tl.set("#w139", { visibility: "visible", opacity: 1 }, 49.550); tl.set("#w139", { opacity: 0, visibility: "hidden" }, 49.810);
+    tl.set("#w140", { visibility: "visible", opacity: 1 }, 49.810); tl.set("#w140", { opacity: 0, visibility: "hidden" }, 50.190);
+    tl.set("#w141", { visibility: "visible", opacity: 1 }, 50.190); tl.set("#w141", { opacity: 0, visibility: "hidden" }, 50.750);
+    tl.set("#w142", { visibility: "visible", opacity: 1 }, 50.750); tl.set("#w142", { opacity: 0, visibility: "hidden" }, 51.270);
+    tl.set("#w143", { visibility: "visible", opacity: 1 }, 51.270); tl.set("#w143", { opacity: 0, visibility: "hidden" }, 51.690);
+    tl.set("#w144", { visibility: "visible", opacity: 1 }, 51.690); tl.set("#w144", { opacity: 0, visibility: "hidden" }, 54.690);
+    tl.set("#w145", { visibility: "visible", opacity: 1 }, 54.690); tl.set("#w145", { opacity: 0, visibility: "hidden" }, 55.050);
+    tl.set("#w146", { visibility: "visible", opacity: 1 }, 55.050); tl.set("#w146", { opacity: 0, visibility: "hidden" }, 55.350);
+    tl.set("#w147", { visibility: "visible", opacity: 1 }, 55.350); tl.set("#w147", { opacity: 0, visibility: "hidden" }, 55.850);
+    tl.set("#w148", { visibility: "visible", opacity: 1 }, 55.850); tl.set("#w148", { opacity: 0, visibility: "hidden" }, 55.990);
+    tl.set("#w149", { visibility: "visible", opacity: 1 }, 55.990); tl.set("#w149", { opacity: 0, visibility: "hidden" }, 56.690);
+    tl.set("#w150", { visibility: "visible", opacity: 1 }, 56.690); tl.set("#w150", { opacity: 0, visibility: "hidden" }, 57.010);
+    tl.set("#w151", { visibility: "visible", opacity: 1 }, 57.010); tl.set("#w151", { opacity: 0, visibility: "hidden" }, 57.490);
+    tl.set("#w152", { visibility: "visible", opacity: 1 }, 57.490); tl.set("#w152", { opacity: 0, visibility: "hidden" }, 57.770);
+    tl.set("#w153", { visibility: "visible", opacity: 1 }, 57.770); tl.set("#w153", { opacity: 0, visibility: "hidden" }, 58.270);
+    tl.set("#w154", { visibility: "visible", opacity: 1 }, 58.270); tl.set("#w154", { opacity: 0, visibility: "hidden" }, 58.890);
+    tl.set("#w155", { visibility: "visible", opacity: 1 }, 58.890); tl.set("#w155", { opacity: 0, visibility: "hidden" }, 59.010);
+    tl.set("#w156", { visibility: "visible", opacity: 1 }, 58.970); tl.set("#w156", { opacity: 0, visibility: "hidden" }, 59.510);
+    tl.set("#w157", { visibility: "visible", opacity: 1 }, 59.510); tl.set("#w157", { opacity: 0, visibility: "hidden" }, 59.710);
+    tl.set("#w158", { visibility: "visible", opacity: 1 }, 59.710); tl.set("#w158", { opacity: 0, visibility: "hidden" }, 60.950);
+    tl.set("#w159", { visibility: "visible", opacity: 1 }, 61.410); tl.set("#w159", { opacity: 0, visibility: "hidden" }, 62.090);
+    tl.set("#w160", { visibility: "visible", opacity: 1 }, 62.090); tl.set("#w160", { opacity: 0, visibility: "hidden" }, 62.790);
+    tl.set("#w161", { visibility: "visible", opacity: 1 }, 62.790); tl.set("#w161", { opacity: 0, visibility: "hidden" }, 63.650);
+    tl.set("#w162", { visibility: "visible", opacity: 1 }, 63.650); tl.set("#w162", { opacity: 0, visibility: "hidden" }, 63.930);
+    tl.set("#w163", { visibility: "visible", opacity: 1 }, 63.930); tl.set("#w163", { opacity: 0, visibility: "hidden" }, 64.490);
+    tl.set("#w164", { visibility: "visible", opacity: 1 }, 64.490); tl.set("#w164", { opacity: 0, visibility: "hidden" }, 64.630);
+    tl.set("#w165", { visibility: "visible", opacity: 1 }, 64.630); tl.set("#w165", { opacity: 0, visibility: "hidden" }, 66.570);
+    tl.set("#w166", { visibility: "visible", opacity: 1 }, 66.570); tl.set("#w166", { opacity: 0, visibility: "hidden" }, 67.610);
+    tl.set("#w167", { visibility: "visible", opacity: 1 }, 67.610); tl.set("#w167", { opacity: 0, visibility: "hidden" }, 67.730);
+    tl.set("#w168", { visibility: "visible", opacity: 1 }, 67.710); tl.set("#w168", { opacity: 0, visibility: "hidden" }, 68.190);
+    tl.set("#w169", { visibility: "visible", opacity: 1 }, 68.190); tl.set("#w169", { opacity: 0, visibility: "hidden" }, 69.670);
+    tl.set("#w170", { visibility: "visible", opacity: 1 }, 69.670); tl.set("#w170", { opacity: 0, visibility: "hidden" }, 72.250);
+    tl.set("#w171", { visibility: "visible", opacity: 1 }, 72.250); tl.set("#w171", { opacity: 0, visibility: "hidden" }, 72.930);
+    tl.set("#w172", { visibility: "visible", opacity: 1 }, 72.930); tl.set("#w172", { opacity: 0, visibility: "hidden" }, 73.790);
+    tl.set("#w173", { visibility: "visible", opacity: 1 }, 73.790); tl.set("#w173", { opacity: 0, visibility: "hidden" }, 74.010);
+    tl.set("#w174", { visibility: "visible", opacity: 1 }, 74.010); tl.set("#w174", { opacity: 0, visibility: "hidden" }, 74.270);
+    tl.set("#w175", { visibility: "visible", opacity: 1 }, 74.270); tl.set("#w175", { opacity: 0, visibility: "hidden" }, 74.770);
+    tl.set("#w176", { visibility: "visible", opacity: 1 }, 74.770); tl.set("#w176", { opacity: 0, visibility: "hidden" }, 74.890);
+    tl.set("#w177", { visibility: "visible", opacity: 1 }, 74.850); tl.set("#w177", { opacity: 0, visibility: "hidden" }, 75.010);
+    tl.set("#w178", { visibility: "visible", opacity: 1 }, 75.010); tl.set("#w178", { opacity: 0, visibility: "hidden" }, 75.370);
+    tl.set("#w179", { visibility: "visible", opacity: 1 }, 75.370); tl.set("#w179", { opacity: 0, visibility: "hidden" }, 75.490);
+    tl.set("#w180", { visibility: "visible", opacity: 1 }, 75.490); tl.set("#w180", { opacity: 0, visibility: "hidden" }, 75.710);
+    tl.set("#w181", { visibility: "visible", opacity: 1 }, 75.710); tl.set("#w181", { opacity: 0, visibility: "hidden" }, 76.070);
+    tl.set("#w182", { visibility: "visible", opacity: 1 }, 76.070); tl.set("#w182", { opacity: 0, visibility: "hidden" }, 76.410);
+    tl.set("#w183", { visibility: "visible", opacity: 1 }, 76.410); tl.set("#w183", { opacity: 0, visibility: "hidden" }, 76.550);
+    tl.set("#w184", { visibility: "visible", opacity: 1 }, 76.550); tl.set("#w184", { opacity: 0, visibility: "hidden" }, 76.830);
+    tl.set("#w185", { visibility: "visible", opacity: 1 }, 76.830); tl.set("#w185", { opacity: 0, visibility: "hidden" }, 77.030);
+    tl.set("#w186", { visibility: "visible", opacity: 1 }, 77.030); tl.set("#w186", { opacity: 0, visibility: "hidden" }, 77.470);
+    tl.set("#w187", { visibility: "visible", opacity: 1 }, 77.470); tl.set("#w187", { opacity: 0, visibility: "hidden" }, 77.950);
+    tl.set("#w188", { visibility: "visible", opacity: 1 }, 77.950); tl.set("#w188", { opacity: 0, visibility: "hidden" }, 78.230);
+    tl.set("#w189", { visibility: "visible", opacity: 1 }, 78.230); tl.set("#w189", { opacity: 0, visibility: "hidden" }, 78.550);
+    tl.set("#w190", { visibility: "visible", opacity: 1 }, 78.550); tl.set("#w190", { opacity: 0, visibility: "hidden" }, 78.790);
+    tl.set("#w191", { visibility: "visible", opacity: 1 }, 78.790); tl.set("#w191", { opacity: 0, visibility: "hidden" }, 78.950);
+    tl.set("#w192", { visibility: "visible", opacity: 1 }, 78.950); tl.set("#w192", { opacity: 0, visibility: "hidden" }, 79.190);
+    tl.set("#w193", { visibility: "visible", opacity: 1 }, 79.190); tl.set("#w193", { opacity: 0, visibility: "hidden" }, 79.790);
+    tl.set("#w194", { visibility: "visible", opacity: 1 }, 79.790); tl.set("#w194", { opacity: 0, visibility: "hidden" }, 80.090);
+    tl.set("#w195", { visibility: "visible", opacity: 1 }, 80.090); tl.set("#w195", { opacity: 0, visibility: "hidden" }, 80.450);
+    tl.set("#w196", { visibility: "visible", opacity: 1 }, 80.450); tl.set("#w196", { opacity: 0, visibility: "hidden" }, 80.610);
+    tl.set("#w197", { visibility: "visible", opacity: 1 }, 80.610); tl.set("#w197", { opacity: 0, visibility: "hidden" }, 81.290);
+    tl.set("#w198", { visibility: "visible", opacity: 1 }, 81.290); tl.set("#w198", { opacity: 0, visibility: "hidden" }, 81.510);
+    tl.set("#w199", { visibility: "visible", opacity: 1 }, 81.510); tl.set("#w199", { opacity: 0, visibility: "hidden" }, 82.190);
+    tl.set("#w200", { visibility: "visible", opacity: 1 }, 82.190); tl.set("#w200", { opacity: 0, visibility: "hidden" }, 82.830);
+    tl.set("#w201", { visibility: "visible", opacity: 1 }, 82.830); tl.set("#w201", { opacity: 0, visibility: "hidden" }, 83.110);
+    tl.set("#w202", { visibility: "visible", opacity: 1 }, 83.110); tl.set("#w202", { opacity: 0, visibility: "hidden" }, 84.270);
+    tl.set("#w203", { visibility: "visible", opacity: 1 }, 84.470); tl.set("#w203", { opacity: 0, visibility: "hidden" }, 84.830);
+    tl.set("#w204", { visibility: "visible", opacity: 1 }, 84.830); tl.set("#w204", { opacity: 0, visibility: "hidden" }, 85.170);
+    tl.set("#w205", { visibility: "visible", opacity: 1 }, 85.170); tl.set("#w205", { opacity: 0, visibility: "hidden" }, 85.290);
+    tl.set("#w206", { visibility: "visible", opacity: 1 }, 85.250); tl.set("#w206", { opacity: 0, visibility: "hidden" }, 85.450);
+    tl.set("#w207", { visibility: "visible", opacity: 1 }, 85.450); tl.set("#w207", { opacity: 0, visibility: "hidden" }, 85.690);
+    tl.set("#w208", { visibility: "visible", opacity: 1 }, 85.690); tl.set("#w208", { opacity: 0, visibility: "hidden" }, 85.990);
+    tl.set("#w209", { visibility: "visible", opacity: 1 }, 85.990); tl.set("#w209", { opacity: 0, visibility: "hidden" }, 86.130);
+    tl.set("#w210", { visibility: "visible", opacity: 1 }, 86.130); tl.set("#w210", { opacity: 0, visibility: "hidden" }, 87.750);
+    tl.set("#w211", { visibility: "visible", opacity: 1 }, 87.750); tl.set("#w211", { opacity: 0, visibility: "hidden" }, 88.190);
+    tl.set("#w212", { visibility: "visible", opacity: 1 }, 88.190); tl.set("#w212", { opacity: 0, visibility: "hidden" }, 88.310);
+    tl.set("#w213", { visibility: "visible", opacity: 1 }, 88.270); tl.set("#w213", { opacity: 0, visibility: "hidden" }, 88.410);
+    tl.set("#w214", { visibility: "visible", opacity: 1 }, 88.410); tl.set("#w214", { opacity: 0, visibility: "hidden" }, 89.250);
+    tl.set("#w215", { visibility: "visible", opacity: 1 }, 89.250); tl.set("#w215", { opacity: 0, visibility: "hidden" }, 89.770);
+    tl.set("#w216", { visibility: "visible", opacity: 1 }, 89.770); tl.set("#w216", { opacity: 0, visibility: "hidden" }, 90.320);
+    tl.set("#w217", { visibility: "visible", opacity: 1 }, 90.410); tl.set("#w217", { opacity: 0, visibility: "hidden" }, 90.670);
+    tl.set("#w218", { visibility: "visible", opacity: 1 }, 90.670); tl.set("#w218", { opacity: 0, visibility: "hidden" }, 90.950);
+    tl.set("#w219", { visibility: "visible", opacity: 1 }, 90.950); tl.set("#w219", { opacity: 0, visibility: "hidden" }, 91.150);
+    tl.set("#w220", { visibility: "visible", opacity: 1 }, 91.150); tl.set("#w220", { opacity: 0, visibility: "hidden" }, 91.390);
+    tl.set("#w221", { visibility: "visible", opacity: 1 }, 91.390); tl.set("#w221", { opacity: 0, visibility: "hidden" }, 92.310);
+    tl.set("#w222", { visibility: "visible", opacity: 1 }, 92.310); tl.set("#w222", { opacity: 0, visibility: "hidden" }, 92.430);
+    tl.set("#w223", { visibility: "visible", opacity: 1 }, 92.390); tl.set("#w223", { opacity: 0, visibility: "hidden" }, 92.650);
+    tl.set("#w224", { visibility: "visible", opacity: 1 }, 92.650); tl.set("#w224", { opacity: 0, visibility: "hidden" }, 92.890);
+    tl.set("#w225", { visibility: "visible", opacity: 1 }, 92.890); tl.set("#w225", { opacity: 0, visibility: "hidden" }, 93.130);
+    tl.set("#w226", { visibility: "visible", opacity: 1 }, 93.130); tl.set("#w226", { opacity: 0, visibility: "hidden" }, 93.310);
+    tl.set("#w227", { visibility: "visible", opacity: 1 }, 93.310); tl.set("#w227", { opacity: 0, visibility: "hidden" }, 93.830);
+    tl.set("#w228", { visibility: "visible", opacity: 1 }, 93.830); tl.set("#w228", { opacity: 0, visibility: "hidden" }, 94.310);
+    tl.set("#w229", { visibility: "visible", opacity: 1 }, 94.310); tl.set("#w229", { opacity: 0, visibility: "hidden" }, 94.690);
+    tl.set("#w230", { visibility: "visible", opacity: 1 }, 94.690); tl.set("#w230", { opacity: 0, visibility: "hidden" }, 95.010);
+    tl.set("#w231", { visibility: "visible", opacity: 1 }, 95.010); tl.set("#w231", { opacity: 0, visibility: "hidden" }, 95.270);
+    tl.set("#w232", { visibility: "visible", opacity: 1 }, 95.270); tl.set("#w232", { opacity: 0, visibility: "hidden" }, 95.390);
+    tl.set("#w233", { visibility: "visible", opacity: 1 }, 95.390); tl.set("#w233", { opacity: 0, visibility: "hidden" }, 95.690);
+    tl.set("#w234", { visibility: "visible", opacity: 1 }, 95.690); tl.set("#w234", { opacity: 0, visibility: "hidden" }, 96.070);
+    tl.set("#w235", { visibility: "visible", opacity: 1 }, 96.070); tl.set("#w235", { opacity: 0, visibility: "hidden" }, 96.510);
+    tl.set("#w236", { visibility: "visible", opacity: 1 }, 96.510); tl.set("#w236", { opacity: 0, visibility: "hidden" }, 96.790);
+    tl.set("#w237", { visibility: "visible", opacity: 1 }, 96.790); tl.set("#w237", { opacity: 0, visibility: "hidden" }, 97.030);
+    tl.set("#w238", { visibility: "visible", opacity: 1 }, 97.030); tl.set("#w238", { opacity: 0, visibility: "hidden" }, 97.210);
+    tl.set("#w239", { visibility: "visible", opacity: 1 }, 97.210); tl.set("#w239", { opacity: 0, visibility: "hidden" }, 97.750);
+    tl.set("#w240", { visibility: "visible", opacity: 1 }, 97.750); tl.set("#w240", { opacity: 0, visibility: "hidden" }, 97.890);
+    tl.set("#w241", { visibility: "visible", opacity: 1 }, 97.890); tl.set("#w241", { opacity: 0, visibility: "hidden" }, 98.070);
+    tl.set("#w242", { visibility: "visible", opacity: 1 }, 98.070); tl.set("#w242", { opacity: 0, visibility: "hidden" }, 98.550);
+    tl.set("#w243", { visibility: "visible", opacity: 1 }, 98.550); tl.set("#w243", { opacity: 0, visibility: "hidden" }, 98.670);
+    tl.set("#w244", { visibility: "visible", opacity: 1 }, 98.670); tl.set("#w244", { opacity: 0, visibility: "hidden" }, 99.370);
+    tl.set("#w245", { visibility: "visible", opacity: 1 }, 99.370); tl.set("#w245", { opacity: 0, visibility: "hidden" }, 99.670);
+    tl.set("#w246", { visibility: "visible", opacity: 1 }, 99.670); tl.set("#w246", { opacity: 0, visibility: "hidden" }, 99.930);
+    tl.set("#w247", { visibility: "visible", opacity: 1 }, 99.930); tl.set("#w247", { opacity: 0, visibility: "hidden" }, 100.110);
+    tl.set("#w248", { visibility: "visible", opacity: 1 }, 100.110); tl.set("#w248", { opacity: 0, visibility: "hidden" }, 100.410);
+    tl.set("#w249", { visibility: "visible", opacity: 1 }, 100.410); tl.set("#w249", { opacity: 0, visibility: "hidden" }, 100.630);
+    tl.set("#w250", { visibility: "visible", opacity: 1 }, 100.630); tl.set("#w250", { opacity: 0, visibility: "hidden" }, 101.050);
+    tl.set("#w251", { visibility: "visible", opacity: 1 }, 101.050); tl.set("#w251", { opacity: 0, visibility: "hidden" }, 101.170);
+    tl.set("#w252", { visibility: "visible", opacity: 1 }, 101.150); tl.set("#w252", { opacity: 0, visibility: "hidden" }, 101.590);
+    tl.set("#w253", { visibility: "visible", opacity: 1 }, 101.590); tl.set("#w253", { opacity: 0, visibility: "hidden" }, 101.710);
+    tl.set("#w254", { visibility: "visible", opacity: 1 }, 101.670); tl.set("#w254", { opacity: 0, visibility: "hidden" }, 101.910);
+    tl.set("#w255", { visibility: "visible", opacity: 1 }, 101.910); tl.set("#w255", { opacity: 0, visibility: "hidden" }, 102.330);
+    tl.set("#w256", { visibility: "visible", opacity: 1 }, 102.330); tl.set("#w256", { opacity: 0, visibility: "hidden" }, 102.570);
+    tl.set("#w257", { visibility: "visible", opacity: 1 }, 102.570); tl.set("#w257", { opacity: 0, visibility: "hidden" }, 102.730);
+    tl.set("#w258", { visibility: "visible", opacity: 1 }, 102.730); tl.set("#w258", { opacity: 0, visibility: "hidden" }, 102.850);
+    tl.set("#w259", { visibility: "visible", opacity: 1 }, 102.850); tl.set("#w259", { opacity: 0, visibility: "hidden" }, 103.030);
+    tl.set("#w260", { visibility: "visible", opacity: 1 }, 103.030); tl.set("#w260", { opacity: 0, visibility: "hidden" }, 103.470);
+    tl.set("#w261", { visibility: "visible", opacity: 1 }, 103.470); tl.set("#w261", { opacity: 0, visibility: "hidden" }, 103.950);
+    tl.set("#w262", { visibility: "visible", opacity: 1 }, 103.950); tl.set("#w262", { opacity: 0, visibility: "hidden" }, 104.070);
+    tl.set("#w263", { visibility: "visible", opacity: 1 }, 104.050); tl.set("#w263", { opacity: 0, visibility: "hidden" }, 104.170);
+    tl.set("#w264", { visibility: "visible", opacity: 1 }, 104.170); tl.set("#w264", { opacity: 0, visibility: "hidden" }, 104.610);
+    tl.set("#w265", { visibility: "visible", opacity: 1 }, 104.610); tl.set("#w265", { opacity: 0, visibility: "hidden" }, 104.850);
+    tl.set("#w266", { visibility: "visible", opacity: 1 }, 104.850); tl.set("#w266", { opacity: 0, visibility: "hidden" }, 105.550);
+    tl.set("#w267", { visibility: "visible", opacity: 1 }, 105.550); tl.set("#w267", { opacity: 0, visibility: "hidden" }, 105.870);
+    tl.set("#w268", { visibility: "visible", opacity: 1 }, 105.870); tl.set("#w268", { opacity: 0, visibility: "hidden" }, 106.550);
+    tl.set("#w269", { visibility: "visible", opacity: 1 }, 106.550); tl.set("#w269", { opacity: 0, visibility: "hidden" }, 106.830);
+    tl.set("#w270", { visibility: "visible", opacity: 1 }, 106.830); tl.set("#w270", { opacity: 0, visibility: "hidden" }, 107.210);
+    tl.set("#w271", { visibility: "visible", opacity: 1 }, 107.210); tl.set("#w271", { opacity: 0, visibility: "hidden" }, 107.950);
+    tl.set("#w272", { visibility: "visible", opacity: 1 }, 107.950); tl.set("#w272", { opacity: 0, visibility: "hidden" }, 108.270);
+    tl.set("#w273", { visibility: "visible", opacity: 1 }, 108.270); tl.set("#w273", { opacity: 0, visibility: "hidden" }, 108.650);
+    tl.set("#w274", { visibility: "visible", opacity: 1 }, 108.650); tl.set("#w274", { opacity: 0, visibility: "hidden" }, 109.090);
+    tl.set("#w275", { visibility: "visible", opacity: 1 }, 109.090); tl.set("#w275", { opacity: 0, visibility: "hidden" }, 109.510);
+    tl.set("#w276", { visibility: "visible", opacity: 1 }, 109.510); tl.set("#w276", { opacity: 0, visibility: "hidden" }, 110.270);
+    tl.set("#w277", { visibility: "visible", opacity: 1 }, 110.270); tl.set("#w277", { opacity: 0, visibility: "hidden" }, 110.470);
+    tl.set("#w278", { visibility: "visible", opacity: 1 }, 110.470); tl.set("#w278", { opacity: 0, visibility: "hidden" }, 111.010);
+    tl.set("#w279", { visibility: "visible", opacity: 1 }, 111.010); tl.set("#w279", { opacity: 0, visibility: "hidden" }, 111.150);
+    tl.set("#w280", { visibility: "visible", opacity: 1 }, 111.150); tl.set("#w280", { opacity: 0, visibility: "hidden" }, 111.330);
+    tl.set("#w281", { visibility: "visible", opacity: 1 }, 111.330); tl.set("#w281", { opacity: 0, visibility: "hidden" }, 111.590);
+    tl.set("#w282", { visibility: "visible", opacity: 1 }, 111.590); tl.set("#w282", { opacity: 0, visibility: "hidden" }, 111.790);
+    tl.set("#w283", { visibility: "visible", opacity: 1 }, 111.790); tl.set("#w283", { opacity: 0, visibility: "hidden" }, 111.910);
+    tl.set("#w284", { visibility: "visible", opacity: 1 }, 111.910); tl.set("#w284", { opacity: 0, visibility: "hidden" }, 112.070);
+    tl.set("#w285", { visibility: "visible", opacity: 1 }, 112.070); tl.set("#w285", { opacity: 0, visibility: "hidden" }, 112.270);
+    tl.set("#w286", { visibility: "visible", opacity: 1 }, 112.270); tl.set("#w286", { opacity: 0, visibility: "hidden" }, 112.710);
+    tl.set("#w287", { visibility: "visible", opacity: 1 }, 112.710); tl.set("#w287", { opacity: 0, visibility: "hidden" }, 112.830);
+    tl.set("#w288", { visibility: "visible", opacity: 1 }, 112.770); tl.set("#w288", { opacity: 0, visibility: "hidden" }, 112.890);
+    tl.set("#w289", { visibility: "visible", opacity: 1 }, 112.890); tl.set("#w289", { opacity: 0, visibility: "hidden" }, 113.270);
+    tl.set("#w290", { visibility: "visible", opacity: 1 }, 113.270); tl.set("#w290", { opacity: 0, visibility: "hidden" }, 114.350);
+    tl.set("#w291", { visibility: "visible", opacity: 1 }, 114.350); tl.set("#w291", { opacity: 0, visibility: "hidden" }, 115.210);
+    tl.set("#w292", { visibility: "visible", opacity: 1 }, 115.230); tl.set("#w292", { opacity: 0, visibility: "hidden" }, 115.690);
+    tl.set("#w293", { visibility: "visible", opacity: 1 }, 115.690); tl.set("#w293", { opacity: 0, visibility: "hidden" }, 116.430);
+    tl.set("#w294", { visibility: "visible", opacity: 1 }, 116.430); tl.set("#w294", { opacity: 0, visibility: "hidden" }, 116.550);
+    tl.set("#w295", { visibility: "visible", opacity: 1 }, 116.530); tl.set("#w295", { opacity: 0, visibility: "hidden" }, 116.810);
+    tl.set("#w296", { visibility: "visible", opacity: 1 }, 116.810); tl.set("#w296", { opacity: 0, visibility: "hidden" }, 117.070);
+    tl.set("#w297", { visibility: "visible", opacity: 1 }, 117.070); tl.set("#w297", { opacity: 0, visibility: "hidden" }, 117.750);
+    tl.set("#w298", { visibility: "visible", opacity: 1 }, 117.750); tl.set("#w298", { opacity: 0, visibility: "hidden" }, 118.090);
+    tl.set("#w299", { visibility: "visible", opacity: 1 }, 118.090); tl.set("#w299", { opacity: 0, visibility: "hidden" }, 118.210);
+    tl.set("#w300", { visibility: "visible", opacity: 1 }, 118.190); tl.set("#w300", { opacity: 0, visibility: "hidden" }, 118.410);
+    tl.set("#w301", { visibility: "visible", opacity: 1 }, 118.410); tl.set("#w301", { opacity: 0, visibility: "hidden" }, 118.530);
+    tl.set("#w302", { visibility: "visible", opacity: 1 }, 118.510); tl.set("#w302", { opacity: 0, visibility: "hidden" }, 119.010);
+    tl.set("#w303", { visibility: "visible", opacity: 1 }, 119.010); tl.set("#w303", { opacity: 0, visibility: "hidden" }, 119.130);
+    tl.set("#w304", { visibility: "visible", opacity: 1 }, 119.090); tl.set("#w304", { opacity: 0, visibility: "hidden" }, 119.210);
+    tl.set("#w305", { visibility: "visible", opacity: 1 }, 119.210); tl.set("#w305", { opacity: 0, visibility: "hidden" }, 119.590);
+    tl.set("#w306", { visibility: "visible", opacity: 1 }, 119.590); tl.set("#w306", { opacity: 0, visibility: "hidden" }, 119.810);
+    tl.set("#w307", { visibility: "visible", opacity: 1 }, 119.810); tl.set("#w307", { opacity: 0, visibility: "hidden" }, 120.170);
+    tl.set("#w308", { visibility: "visible", opacity: 1 }, 120.170); tl.set("#w308", { opacity: 0, visibility: "hidden" }, 120.850);
+    tl.set("#w309", { visibility: "visible", opacity: 1 }, 120.850); tl.set("#w309", { opacity: 0, visibility: "hidden" }, 121.630);
+    tl.set("#w310", { visibility: "visible", opacity: 1 }, 121.630); tl.set("#w310", { opacity: 0, visibility: "hidden" }, 121.930);
+    tl.set("#w311", { visibility: "visible", opacity: 1 }, 121.930); tl.set("#w311", { opacity: 0, visibility: "hidden" }, 122.370);
+    tl.set("#w312", { visibility: "visible", opacity: 1 }, 122.370); tl.set("#w312", { opacity: 0, visibility: "hidden" }, 122.590);
+    tl.set("#w313", { visibility: "visible", opacity: 1 }, 122.590); tl.set("#w313", { opacity: 0, visibility: "hidden" }, 123.070);
+    tl.set("#w314", { visibility: "visible", opacity: 1 }, 123.070); tl.set("#w314", { opacity: 0, visibility: "hidden" }, 123.270);
+    tl.set("#w315", { visibility: "visible", opacity: 1 }, 123.270); tl.set("#w315", { opacity: 0, visibility: "hidden" }, 123.670);
+    tl.set("#w316", { visibility: "visible", opacity: 1 }, 123.670); tl.set("#w316", { opacity: 0, visibility: "hidden" }, 124.090);
+    tl.set("#w317", { visibility: "visible", opacity: 1 }, 124.090); tl.set("#w317", { opacity: 0, visibility: "hidden" }, 124.310);
+    tl.set("#w318", { visibility: "visible", opacity: 1 }, 124.310); tl.set("#w318", { opacity: 0, visibility: "hidden" }, 124.490);
+    tl.set("#w319", { visibility: "visible", opacity: 1 }, 124.490); tl.set("#w319", { opacity: 0, visibility: "hidden" }, 124.810);
+    tl.set("#w320", { visibility: "visible", opacity: 1 }, 124.810); tl.set("#w320", { opacity: 0, visibility: "hidden" }, 125.270);
+    tl.set("#w321", { visibility: "visible", opacity: 1 }, 125.270); tl.set("#w321", { opacity: 0, visibility: "hidden" }, 125.730);
+    tl.set("#w322", { visibility: "visible", opacity: 1 }, 125.730); tl.set("#w322", { opacity: 0, visibility: "hidden" }, 125.970);
+    tl.set("#w323", { visibility: "visible", opacity: 1 }, 125.970); tl.set("#w323", { opacity: 0, visibility: "hidden" }, 126.130);
+    tl.set("#w324", { visibility: "visible", opacity: 1 }, 126.130); tl.set("#w324", { opacity: 0, visibility: "hidden" }, 126.250);
+    tl.set("#w325", { visibility: "visible", opacity: 1 }, 126.230); tl.set("#w325", { opacity: 0, visibility: "hidden" }, 126.510);
+    tl.set("#w326", { visibility: "visible", opacity: 1 }, 126.510); tl.set("#w326", { opacity: 0, visibility: "hidden" }, 126.910);
+    tl.set("#w327", { visibility: "visible", opacity: 1 }, 126.910); tl.set("#w327", { opacity: 0, visibility: "hidden" }, 127.130);
+    tl.set("#w328", { visibility: "visible", opacity: 1 }, 127.130); tl.set("#w328", { opacity: 0, visibility: "hidden" }, 127.830);
+    tl.set("#w329", { visibility: "visible", opacity: 1 }, 127.830); tl.set("#w329", { opacity: 0, visibility: "hidden" }, 127.970);
+    tl.set("#w330", { visibility: "visible", opacity: 1 }, 127.970); tl.set("#w330", { opacity: 0, visibility: "hidden" }, 128.570);
+    tl.set("#w331", { visibility: "visible", opacity: 1 }, 128.570); tl.set("#w331", { opacity: 0, visibility: "hidden" }, 128.770);
+    tl.set("#w332", { visibility: "visible", opacity: 1 }, 128.770); tl.set("#w332", { opacity: 0, visibility: "hidden" }, 129.050);
+    tl.set("#w333", { visibility: "visible", opacity: 1 }, 129.050); tl.set("#w333", { opacity: 0, visibility: "hidden" }, 129.470);
+    tl.set("#w334", { visibility: "visible", opacity: 1 }, 129.470); tl.set("#w334", { opacity: 0, visibility: "hidden" }, 129.610);
+    tl.set("#w335", { visibility: "visible", opacity: 1 }, 129.610); tl.set("#w335", { opacity: 0, visibility: "hidden" }, 129.870);
+    tl.set("#w336", { visibility: "visible", opacity: 1 }, 129.870); tl.set("#w336", { opacity: 0, visibility: "hidden" }, 130.030);
+    tl.set("#w337", { visibility: "visible", opacity: 1 }, 130.030); tl.set("#w337", { opacity: 0, visibility: "hidden" }, 130.150);
+    tl.set("#w338", { visibility: "visible", opacity: 1 }, 130.150); tl.set("#w338", { opacity: 0, visibility: "hidden" }, 130.430);
+    tl.set("#w339", { visibility: "visible", opacity: 1 }, 130.430); tl.set("#w339", { opacity: 0, visibility: "hidden" }, 130.890);
+    tl.set("#w340", { visibility: "visible", opacity: 1 }, 130.890); tl.set("#w340", { opacity: 0, visibility: "hidden" }, 131.010);
+    tl.set("#w341", { visibility: "visible", opacity: 1 }, 131.010); tl.set("#w341", { opacity: 0, visibility: "hidden" }, 131.470);
+    tl.set("#w342", { visibility: "visible", opacity: 1 }, 131.470); tl.set("#w342", { opacity: 0, visibility: "hidden" }, 131.750);
+    tl.set("#w343", { visibility: "visible", opacity: 1 }, 131.750); tl.set("#w343", { opacity: 0, visibility: "hidden" }, 132.130);
+    tl.set("#w344", { visibility: "visible", opacity: 1 }, 132.130); tl.set("#w344", { opacity: 0, visibility: "hidden" }, 132.750);
+    tl.set("#w345", { visibility: "visible", opacity: 1 }, 132.750); tl.set("#w345", { opacity: 0, visibility: "hidden" }, 133.050);
+    tl.set("#w346", { visibility: "visible", opacity: 1 }, 133.050); tl.set("#w346", { opacity: 0, visibility: "hidden" }, 133.270);
+    tl.set("#w347", { visibility: "visible", opacity: 1 }, 133.270); tl.set("#w347", { opacity: 0, visibility: "hidden" }, 133.410);
+    tl.set("#w348", { visibility: "visible", opacity: 1 }, 133.410); tl.set("#w348", { opacity: 0, visibility: "hidden" }, 133.810);
+    tl.set("#w349", { visibility: "visible", opacity: 1 }, 133.810); tl.set("#w349", { opacity: 0, visibility: "hidden" }, 133.930);
+    tl.set("#w350", { visibility: "visible", opacity: 1 }, 133.930); tl.set("#w350", { opacity: 0, visibility: "hidden" }, 134.210);
+    tl.set("#w351", { visibility: "visible", opacity: 1 }, 134.210); tl.set("#w351", { opacity: 0, visibility: "hidden" }, 134.330);
+    tl.set("#w352", { visibility: "visible", opacity: 1 }, 134.270); tl.set("#w352", { opacity: 0, visibility: "hidden" }, 134.750);
+    tl.set("#w353", { visibility: "visible", opacity: 1 }, 134.750); tl.set("#w353", { opacity: 0, visibility: "hidden" }, 134.870);
+    tl.set("#w354", { visibility: "visible", opacity: 1 }, 134.830); tl.set("#w354", { opacity: 0, visibility: "hidden" }, 135.070);
+    tl.set("#w355", { visibility: "visible", opacity: 1 }, 135.070); tl.set("#w355", { opacity: 0, visibility: "hidden" }, 135.650);
+    tl.set("#w356", { visibility: "visible", opacity: 1 }, 135.650); tl.set("#w356", { opacity: 0, visibility: "hidden" }, 135.830);
+    tl.set("#w357", { visibility: "visible", opacity: 1 }, 135.830); tl.set("#w357", { opacity: 0, visibility: "hidden" }, 136.470);
+    tl.set("#w358", { visibility: "visible", opacity: 1 }, 136.470); tl.set("#w358", { opacity: 0, visibility: "hidden" }, 137.170);
+    tl.set("#w359", { visibility: "visible", opacity: 1 }, 137.170); tl.set("#w359", { opacity: 0, visibility: "hidden" }, 137.430);
+    tl.set("#w360", { visibility: "visible", opacity: 1 }, 137.430); tl.set("#w360", { opacity: 0, visibility: "hidden" }, 137.750);
+    tl.set("#w361", { visibility: "visible", opacity: 1 }, 137.750); tl.set("#w361", { opacity: 0, visibility: "hidden" }, 138.170);
+    tl.set("#w362", { visibility: "visible", opacity: 1 }, 138.170); tl.set("#w362", { opacity: 0, visibility: "hidden" }, 138.870);
+    tl.set("#w363", { visibility: "visible", opacity: 1 }, 138.870); tl.set("#w363", { opacity: 0, visibility: "hidden" }, 138.990);
+    tl.set("#w364", { visibility: "visible", opacity: 1 }, 138.970); tl.set("#w364", { opacity: 0, visibility: "hidden" }, 139.270);
+    tl.set("#w365", { visibility: "visible", opacity: 1 }, 139.270); tl.set("#w365", { opacity: 0, visibility: "hidden" }, 140.090);
+    tl.set("#w366", { visibility: "visible", opacity: 1 }, 140.090); tl.set("#w366", { opacity: 0, visibility: "hidden" }, 140.670);
+    tl.set("#w367", { visibility: "visible", opacity: 1 }, 140.670); tl.set("#w367", { opacity: 0, visibility: "hidden" }, 141.150);
+    tl.set("#w368", { visibility: "visible", opacity: 1 }, 141.150); tl.set("#w368", { opacity: 0, visibility: "hidden" }, 142.290);
+    tl.set("#w369", { visibility: "visible", opacity: 1 }, 142.290); tl.set("#w369", { opacity: 0, visibility: "hidden" }, 142.670);
+    tl.set("#w370", { visibility: "visible", opacity: 1 }, 142.670); tl.set("#w370", { opacity: 0, visibility: "hidden" }, 142.910);
+    tl.set("#w371", { visibility: "visible", opacity: 1 }, 142.910); tl.set("#w371", { opacity: 0, visibility: "hidden" }, 143.250);
+    tl.set("#w372", { visibility: "visible", opacity: 1 }, 143.250); tl.set("#w372", { opacity: 0, visibility: "hidden" }, 143.370);
+    tl.set("#w373", { visibility: "visible", opacity: 1 }, 143.330); tl.set("#w373", { opacity: 0, visibility: "hidden" }, 143.550);
+    tl.set("#w374", { visibility: "visible", opacity: 1 }, 143.550); tl.set("#w374", { opacity: 0, visibility: "hidden" }, 144.110);
+    tl.set("#w375", { visibility: "visible", opacity: 1 }, 144.110); tl.set("#w375", { opacity: 0, visibility: "hidden" }, 144.450);
+    tl.set("#w376", { visibility: "visible", opacity: 1 }, 144.450); tl.set("#w376", { opacity: 0, visibility: "hidden" }, 144.850);
+    tl.set("#w377", { visibility: "visible", opacity: 1 }, 144.850); tl.set("#w377", { opacity: 0, visibility: "hidden" }, 145.590);
+    tl.set("#w378", { visibility: "visible", opacity: 1 }, 145.590); tl.set("#w378", { opacity: 0, visibility: "hidden" }, 145.750);
+    tl.set("#w379", { visibility: "visible", opacity: 1 }, 145.750); tl.set("#w379", { opacity: 0, visibility: "hidden" }, 146.170);
+    tl.set("#w380", { visibility: "visible", opacity: 1 }, 146.170); tl.set("#w380", { opacity: 0, visibility: "hidden" }, 146.290);
+    tl.set("#w381", { visibility: "visible", opacity: 1 }, 146.250); tl.set("#w381", { opacity: 0, visibility: "hidden" }, 146.850);
+    tl.set("#w382", { visibility: "visible", opacity: 1 }, 146.850); tl.set("#w382", { opacity: 0, visibility: "hidden" }, 147.330);
+    tl.set("#w383", { visibility: "visible", opacity: 1 }, 147.330); tl.set("#w383", { opacity: 0, visibility: "hidden" }, 147.450);
+    tl.set("#w384", { visibility: "visible", opacity: 1 }, 147.430); tl.set("#w384", { opacity: 0, visibility: "hidden" }, 147.650);
+    tl.set("#w385", { visibility: "visible", opacity: 1 }, 147.650); tl.set("#w385", { opacity: 0, visibility: "hidden" }, 147.970);
+    tl.set("#w386", { visibility: "visible", opacity: 1 }, 147.970); tl.set("#w386", { opacity: 0, visibility: "hidden" }, 148.150);
+    tl.set("#w387", { visibility: "visible", opacity: 1 }, 148.150); tl.set("#w387", { opacity: 0, visibility: "hidden" }, 148.490);
+    tl.set("#w388", { visibility: "visible", opacity: 1 }, 148.490); tl.set("#w388", { opacity: 0, visibility: "hidden" }, 148.610);
+    tl.set("#w389", { visibility: "visible", opacity: 1 }, 148.530); tl.set("#w389", { opacity: 0, visibility: "hidden" }, 148.970);
+    tl.set("#w390", { visibility: "visible", opacity: 1 }, 148.970); tl.set("#w390", { opacity: 0, visibility: "hidden" }, 149.210);
+    tl.set("#w391", { visibility: "visible", opacity: 1 }, 149.210); tl.set("#w391", { opacity: 0, visibility: "hidden" }, 149.950);
+    tl.set("#w392", { visibility: "visible", opacity: 1 }, 149.950); tl.set("#w392", { opacity: 0, visibility: "hidden" }, 150.070);
+    tl.set("#w393", { visibility: "visible", opacity: 1 }, 150.070); tl.set("#w393", { opacity: 0, visibility: "hidden" }, 150.210);
+    tl.set("#w394", { visibility: "visible", opacity: 1 }, 150.210); tl.set("#w394", { opacity: 0, visibility: "hidden" }, 150.690);
+    tl.set("#w395", { visibility: "visible", opacity: 1 }, 150.690); tl.set("#w395", { opacity: 0, visibility: "hidden" }, 150.810);
+    tl.set("#w396", { visibility: "visible", opacity: 1 }, 150.790); tl.set("#w396", { opacity: 0, visibility: "hidden" }, 151.370);
+    tl.set("#w397", { visibility: "visible", opacity: 1 }, 151.370); tl.set("#w397", { opacity: 0, visibility: "hidden" }, 151.490);
+    tl.set("#w398", { visibility: "visible", opacity: 1 }, 151.470); tl.set("#w398", { opacity: 0, visibility: "hidden" }, 151.750);
+    tl.set("#w399", { visibility: "visible", opacity: 1 }, 151.750); tl.set("#w399", { opacity: 0, visibility: "hidden" }, 151.910);
+    tl.set("#w400", { visibility: "visible", opacity: 1 }, 151.910); tl.set("#w400", { opacity: 0, visibility: "hidden" }, 152.130);
+    tl.set("#w401", { visibility: "visible", opacity: 1 }, 152.130); tl.set("#w401", { opacity: 0, visibility: "hidden" }, 152.490);
+    tl.set("#w402", { visibility: "visible", opacity: 1 }, 152.490); tl.set("#w402", { opacity: 0, visibility: "hidden" }, 152.990);
+    tl.set("#w403", { visibility: "visible", opacity: 1 }, 152.990); tl.set("#w403", { opacity: 0, visibility: "hidden" }, 153.710);
+    tl.set("#w404", { visibility: "visible", opacity: 1 }, 153.710); tl.set("#w404", { opacity: 0, visibility: "hidden" }, 154.010);
+    tl.set("#w405", { visibility: "visible", opacity: 1 }, 154.010); tl.set("#w405", { opacity: 0, visibility: "hidden" }, 154.450);
+    tl.set("#w406", { visibility: "visible", opacity: 1 }, 154.450); tl.set("#w406", { opacity: 0, visibility: "hidden" }, 154.910);
+    tl.set("#w407", { visibility: "visible", opacity: 1 }, 154.910); tl.set("#w407", { opacity: 0, visibility: "hidden" }, 155.130);
+    tl.set("#w408", { visibility: "visible", opacity: 1 }, 155.130); tl.set("#w408", { opacity: 0, visibility: "hidden" }, 155.430);
+    tl.set("#w409", { visibility: "visible", opacity: 1 }, 155.430); tl.set("#w409", { opacity: 0, visibility: "hidden" }, 155.870);
+    tl.set("#w410", { visibility: "visible", opacity: 1 }, 155.870); tl.set("#w410", { opacity: 0, visibility: "hidden" }, 155.990);
+    tl.set("#w411", { visibility: "visible", opacity: 1 }, 155.990); tl.set("#w411", { opacity: 0, visibility: "hidden" }, 156.650);
+    tl.set("#w412", { visibility: "visible", opacity: 1 }, 156.650); tl.set("#w412", { opacity: 0, visibility: "hidden" }, 156.810);
+    tl.set("#w413", { visibility: "visible", opacity: 1 }, 156.810); tl.set("#w413", { opacity: 0, visibility: "hidden" }, 157.550);
+    window.__timelines["legenda"] = tl;
+  </script>
+</template>
