@@ -19,32 +19,34 @@ ITENS = [  # (texto, entra)
     ("📉 Taxa de esforço já a pedir socorro", 11.8),
     ("🏡 E o cliente quer 100% de financiamento + despesas", 14.3),
 ]
+def typed(txt, cid):
+    # cada caractere num span (emoji conta como 1), para o efeito de digitação
+    return "".join(f'<span class="ch">{html.escape(c)}</span>' for c in txt)
+STEP = 0.035
 rows = "\n".join(
-    f'      <div id="i{k}" class="it{" last" if k == len(ITENS) - 1 else ""}">{html.escape(t)}</div>' for k, (t, _) in enumerate(ITENS))
+    f'      <div id="i{k}" class="it{" last" if k == len(ITENS) - 1 else ""}">{typed(t, k)}</div>' for k, (t, _) in enumerate(ITENS))
 js = "\n".join(
-    f'    tl.fromTo("#i{k}", {{ opacity: 0, x: -24 }}, {{ opacity: 1, x: 0, duration: 0.32, ease: "power2.out" }}, {t});'
+    f'    document.querySelectorAll("#i{k} .ch").forEach((c, j) => tl.set(c, {{ opacity: 1 }}, {t} + j * STEP));'
     for k, (_, t) in enumerate(ITENS))
+js = f"    const STEP = {STEP};\n" + '    document.querySelectorAll("#tt .ch").forEach((c, j) => tl.set(c, { opacity: 1 }, 0.2 + j * 0.03));\n' + js
 pov = f"""<template>
   <style>{FONTS}
     #root {{ position: absolute; inset: 0; }}
-    .card {{ position: absolute; left: 50px; right: 50px; top: 140px; background: rgba(255,251,245,.93); border-radius: 22px;
-             padding: 22px 28px 24px; box-shadow: 0 10px 30px rgba(0,0,0,.18); border-left: 10px solid {OURO}; }}
-    .t {{ font-family: 'Lufga'; font-weight: 700; color: {PRETO}; font-size: 40px; line-height: 1.15; margin-bottom: 14px; }}
+    .card {{ position: absolute; left: 60px; right: 60px; top: 130px; }}
+    .t {{ font-family: 'Lufga'; font-weight: 700; color: {PRETO}; font-size: 48px; line-height: 1.15; margin-bottom: 14px;\n          text-shadow: 0 0 14px rgba(255,255,255,.95), 0 0 4px rgba(255,255,255,.95); }}
     .t b {{ color: {BRONZE}; }}
-    .it {{ font-family: 'Lufga'; font-weight: 500; color: {PRETO}; font-size: 34px; line-height: 1.2; margin-top: 8px; opacity: 0; }}
-    .last {{ font-weight: 700; background: {CREME}; border-radius: 10px; padding: 4px 10px; margin-left: -10px; }}
+    .it {{ font-family: 'Lufga'; font-weight: 700; color: {PRETO}; font-size: 40px; line-height: 1.2; margin-top: 10px;\n           text-shadow: 0 0 14px rgba(255,255,255,.95), 0 0 4px rgba(255,255,255,.95); }}\n    .ch {{ opacity: 0; }}
+    .last {{ color: {PRETO}; text-decoration: underline; text-decoration-color: {OURO}; text-decoration-thickness: 6px; text-underline-offset: 8px; }}
   </style>
   <div id="root" data-composition-id="pov" data-width="{W}" data-height="{H}">
     <div id="card" class="card">
-      <div id="tt" class="t"><b>POV:</b> {html.escape(TITLE[5:])}</div>
+      <div id="tt" class="t">{typed(TITLE, "t")}</div>
 {rows}
     </div>
   </div>
   <script>
     const tl = gsap.timeline({{ paused: true }});
-    tl.fromTo("#card", {{ opacity: 0, y: -16 }}, {{ opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }}, 0.2);
 {js}
-    tl.fromTo("#i{len(ITENS) - 1}", {{ scale: 1 }}, {{ scale: 1.04, duration: 0.18, yoyo: true, repeat: 1, ease: "power1.inOut" }}, {ITENS[-1][1] + 0.35});
     window.__timelines["pov"] = tl;
   </script>
 </template>
