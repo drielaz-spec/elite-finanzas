@@ -32,10 +32,10 @@ js = f"    const STEP = {STEP};\n" + '    document.querySelectorAll("#tt .ch").f
 pov = f"""<template>
   <style>{FONTS}
     #root {{ position: absolute; inset: 0; }}
-    .card {{ position: absolute; left: 60px; right: 60px; top: 130px; }}
-    .t {{ font-family: 'Lufga'; font-weight: 700; color: {PRETO}; font-size: 48px; line-height: 1.15; margin-bottom: 14px;\n          text-shadow: 0 0 14px rgba(255,255,255,.95), 0 0 4px rgba(255,255,255,.95); }}
+    .card {{ position: absolute; left: 90px; right: 150px; top: 270px; }}
+    .t {{ font-family: 'Lufga'; font-weight: 700; color: {PRETO}; font-size: 42px; line-height: 1.15; margin-bottom: 10px;\n          text-shadow: 0 0 14px rgba(255,255,255,.95), 0 0 4px rgba(255,255,255,.95); }}
     .t b {{ color: {BRONZE}; }}
-    .it {{ font-family: 'Lufga'; font-weight: 700; color: {PRETO}; font-size: 40px; line-height: 1.2; margin-top: 10px;\n           text-shadow: 0 0 14px rgba(255,255,255,.95), 0 0 4px rgba(255,255,255,.95); }}\n    .ch {{ opacity: 0; }}
+    .it {{ font-family: 'Lufga'; font-weight: 700; color: {PRETO}; font-size: 35px; line-height: 1.18; margin-top: 8px;\n           text-shadow: 0 0 14px rgba(255,255,255,.95), 0 0 4px rgba(255,255,255,.95); }}\n    .ch {{ opacity: 0; }}
     .last {{ color: {PRETO}; text-decoration: underline; text-decoration-color: {OURO}; text-decoration-thickness: 6px; text-underline-offset: 8px; }}
   </style>
   <div id="root" data-composition-id="pov" data-width="{W}" data-height="{H}">
