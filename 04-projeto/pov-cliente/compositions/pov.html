@@ -1,0 +1,37 @@
+<template>
+  <style>
+@font-face { font-family: 'Lufga'; src: url('assets/fonts/lufga-alt-500.woff2') format('woff2'); font-weight: 500; }
+@font-face { font-family: 'Lufga'; src: url('assets/fonts/lufga-alt-700.woff2') format('woff2'); font-weight: 700; }
+
+    #root { position: absolute; inset: 0; }
+    .card { position: absolute; left: 50px; right: 50px; top: 140px; background: rgba(255,251,245,.93); border-radius: 22px;
+             padding: 22px 28px 24px; box-shadow: 0 10px 30px rgba(0,0,0,.18); border-left: 10px solid #BD9B68; }
+    .t { font-family: 'Lufga'; font-weight: 700; color: #202020; font-size: 40px; line-height: 1.15; margin-bottom: 14px; }
+    .t b { color: #987342; }
+    .it { font-family: 'Lufga'; font-weight: 500; color: #202020; font-size: 34px; line-height: 1.2; margin-top: 8px; opacity: 0; }
+    .last { font-weight: 700; background: #ECCB99; border-radius: 10px; padding: 4px 10px; margin-left: -10px; }
+  </style>
+  <div id="root" data-composition-id="pov" data-width="1080" data-height="1920">
+    <div id="card" class="card">
+      <div id="tt" class="t"><b>POV:</b> Tentando conseguir um financiamento para um cliente com:</div>
+      <div id="i0" class="it">💸 3 pensões alimentícias (3 filhos, 3 mães)</div>
+      <div id="i1" class="it">🚗 400 € de prestação do carro</div>
+      <div id="i2" class="it">💳 300 € de mensalidade do cartão de crédito</div>
+      <div id="i3" class="it">🏦 250 € de empréstimo pessoal</div>
+      <div id="i4" class="it">📉 Taxa de esforço já a pedir socorro</div>
+      <div id="i5" class="it last">🏡 E o cliente quer 100% de financiamento + despesas</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#card", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 0.2);
+    tl.fromTo("#i0", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.32, ease: "power2.out" }, 2.0);
+    tl.fromTo("#i1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.32, ease: "power2.out" }, 4.6);
+    tl.fromTo("#i2", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.32, ease: "power2.out" }, 7.0);
+    tl.fromTo("#i3", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.32, ease: "power2.out" }, 9.4);
+    tl.fromTo("#i4", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.32, ease: "power2.out" }, 11.8);
+    tl.fromTo("#i5", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.32, ease: "power2.out" }, 14.3);
+    tl.fromTo("#i5", { scale: 1 }, { scale: 1.04, duration: 0.18, yoyo: true, repeat: 1, ease: "power1.inOut" }, 14.65);
+    window.__timelines["pov"] = tl;
+  </script>
+</template>
