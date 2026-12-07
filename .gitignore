@@ -17,3 +17,6 @@ node_modules/
 studio.log
 04-projeto/*/renders/
 !banco-de-estilos/**/*.mp4
+
+# Skills de edição (Fórmula 100K): manter os sons e vídeos de exemplo
+!.claude/skills/**
