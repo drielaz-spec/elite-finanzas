@@ -1,0 +1,62 @@
+<template>
+  <style>
+@font-face { font-family: 'Cakelan'; src: url('assets/fonts/cakelan-alt.woff2') format('woff2'); font-weight: 600; }
+@font-face { font-family: 'Lufga'; src: url('assets/fonts/lufga-alt-700.woff2') format('woff2'); font-weight: 700; }
+
+    #root { position: absolute; inset: 0; }
+    .wrap { position: absolute; left: 82px; right: 150px; top: 270px; }
+    .tt { background: rgba(32,32,32,.9); color: #fff; font-family: 'Cakelan'; font-weight: 600; font-size: 66px; line-height: 1.02; font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1;
+           text-transform: uppercase; text-align: center; padding: 14px 18px 16px; border-radius: 18px; }
+    .tt b { color: #ECCB99; font-weight: 600; }
+    .cols { display: flex; gap: 14px; margin-top: 18px; }
+    .col { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .hd { font-family: 'Lufga'; font-weight: 700; font-size: 42px; text-align: center; padding: 8px 10px; border-radius: 14px;
+           letter-spacing: .04em; }
+    .h-ev { background: rgba(32,32,32,.9); color: #fff; }
+    .h-fa { background: #BD9B68; color: #202020; }
+    .box { background: rgba(32,32,32,.86); color: #fff; font-family: 'Lufga'; font-weight: 700; font-size: 35px; line-height: 1.12;
+            border-radius: 14px; padding: 12px 14px; display: flex; gap: 10px; align-items: center; min-height: 140px; opacity: 0; }
+    .col.fa .box { background: rgba(255,251,245,.94); color: #202020; }
+    .ic { font-size: 36px; flex: none; }
+  </style>
+  <div id="root" data-composition-id="lista" data-width="1080" data-height="1920">
+    <div class="wrap">
+      <div id="tt" class="tt">Se você vai comprar<br>casa em <b>2027</b> 🏠</div>
+      <div class="cols">
+        <div class="col ev">
+          <div id="h1" class="hd h-ev">EVITE 🚫</div>
+        <div id="e0" class="box"><span class="ic">🚫</span><span>Comprar um carro</span></div>
+        <div id="e1" class="box"><span class="ic">🚫</span><span>Ser avalista de alguém</span></div>
+        <div id="e2" class="box"><span class="ic">🚫</span><span>Depositar muito dinheiro em espécie na conta</span></div>
+        <div id="e3" class="box"><span class="ic">🚫</span><span>Pedir e usar cartões de crédito de lojas</span></div>
+        <div id="e4" class="box"><span class="ic">🚫</span><span>Mudar de profissão ou de emprego</span></div>
+        </div>
+        <div class="col fa">
+          <div id="h2" class="hd h-fa">FAÇA ISSO ✅</div>
+        <div id="f0" class="box"><span class="ic">✅</span><span>Pague seus cartões em dia</span></div>
+        <div id="f1" class="box"><span class="ic">✅</span><span>Reduza as parcelas dos cartões</span></div>
+        <div id="f2" class="box"><span class="ic">✅</span><span>Economize para a entrada e os gastos</span></div>
+        <div id="f3" class="box"><span class="ic">✅</span><span>Melhore seu histórico de crédito</span></div>
+        <div id="f4" class="box"><span class="ic">✅</span><span>Fale com uma broker hipotecária 😉</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#tt", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.2);
+    tl.fromTo("#h1", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 1.0);
+    tl.fromTo("#h2", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 1.3);
+    tl.fromTo("#e0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 2.00);
+    tl.fromTo("#f0", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 2.85);
+    tl.fromTo("#e1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 3.70);
+    tl.fromTo("#f1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 4.55);
+    tl.fromTo("#e2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 5.40);
+    tl.fromTo("#f2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 6.25);
+    tl.fromTo("#e3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 7.10);
+    tl.fromTo("#f3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 7.95);
+    tl.fromTo("#e4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 8.80);
+    tl.fromTo("#f4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 9.65);
+    window.__timelines["lista"] = tl;
+  </script>
+</template>
