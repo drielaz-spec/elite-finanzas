@@ -1,0 +1,31 @@
+<template>
+  <style>
+@font-face { font-family: 'Instrument Serif'; src: url('assets/fonts/instrument-serif.woff2') format('woff2'); }
+@font-face { font-family: 'Poppins Italic'; src: url('assets/fonts/poppins-800-italic.woff2') format('woff2'); font-weight: 800; font-style: italic; }
+@font-face { font-family: 'Courier Prime'; src: url('assets/fonts/courier-prime-700-italic.woff2') format('woff2'); font-weight: 700; font-style: italic; }
+
+#root { position: absolute; inset: 0; }
+.top { position: absolute; left: 80px; right: 80px; top: 1090px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.serif { font-family: 'Instrument Serif'; color: #fff; font-size: 74px; line-height: 1.0; text-shadow: 0 2px 4px rgba(0,0,0,.7), 0 0 18px rgba(0,0,0,.45); }
+.tipo { font-family: 'Courier Prime'; font-weight: 700; font-style: italic; color: #fff; font-size: 40px;
+        text-shadow: 0 2px 4px rgba(0,0,0,.95), 0 0 16px rgba(0,0,0,.75); }
+.cur { font-family: 'Poppins Italic'; font-weight: 800; font-style: italic; color: #fff; font-size: 64px; line-height: 1.1;
+       text-shadow: 0 2px 4px rgba(0,0,0,.6), 0 0 16px rgba(0,0,0,.4); }
+.list { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.li { font-family: 'Poppins Italic'; font-weight: 800; font-style: italic; color: #fff; font-size: 44px; line-height: 1.15;
+      text-shadow: 0 2px 4px rgba(0,0,0,.7), 0 0 14px rgba(0,0,0,.45); }
+.ch { opacity: 0; }
+</style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="cta-out" class="top"><div id="cta-t" class="cur" style="font-size:76px">Comenta<br>“CASA” 🏠</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const FADE = (s, t) => tl.fromTo(s, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, t);
+    const POP = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.7)" }, t);
+    const TYPE = (s, t, step) => document.querySelectorAll(s + " .ch").forEach((c, i) => tl.set(c, { opacity: 1 }, t + i * step));
+    POP("#cta-t", 0);
+    tl.to("#cta-out", { opacity: 0, duration: 0.15, ease: "power2.in" }, 7.03);
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

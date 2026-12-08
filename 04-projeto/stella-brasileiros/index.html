@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #footage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="57.56" data-width="1080" data-height="1920">
+      <video id="footage" class="clip" src="assets/source.mp4" data-start="0" data-duration="57.56" data-track-index="0"
+             playsinline data-has-audio="true" data-volume="1"></video>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="1.3" data-duration="2.7" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="dor" data-composition-id="dor" data-composition-src="compositions/dor.html" data-start="4.1" data-duration="6.8" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="msg" data-composition-id="msg" data-composition-src="compositions/msg.html" data-start="11.6" data-duration="2.6" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="quem" data-composition-id="quem" data-composition-src="compositions/quem.html" data-start="14.3" data-duration="5.0" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="req" data-composition-id="req" data-composition-src="compositions/req.html" data-start="21.2" data-duration="12.3" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="pct" data-composition-id="pct" data-composition-src="compositions/pct.html" data-start="35.6" data-duration="3.7" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="gastos" data-composition-id="gastos" data-composition-src="compositions/gastos.html" data-start="39.35" data-duration="4.05" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="cta" data-composition-id="cta" data-composition-src="compositions/cta.html" data-start="51.0" data-duration="6.56" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <audio id="sfx0" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="2.2" data-duration="0.55" data-track-index="5" data-volume="0.22"></audio>
+      <audio id="sfx1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="30.6" data-duration="0.55" data-track-index="5" data-volume="0.22"></audio>
+      <div id="legenda" data-composition-id="legenda" data-composition-src="compositions/legenda.html" data-start="0" data-duration="57.56" data-track-index="4" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:4"></div>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
