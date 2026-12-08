@@ -5,11 +5,12 @@ python3 build.py → index.html + compositions/lista.html
 """
 import html
 
-VIDEO, DUR, W, H = "assets/source.mp4", 16.1, 1080, 1920
+VIDEO, DUR, W, H = "assets/source.mp4", 22.0, 1080, 1920
 CREME, OURO, PRETO = "#ECCB99", "#BD9B68", "#202020"
 FONTS = """
 @font-face { font-family: 'Cakelan'; src: url('assets/fonts/cakelan-alt.woff2') format('woff2'); font-weight: 600; }
 @font-face { font-family: 'Lufga'; src: url('assets/fonts/lufga-alt-700.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'Oswald'; src: url('assets/fonts/oswald-var.woff2') format('woff2'); font-weight: 200 700; }
 """
 EVITE = ["Financiar carro ou moto", "Ser avalista de alguém", "Depositar dinheiro vivo na conta",
          "Trazer dinheiro do Brasil sem comprovar a origem", "Trocar de emprego ou largar o contrato fixo"]
@@ -24,7 +25,7 @@ def boxes(items, icon, pre):
 js = ['    tl.fromTo("#tt", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.2);',
       '    tl.fromTo("#h1", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 1.0);',
       '    tl.fromTo("#h2", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 1.3);']
-SHOTS = [0.2, 1.0, 1.3]
+SHOTS = [0.2, 1.0, 1.3, 13.0]
 t = 2.0
 for k in range(5):
     for pre in ("e", "f"):
@@ -36,38 +37,41 @@ lista = f"""<template>
   <style>{FONTS}
     #root {{ position: absolute; inset: 0; }}
     .wrap {{ position: absolute; left: 82px; right: 150px; top: 270px; }}
-    .tt {{ background: rgba(32,32,32,.9); color: #fff; font-family: 'Cakelan'; font-weight: 600; font-size: 58px; line-height: 1.04; font-variant-numeric: lining-nums; font-feature-settings: 'lnum' 1;
-           text-transform: uppercase; text-align: center; padding: 14px 18px 16px; border-radius: 18px; }}
-    .tt b {{ color: {CREME}; font-weight: 600; }}
-    .cols {{ display: flex; gap: 14px; margin-top: 18px; }}
+    .tt {{ background: rgba(14,14,14,.92); color: #fff; font-family: 'Oswald'; font-weight: 700; font-size: 60px; line-height: 1.05;
+           text-transform: uppercase; text-align: center; padding: 12px 18px 14px; border-radius: 18px; }}
+    .cols {{ display: flex; gap: 14px; margin-top: 16px; }}
     .col {{ flex: 1; display: flex; flex-direction: column; gap: 10px; }}
-    .hd {{ font-family: 'Lufga'; font-weight: 700; font-size: 42px; text-align: center; padding: 8px 10px; border-radius: 14px;
-           letter-spacing: .04em; }}
-    .h-ev {{ background: rgba(32,32,32,.9); color: #fff; }}
-    .h-fa {{ background: {OURO}; color: {PRETO}; }}
-    .box {{ background: rgba(32,32,32,.86); color: #fff; font-family: 'Lufga'; font-weight: 700; font-size: 35px; line-height: 1.12;
-            border-radius: 14px; padding: 12px 14px; display: flex; gap: 10px; align-items: center; min-height: 140px; opacity: 0; }}
-    .col.fa .box {{ background: rgba(255,251,245,.94); color: {PRETO}; }}
-    .ic {{ font-size: 36px; flex: none; }}
+    .hd {{ background: rgba(14,14,14,.92); color: #fff; font-family: 'Oswald'; font-weight: 700; font-size: 52px; text-align: center;
+           padding: 4px 10px 6px; border-radius: 14px; text-transform: uppercase; }}
+    .box {{ background: rgba(14,14,14,.9); color: #fff; font-family: 'Oswald'; font-weight: 600; font-size: 34px; line-height: 1.1;
+            border-radius: 14px; padding: 12px 14px; display: flex; gap: 10px; align-items: center; min-height: 134px; opacity: 0; }}
+    .ic {{ font-size: 38px; flex: none; }}
+    .rec {{ position: absolute; left: 82px; right: 150px; top: 520px; background: rgba(14,14,14,.92); color: #fff; border-radius: 22px;
+            padding: 30px 30px 34px; font-family: 'Oswald'; font-weight: 600; font-size: 48px; line-height: 1.15; text-align: center; opacity: 0; }}
+    .rec .k {{ display: block; font-weight: 700; font-size: 58px; color: {CREME}; margin-bottom: 14px; text-transform: uppercase; }}
+    .rec .sig {{ display: block; margin-top: 22px; font-size: 34px; color: {CREME}; font-weight: 500; }}
   </style>
   <div id="root" data-composition-id="lista" data-width="{W}" data-height="{H}">
-    <div class="wrap">
-      <div id="tt" class="tt">Brasileiro, vai comprar<br>casa na Espanha em <b>2027</b>? 🇧🇷🏠</div>
+    <div id="wrapL" class="wrap">
+      <div id="tt" class="tt">Brasileiro, vai comprar<br>casa na Espanha<br>em 2027? 🇧🇷🏠</div>
       <div class="cols">
         <div class="col ev">
-          <div id="h1" class="hd h-ev">EVITE 🚫</div>
+          <div id="h1" class="hd">EVITE 🚫</div>
 {boxes(EVITE, "🚫", "e")}
         </div>
         <div class="col fa">
-          <div id="h2" class="hd h-fa">FAÇA ISSO ✅</div>
+          <div id="h2" class="hd">FAÇA ISSO ✅</div>
 {boxes(FACA, "✅", "f")}
         </div>
       </div>
     </div>
+    <div id="rec" class="rec"><span class="k">💡 Minha recomendação</span>Economize o máximo que puder e comece a organizar suas finanças <b style="color:{CREME};white-space:nowrap">desde já</b>.<br><br>Comprar uma casa é uma responsabilidade importante, e a organização começa desde o início.<span class="sig">— Driele, broker hipotecária</span></div>
   </div>
   <script>
     const tl = gsap.timeline({{ paused: true }});
 {chr(10).join(js)}
+    tl.to("#wrapL", {{ opacity: 0, duration: 0.35, ease: "power2.in" }}, 12.6);
+    tl.fromTo("#rec", {{ opacity: 0, scale: 0.92 }}, {{ opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }}, 13.0);
     window.__timelines["lista"] = tl;
   </script>
 </template>
