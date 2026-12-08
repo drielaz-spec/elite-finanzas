@@ -14,7 +14,7 @@ FONTS = """
 """
 EVITE = ["Financiar carro ou moto", "Ser avalista de alguém", "Depositar dinheiro vivo na conta",
          "Trazer dinheiro do Brasil sem comprovar a origem", "Trocar de emprego ou largar o contrato fixo", "Autônomo: declarar renda baixa ou prejuízo"]
-FACA = ["Pague os cartões em dia", "Junte a entrada + 10% de gastos", "Tenha NIE e residência em dia",
+FACA = ["Pague os cartões em dia", "Poupe o máximo possível para a entrada", "Tenha NIE e residência em dia",
         "Guarde nóminas e a declaração da Renta", "Autônomo: declare lucro real e estável", "Fale com uma broker que entende brasileiros 😉"]
 
 def boxes(items, icon, pre):
@@ -37,19 +37,19 @@ lista = f"""<template>
   <style>{FONTS}
     #root {{ position: absolute; inset: 0; }}
     .wrap {{ position: absolute; left: 82px; right: 150px; top: 270px; }}
-    .tt {{ background: rgba(14,14,14,.92); color: #fff; font-family: 'Oswald'; font-weight: 700; font-size: 60px; line-height: 1.05;
+    .tt {{ box-shadow: 0 6px 18px rgba(0,0,0,.18); background: rgba(255,255,255,.95); color: #111; font-family: 'Oswald'; font-weight: 700; font-size: 64px; line-height: 1.02;
            text-transform: uppercase; text-align: center; padding: 12px 18px 14px; border-radius: 18px; }}
     .cols {{ display: flex; gap: 14px; margin-top: 16px; }}
     .col {{ flex: 1; display: flex; flex-direction: column; gap: 8px; }}
-    .hd {{ background: rgba(14,14,14,.92); color: #fff; font-family: 'Oswald'; font-weight: 700; font-size: 52px; text-align: center;
+    .hd {{ background: rgba(255,255,255,.95); color: #111; font-family: 'Oswald'; font-weight: 700; font-size: 56px; text-align: center;
            padding: 4px 10px 6px; border-radius: 14px; text-transform: uppercase; }}
-    .box {{ background: rgba(14,14,14,.9); color: #fff; font-family: 'Oswald'; font-weight: 600; font-size: 34px; line-height: 1.1;
-            border-radius: 14px; padding: 10px 14px; display: flex; gap: 10px; align-items: center; min-height: 112px; opacity: 0; }}
+    .box {{ background: rgba(255,255,255,.95); color: #111; font-family: 'Oswald'; font-weight: 700; font-size: 40px; line-height: 1.05;
+            border-radius: 14px; padding: 10px 14px; display: flex; gap: 10px; align-items: center; min-height: 0; opacity: 0; }}
     .ic {{ font-size: 38px; flex: none; }}
-    .rec {{ position: absolute; left: 82px; right: 150px; top: 520px; background: rgba(14,14,14,.92); color: #fff; border-radius: 22px;
-            padding: 30px 30px 34px; font-family: 'Oswald'; font-weight: 600; font-size: 48px; line-height: 1.15; text-align: center; opacity: 0; }}
-    .rec .k {{ display: block; font-weight: 700; font-size: 58px; color: {CREME}; margin-bottom: 14px; text-transform: uppercase; }}
-    .rec .sig {{ display: block; margin-top: 22px; font-size: 34px; color: {CREME}; font-weight: 500; }}
+    .rec {{ position: absolute; left: 82px; right: 150px; top: 520px; background: rgba(255,255,255,.95); color: #111; border-radius: 22px;
+            padding: 30px 30px 34px; font-family: 'Oswald'; font-weight: 600; font-size: 52px; line-height: 1.15; text-align: center; opacity: 0; }}
+    .rec .k {{ display: block; font-weight: 700; font-size: 58px; color: #987342; margin-bottom: 14px; text-transform: uppercase; }}
+    .rec .sig {{ display: block; margin-top: 22px; font-size: 36px; color: #987342; font-weight: 500; }}
   </style>
   <div id="root" data-composition-id="lista" data-width="{W}" data-height="{H}">
     <div id="wrapL" class="wrap">
@@ -65,7 +65,7 @@ lista = f"""<template>
         </div>
       </div>
     </div>
-    <div id="rec" class="rec"><span class="k">💡 Minha recomendação</span>Economize o máximo que puder e comece a organizar suas finanças <b style="color:{CREME};white-space:nowrap">desde já</b>.<br><br>Comprar uma casa é uma responsabilidade importante, e a organização começa desde o início.<span class="sig">— Driele, broker hipotecária</span></div>
+    <div id="rec" class="rec"><span class="k">💡 Minha recomendação</span>Economize o máximo que puder e comece a organizar suas finanças <b style="color:#987342;white-space:nowrap">desde já</b>.<br><br>Comprar uma casa é uma responsabilidade importante, e a organização começa desde o início.<span class="sig">— Driele, broker hipotecária</span></div>
   </div>
   <script>
     const tl = gsap.timeline({{ paused: true }});
