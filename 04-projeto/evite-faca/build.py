@@ -12,7 +12,7 @@ FONTS = """
 @font-face { font-family: 'Lufga'; src: url('assets/fonts/lufga-alt-700.woff2') format('woff2'); font-weight: 700; }
 @font-face { font-family: 'Oswald'; src: url('assets/fonts/oswald-var.woff2') format('woff2'); font-weight: 200 700; }
 """
-EVITE = ["Financiar carro ou moto", "Ser avalista de alguém",
+EVITE = ["Financiar carro ou moto", "Ser avalista de alguém", "Pedir empréstimo, jogos online ou conta no negativo",
          "Trazer dinheiro do Brasil sem comprovar a origem", "Trocar de emprego ou largar o contrato fixo", "Autônomo: declarar renda baixa ou prejuízo"]
 FACA = ["Pague os cartões em dia", "Poupe o máximo possível para a entrada", "Tenha NIE e residência em dia",
         "Guarde nóminas e a declaração da Renta", "Autônomo: declare lucro real e estável", "Fale com uma broker que entende brasileiros 😉"]
