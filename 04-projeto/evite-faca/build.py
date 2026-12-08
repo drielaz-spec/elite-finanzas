@@ -5,7 +5,7 @@ python3 build.py → index.html + compositions/lista.html
 """
 import html
 
-VIDEO, DUR, W, H = "assets/source.mp4", 22.0, 1080, 1920
+VIDEO, DUR, W, H = "assets/source.mp4", 23.0, 1080, 1920
 CREME, OURO, PRETO = "#ECCB99", "#BD9B68", "#202020"
 FONTS = """
 @font-face { font-family: 'Cakelan'; src: url('assets/fonts/cakelan-alt.woff2') format('woff2'); font-weight: 600; }
@@ -13,9 +13,9 @@ FONTS = """
 @font-face { font-family: 'Oswald'; src: url('assets/fonts/oswald-var.woff2') format('woff2'); font-weight: 200 700; }
 """
 EVITE = ["Financiar carro ou moto", "Ser avalista de alguém", "Depositar dinheiro vivo na conta",
-         "Trazer dinheiro do Brasil sem comprovar a origem", "Trocar de emprego ou largar o contrato fixo"]
+         "Trazer dinheiro do Brasil sem comprovar a origem", "Trocar de emprego ou largar o contrato fixo", "Autônomo: declarar renda baixa ou prejuízo"]
 FACA = ["Pague os cartões em dia", "Junte a entrada + 10% de gastos", "Tenha NIE e residência em dia",
-        "Guarde nóminas e a declaração da Renta", "Fale com uma broker que entende brasileiros 😉"]
+        "Guarde nóminas e a declaração da Renta", "Autônomo: declare lucro real e estável", "Fale com uma broker que entende brasileiros 😉"]
 
 def boxes(items, icon, pre):
     return "\n".join(f'        <div id="{pre}{k}" class="box"><span class="ic">{icon}</span><span>{html.escape(t)}</span></div>'
@@ -25,9 +25,9 @@ def boxes(items, icon, pre):
 js = ['    tl.fromTo("#tt", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 0.2);',
       '    tl.fromTo("#h1", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 1.0);',
       '    tl.fromTo("#h2", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 1.3);']
-SHOTS = [0.2, 1.0, 1.3, 13.0]
+SHOTS = [0.2, 1.0, 1.3, 14.2]
 t = 2.0
-for k in range(5):
+for k in range(6):
     for pre in ("e", "f"):
         js.append(f'    tl.fromTo("#{pre}{k}", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }}, {t:.2f});')
         SHOTS.append(round(t, 2))
@@ -40,11 +40,11 @@ lista = f"""<template>
     .tt {{ background: rgba(14,14,14,.92); color: #fff; font-family: 'Oswald'; font-weight: 700; font-size: 60px; line-height: 1.05;
            text-transform: uppercase; text-align: center; padding: 12px 18px 14px; border-radius: 18px; }}
     .cols {{ display: flex; gap: 14px; margin-top: 16px; }}
-    .col {{ flex: 1; display: flex; flex-direction: column; gap: 10px; }}
+    .col {{ flex: 1; display: flex; flex-direction: column; gap: 8px; }}
     .hd {{ background: rgba(14,14,14,.92); color: #fff; font-family: 'Oswald'; font-weight: 700; font-size: 52px; text-align: center;
            padding: 4px 10px 6px; border-radius: 14px; text-transform: uppercase; }}
     .box {{ background: rgba(14,14,14,.9); color: #fff; font-family: 'Oswald'; font-weight: 600; font-size: 34px; line-height: 1.1;
-            border-radius: 14px; padding: 12px 14px; display: flex; gap: 10px; align-items: center; min-height: 134px; opacity: 0; }}
+            border-radius: 14px; padding: 10px 14px; display: flex; gap: 10px; align-items: center; min-height: 112px; opacity: 0; }}
     .ic {{ font-size: 38px; flex: none; }}
     .rec {{ position: absolute; left: 82px; right: 150px; top: 520px; background: rgba(14,14,14,.92); color: #fff; border-radius: 22px;
             padding: 30px 30px 34px; font-family: 'Oswald'; font-weight: 600; font-size: 48px; line-height: 1.15; text-align: center; opacity: 0; }}
@@ -70,8 +70,8 @@ lista = f"""<template>
   <script>
     const tl = gsap.timeline({{ paused: true }});
 {chr(10).join(js)}
-    tl.to("#wrapL", {{ opacity: 0, duration: 0.35, ease: "power2.in" }}, 12.6);
-    tl.fromTo("#rec", {{ opacity: 0, scale: 0.92 }}, {{ opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }}, 13.0);
+    tl.to("#wrapL", {{ opacity: 0, duration: 0.35, ease: "power2.in" }}, 13.8);
+    tl.fromTo("#rec", {{ opacity: 0, scale: 0.92 }}, {{ opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }}, 14.2);
     window.__timelines["lista"] = tl;
   </script>
 </template>

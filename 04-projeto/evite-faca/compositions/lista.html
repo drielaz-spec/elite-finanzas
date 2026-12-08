@@ -9,11 +9,11 @@
     .tt { background: rgba(14,14,14,.92); color: #fff; font-family: 'Oswald'; font-weight: 700; font-size: 60px; line-height: 1.05;
            text-transform: uppercase; text-align: center; padding: 12px 18px 14px; border-radius: 18px; }
     .cols { display: flex; gap: 14px; margin-top: 16px; }
-    .col { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .col { flex: 1; display: flex; flex-direction: column; gap: 8px; }
     .hd { background: rgba(14,14,14,.92); color: #fff; font-family: 'Oswald'; font-weight: 700; font-size: 52px; text-align: center;
            padding: 4px 10px 6px; border-radius: 14px; text-transform: uppercase; }
     .box { background: rgba(14,14,14,.9); color: #fff; font-family: 'Oswald'; font-weight: 600; font-size: 34px; line-height: 1.1;
-            border-radius: 14px; padding: 12px 14px; display: flex; gap: 10px; align-items: center; min-height: 134px; opacity: 0; }
+            border-radius: 14px; padding: 10px 14px; display: flex; gap: 10px; align-items: center; min-height: 112px; opacity: 0; }
     .ic { font-size: 38px; flex: none; }
     .rec { position: absolute; left: 82px; right: 150px; top: 520px; background: rgba(14,14,14,.92); color: #fff; border-radius: 22px;
             padding: 30px 30px 34px; font-family: 'Oswald'; font-weight: 600; font-size: 48px; line-height: 1.15; text-align: center; opacity: 0; }
@@ -31,6 +31,7 @@
         <div id="e2" class="box"><span class="ic">🚫</span><span>Depositar dinheiro vivo na conta</span></div>
         <div id="e3" class="box"><span class="ic">🚫</span><span>Trazer dinheiro do Brasil sem comprovar a origem</span></div>
         <div id="e4" class="box"><span class="ic">🚫</span><span>Trocar de emprego ou largar o contrato fixo</span></div>
+        <div id="e5" class="box"><span class="ic">🚫</span><span>Autônomo: declarar renda baixa ou prejuízo</span></div>
         </div>
         <div class="col fa">
           <div id="h2" class="hd">FAÇA ISSO ✅</div>
@@ -38,7 +39,8 @@
         <div id="f1" class="box"><span class="ic">✅</span><span>Junte a entrada + 10% de gastos</span></div>
         <div id="f2" class="box"><span class="ic">✅</span><span>Tenha NIE e residência em dia</span></div>
         <div id="f3" class="box"><span class="ic">✅</span><span>Guarde nóminas e a declaração da Renta</span></div>
-        <div id="f4" class="box"><span class="ic">✅</span><span>Fale com uma broker que entende brasileiros 😉</span></div>
+        <div id="f4" class="box"><span class="ic">✅</span><span>Autônomo: declare lucro real e estável</span></div>
+        <div id="f5" class="box"><span class="ic">✅</span><span>Fale com uma broker que entende brasileiros 😉</span></div>
         </div>
       </div>
     </div>
@@ -59,8 +61,10 @@
     tl.fromTo("#f3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 7.95);
     tl.fromTo("#e4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 8.80);
     tl.fromTo("#f4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 9.65);
-    tl.to("#wrapL", { opacity: 0, duration: 0.35, ease: "power2.in" }, 12.6);
-    tl.fromTo("#rec", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 13.0);
+    tl.fromTo("#e5", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 10.50);
+    tl.fromTo("#f5", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 11.35);
+    tl.to("#wrapL", { opacity: 0, duration: 0.35, ease: "power2.in" }, 13.8);
+    tl.fromTo("#rec", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 14.2);
     window.__timelines["lista"] = tl;
   </script>
 </template>
