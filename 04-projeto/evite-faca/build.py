@@ -12,7 +12,7 @@ FONTS = """
 @font-face { font-family: 'Lufga'; src: url('assets/fonts/lufga-alt-700.woff2') format('woff2'); font-weight: 700; }
 @font-face { font-family: 'Oswald'; src: url('assets/fonts/oswald-var.woff2') format('woff2'); font-weight: 200 700; }
 """
-EVITE = ["Financiar carro ou moto", "Ser avalista de alguém", "Depositar dinheiro vivo na conta",
+EVITE = ["Financiar carro ou moto", "Ser avalista de alguém",
          "Trazer dinheiro do Brasil sem comprovar a origem", "Trocar de emprego ou largar o contrato fixo", "Autônomo: declarar renda baixa ou prejuízo"]
 FACA = ["Pague os cartões em dia", "Poupe o máximo possível para a entrada", "Tenha NIE e residência em dia",
         "Guarde nóminas e a declaração da Renta", "Autônomo: declare lucro real e estável", "Fale com uma broker que entende brasileiros 😉"]
@@ -27,8 +27,9 @@ js = ['    tl.fromTo("#tt", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration
       '    tl.fromTo("#h2", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 1.3);']
 SHOTS = [0.2, 1.0, 1.3, 14.2]
 t = 2.0
-for k in range(6):
+for k in range(max(len(EVITE), len(FACA))):
     for pre in ("e", "f"):
+        if k >= len(EVITE if pre == "e" else FACA): continue
         js.append(f'    tl.fromTo("#{pre}{k}", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }}, {t:.2f});')
         SHOTS.append(round(t, 2))
         t += 0.85
