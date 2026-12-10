@@ -87,14 +87,14 @@ cards = f"""<template>
     .sub {{ font-family: 'Inter'; font-weight: 500; font-size: 36px; line-height: 1.2; text-align: center; margin-top: 6px; }}
     .hl {{ color: {CARAMELO}; }}
     .k-t .ttl, .k-c .ttl {{ padding: 4px 0; }}
-    .top {{ position: absolute; left: 80px; right: 150px; top: 262px; opacity: 0; background: rgba(251,248,243,.95); color: {TINTA};
-            border-radius: 20px; padding: 14px 24px 16px; text-align: center; }}
-    .top .h {{ font-family: 'Instrument Serif'; font-size: 58px; line-height: 1.0; letter-spacing: -0.02em; }}
-    .top .h .n {{ font-style: italic; color: {CARAMELO}; }}
-    .top .s {{ font-family: 'Inter'; font-weight: 500; font-size: 30px; line-height: 1.2; color: {CINZA}; margin-top: 6px; }}
+    .top {{ position: absolute; left: 80px; right: 150px; top: 268px; opacity: 0; text-align: center; color: #fff;
+            font-family: 'Inter'; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em;
+            -webkit-text-stroke: 8px {TINTA}; paint-order: stroke fill; }}
+    .top .h {{ font-size: 50px; line-height: 1.04; white-space: nowrap; }}
+    .top .s {{ font-size: 31px; line-height: 1.1; margin-top: 6px; white-space: nowrap; -webkit-text-stroke: 6px {TINTA}; }}
   </style>
   <div id="root" data-composition-id="cards" data-width="{W}" data-height="{H}">
-    <div id="top" class="top"><div class="h"><span class="n">10</span> coisas ruins de morar<br>de aluguel na Espanha</div><div class="s">(e o que muda com a casa própria) 🇪🇸🏠</div></div>
+    <div id="top" class="top"><div class="h">10 coisas ruins de morar<br>de aluguel na Espanha</div><div class="s">(e o que muda com a casa própria) 🇪🇸🏠</div></div>
 {chr(10).join(body)}
   </div>
   <script>
