@@ -41,6 +41,31 @@ CARDS = [
     (87.30, 89.55, "i", "", "Mas vale a pena [estudar os números]"),
     (89.70, 94.55, "c", "", "Comente [CASA]"),
 ]
+# Páginas da lista (caixa que vai se completando): (início, fim, tipo, cabeçalho, [(entra, número, texto)])
+PAGES = [
+    (1.90, 24.90, "x", "O lado ruim do aluguel", [
+        (1.90, "01", "Dinheiro que não vira patrimônio"),
+        (5.45, "02", "Você paga a hipoteca do dono"),
+        (9.15, "03", "O aluguel pode subir na renovação"),
+        (15.95, "04", "O dono pode não renovar o contrato"),
+        (20.65, "05", "Fiança: dinheiro parado, não é seu"),
+    ]),
+    (25.05, 47.65, "x", "O lado ruim do aluguel", [
+        (25.05, "06", "Contrato, nóminas, avalista…"),
+        (30.60, "07", "Visitas com +30 pessoas na fila"),
+        (35.30, "08", "Pintar a parede? Só com permissão"),
+        (38.95, "09", "Pet ou criança? Muitos dizem não"),
+        (43.35, "10", "Mudança: dinheiro, energia, caixas"),
+    ]),
+    (50.30, 70.20, "v", "Com a casa própria", [
+        (50.30, "01", "Parte da prestação vira patrimônio"),
+        (55.10, "02", "Tipo fixo: prestação que não muda"),
+        (59.25, "03", "Ninguém te pede para sair"),
+        (61.95, "04", "Parede, pet e reforma: decisão sua"),
+        (65.75, "05", "Pode amortizar antes"),
+    ]),
+]
+CARDS = [c for c in CARDS if c[2] not in ("x", "v")]
 LABEL = {"x": "O lado ruim do aluguel", "v": "Com a casa própria", "i": "Antes de comprar"}
 
 def rich(t):
@@ -68,6 +93,20 @@ for k, (a, b, kind, num, txt) in enumerate(CARDS):
         js.append(f'    tl.fromTo("#c{k} .ic", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4, ease: "sine.out" }}, {a + 0.25:.2f});')
     js.append(f'    tl.to("#c{k}", {{ opacity: 0, duration: 0.35, ease: "power1.in" }}, {b - 0.35:.2f});')
 
+SMICON = {k: v.replace('class="ic"', 'class="ic sm"') for k, v in ICON.items()}
+for p, (a, b, kind, head, items) in enumerate(PAGES):
+    rows = "".join(
+        f'<div id="p{p}r{j}" class="li">{SMICON[kind]}<i class="nn">{n}</i>'
+        f'<span class="lt">{html.escape(t)}</span></div>' for j, (_, n, t) in enumerate(items))
+    body.append(f'    <div id="p{p}" class="card list k-{kind}"><div class="lab">{head}</div>{rows}</div>')
+    js.append(f'    tl.fromTo("#p{p}", {{ opacity: 0, y: 16 }}, {{ opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }}, {a:.2f});')
+    for j, (t0, n, _) in enumerate(items):
+        js.append(f'    tl.fromTo("#p{p}r{j}", {{ opacity: 0, x: -12 }}, {{ opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }}, {t0 + 0.1:.2f});')
+        js.append(f'    tl.set("#p{p}r{j} .nn", {{ color: "{CARAMELO}" }}, {t0 + 0.1:.2f});')
+        if j + 1 < len(items):
+            js.append(f'    tl.set("#p{p}r{j} .nn", {{ color: "{CINZA}" }}, {items[j + 1][0] + 0.1:.2f});')
+    js.append(f'    tl.to("#p{p}", {{ opacity: 0, duration: 0.35, ease: "power1.in" }}, {b - 0.35:.2f});')
+
 cards = f"""<template>
   <style>{FONTS}
     #root {{ position: absolute; inset: 0; }}
@@ -86,6 +125,13 @@ cards = f"""<template>
     .sig {{ font-family: 'Inter'; font-weight: 500; font-size: 24px; letter-spacing: .14em; color: {CINZA}; text-align: center; margin-top: 12px; }}
     .sub {{ font-family: 'Inter'; font-weight: 500; font-size: 36px; line-height: 1.2; text-align: center; margin-top: 6px; }}
     .hl {{ color: {CARAMELO}; }}
+    .list {{ padding: 18px 26px 20px; }}
+    .list .lab {{ margin-bottom: 8px; }}
+    .li {{ display: flex; align-items: center; gap: 12px; margin-top: 8px; opacity: 0; }}
+    .ic.sm {{ width: 40px; height: 40px; }}
+    .ic.sm svg {{ width: 24px; height: 24px; }}
+    .nn {{ font-family: 'Instrument Serif'; font-style: italic; font-size: 40px; color: {CINZA}; width: 40px; flex: none; line-height: 1; }}
+    .lt {{ font-family: 'Inter'; font-weight: 600; font-size: 36px; line-height: 1.15; letter-spacing: -0.01em; white-space: nowrap; }}
     .k-t .ttl, .k-c .ttl {{ padding: 4px 0; }}
     .top {{ position: absolute; left: 80px; right: 150px; top: 268px; opacity: 0; text-align: center; color: #fff;
             font-family: 'Inter'; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em;
@@ -114,9 +160,9 @@ open("index.html", "w").write(f"""<!doctype html>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-      html, body {{ margin: 0; width: {W}px; height: {H}px; overflow: hidden; background: #000; }}
+      html, body {{ margin: 0; width: {W}px; height: {H}px; overflow: hidden; background: #F4EFE8; }}
       #root {{ position: relative; width: 100%; height: 100%; overflow: hidden; }}
-      #footage {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; object-fit: cover; }}
+      #footage {{ position: absolute; left: 0; top: -60px; transform: scale(1.035); transform-origin: 50% 0; width: {W}px; height: {H}px; object-fit: cover; }}
     </style>
   </head>
   <body>
