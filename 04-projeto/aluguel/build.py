@@ -87,13 +87,20 @@ cards = f"""<template>
     .sub {{ font-family: 'Inter'; font-weight: 500; font-size: 36px; line-height: 1.2; text-align: center; margin-top: 6px; }}
     .hl {{ color: {CARAMELO}; }}
     .k-t .ttl, .k-c .ttl {{ padding: 4px 0; }}
+    .top {{ position: absolute; left: 80px; right: 150px; top: 262px; opacity: 0; background: rgba(251,248,243,.95); color: {TINTA};
+            border-radius: 20px; padding: 14px 24px 16px; text-align: center; }}
+    .top .h {{ font-family: 'Instrument Serif'; font-size: 58px; line-height: 1.0; letter-spacing: -0.02em; }}
+    .top .h .n {{ font-style: italic; color: {CARAMELO}; }}
+    .top .s {{ font-family: 'Inter'; font-weight: 500; font-size: 30px; line-height: 1.2; color: {CINZA}; margin-top: 6px; }}
   </style>
   <div id="root" data-composition-id="cards" data-width="{W}" data-height="{H}">
+    <div id="top" class="top"><div class="h"><span class="n">10</span> coisas ruins de morar<br>de aluguel na Espanha</div><div class="s">(e o que muda com a casa própria) 🇪🇸🏠</div></div>
 {chr(10).join(body)}
   </div>
   <script>
     const tl = gsap.timeline({{ paused: true }});
 {chr(10).join(js)}
+    tl.fromTo("#top", {{ opacity: 0, y: -10 }}, {{ opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }}, 0.1);
     window.__timelines["cards"] = tl;
   </script>
 </template>
