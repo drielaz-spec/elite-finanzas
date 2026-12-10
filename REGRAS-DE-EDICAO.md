@@ -23,3 +23,11 @@ Regras pedidas pela cliente. Valem para TODOS os vídeos novos.
 ## Marca
 - Títulos: Cakelan (substituta Cormorant Garamond). Apoio: Lufga (substituta Urbanist).
 - Cores: #ECCB99 creme · #BD9B68 ouro · #987342 bronze · #F9E0E0 rosa · #202020 preto.
+
+## Marca nova (Kit de marca «Driele Hipotecas», dez/2026) — usar a partir do vídeo do aluguel
+- Títulos: **Instrument Serif** (nunca tudo em maiúsculas; itálico só para números). Texto: **Inter**.
+- Cores: Areia #F4EFE8 · Linho #FBF8F3 (caixas) · Pedra #D9CFC3 · Tinta #1E1B18 (texto) · Cinza quente #6B635B · **Caramelo #8A5C3A = único destaque** (uma coisa por tela).
+- Sem degradês, sem sombras, poucos emojis, sem cores saturadas nem preto puro.
+- Movimento: fundidos suaves, sem rebote nem golpes de escala. Assinatura @drielehipotecas em cada peça.
+- Ícones de lista: ✕ terracota #A04A3C (ruim) e ✓ verde-sálvia #5C7A57 (bom), dentro de círculo, sem emoji.
+- Fontes em 04-projeto/aluguel/assets/fonts.

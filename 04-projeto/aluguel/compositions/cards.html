@@ -1,0 +1,112 @@
+<template>
+  <style>
+@font-face { font-family: 'Instrument Serif'; src: url('assets/fonts/instrumentserif-400-normal.woff2') format('woff2'); font-style: normal; }
+@font-face { font-family: 'Instrument Serif'; src: url('assets/fonts/instrumentserif-400-italic.woff2') format('woff2'); font-style: italic; }
+@font-face { font-family: 'Inter'; src: url('assets/fonts/inter-var.woff2') format('woff2'); font-weight: 100 900; }
+
+    #root { position: absolute; inset: 0; }
+    .card { position: absolute; left: 80px; right: 150px; bottom: 480px; opacity: 0;
+             background: rgba(251,248,243,.95); color: #1E1B18; border-radius: 22px; padding: 20px 28px 24px; }
+    .lab { font-family: 'Inter'; font-weight: 600; font-size: 24px; letter-spacing: .14em; text-transform: uppercase; color: #6B635B;
+            margin-bottom: 10px; }
+    .lab .n { font-family: 'Instrument Serif'; font-style: italic; font-size: 34px; letter-spacing: 0; text-transform: none;
+               color: #8A5C3A; margin-left: 6px; position: relative; top: 3px; }
+    .row { display: flex; align-items: center; gap: 22px; }
+    .ic { flex: none; width: 76px; height: 76px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .ic svg { width: 44px; height: 44px; }
+    .txt { font-family: 'Inter'; font-weight: 600; font-size: 54px; line-height: 1.1; letter-spacing: -0.01em; }
+    .k-i .txt { font-size: 50px; }
+    .ttl { font-family: 'Instrument Serif'; font-size: 92px; line-height: 0.98; letter-spacing: -0.02em; text-align: center; }
+    .sig { font-family: 'Inter'; font-weight: 500; font-size: 24px; letter-spacing: .14em; color: #6B635B; text-align: center; margin-top: 12px; }
+    .sub { font-family: 'Inter'; font-weight: 500; font-size: 36px; line-height: 1.2; text-align: center; margin-top: 6px; }
+    .hl { color: #8A5C3A; }
+    .k-t .ttl, .k-c .ttl { padding: 4px 0; }
+  </style>
+  <div id="root" data-composition-id="cards" data-width="1080" data-height="1920">
+    <div id="c0" class="card k-t"><div class="ttl">O lado ruim de viver de <span class="hl">aluguel</span></div></div>
+    <div id="c1" class="card k-x"><div class="lab">O lado ruim do aluguel <i class="n">01</i></div><div class="row"><span class="ic" style="background:#A04A3C"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></span><div class="txt">Todo mês o dinheiro sai e não volta como <span class="hl">patrimônio</span></div></div></div>
+    <div id="c2" class="card k-x"><div class="lab">O lado ruim do aluguel <i class="n">02</i></div><div class="row"><span class="ic" style="background:#A04A3C"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></span><div class="txt">Você já paga uma hipoteca: a do <span class="hl">proprietário</span></div></div></div>
+    <div id="c3" class="card k-x"><div class="lab">O lado ruim do aluguel <i class="n">03</i></div><div class="row"><span class="ic" style="background:#A04A3C"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></span><div class="txt">Na renovação, o aluguel pode <span class="hl">subir</span></div></div></div>
+    <div id="c4" class="card k-x"><div class="lab">O lado ruim do aluguel <i class="n">04</i></div><div class="row"><span class="ic" style="background:#A04A3C"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></span><div class="txt">O proprietário pode <span class="hl">não renovar</span> o contrato</div></div></div>
+    <div id="c5" class="card k-x"><div class="lab">O lado ruim do aluguel <i class="n">05</i></div><div class="row"><span class="ic" style="background:#A04A3C"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></span><div class="txt">Fiança e garantias: dinheiro parado que <span class="hl">não é seu</span></div></div></div>
+    <div id="c6" class="card k-x"><div class="lab">O lado ruim do aluguel <i class="n">06</i></div><div class="row"><span class="ic" style="background:#A04A3C"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></span><div class="txt">Contrato, nóminas, avalista… e você <span class="hl">não constrói nada</span></div></div></div>
+    <div id="c7" class="card k-x"><div class="lab">O lado ruim do aluguel <i class="n">07</i></div><div class="row"><span class="ic" style="background:#A04A3C"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></span><div class="txt">Visitar apartamento com <span class="hl">mais 30 pessoas</span> na fila</div></div></div>
+    <div id="c8" class="card k-x"><div class="lab">O lado ruim do aluguel <i class="n">08</i></div><div class="row"><span class="ic" style="background:#A04A3C"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></span><div class="txt">Pintar a parede? Primeiro, <span class="hl">permissão</span></div></div></div>
+    <div id="c9" class="card k-x"><div class="lab">O lado ruim do aluguel <i class="n">09</i></div><div class="row"><span class="ic" style="background:#A04A3C"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></span><div class="txt">Cachorro, gato, criança? Para muitos, <span class="hl">é um não</span></div></div></div>
+    <div id="c10" class="card k-x"><div class="lab">O lado ruim do aluguel <i class="n">10</i></div><div class="row"><span class="ic" style="background:#A04A3C"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg></span><div class="txt">Cada mudança custa dinheiro, energia e <span class="hl">caixas</span></div></div></div>
+    <div id="c11" class="card k-t"><div class="ttl">E o que muda com a sua <span class="hl">casa própria</span>?</div></div>
+    <div id="c12" class="card k-v"><div class="lab">Com a casa própria <i class="n">01</i></div><div class="row"><span class="ic" style="background:#5C7A57"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="txt">Parte do que você paga vira <span class="hl">patrimônio seu</span></div></div></div>
+    <div id="c13" class="card k-v"><div class="lab">Com a casa própria <i class="n">02</i></div><div class="row"><span class="ic" style="background:#5C7A57"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="txt">Tipo fixo: a prestação <span class="hl">não muda</span> durante o prazo</div></div></div>
+    <div id="c14" class="card k-v"><div class="lab">Com a casa própria <i class="n">03</i></div><div class="row"><span class="ic" style="background:#5C7A57"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="txt">Ninguém te pede <span class="hl">para sair</span></div></div></div>
+    <div id="c15" class="card k-v"><div class="lab">Com a casa própria <i class="n">04</i></div><div class="row"><span class="ic" style="background:#5C7A57"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="txt">A parede, o pet e a reforma: <span class="hl">decisão sua</span></div></div></div>
+    <div id="c16" class="card k-v"><div class="lab">Com a casa própria <i class="n">05</i></div><div class="row"><span class="ic" style="background:#5C7A57"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="txt">Pode <span class="hl">amortizar antes</span>, conforme o contrato</div></div></div>
+    <div id="c17" class="card k-i"><div class="lab">Antes de comprar</div><div class="row"><div class="txt">Comprar também tem custos: entrada, impostos, comunidade, IBI, <span class="hl">seguro</span></div></div></div>
+    <div id="c18" class="card k-i"><div class="lab">Antes de comprar</div><div class="row"><div class="txt">O primeiro passo é <span class="hl">fazer as contas</span></div></div></div>
+    <div id="c19" class="card k-i"><div class="lab">Antes de comprar</div><div class="row"><div class="txt">Pagar aluguel não significa que você <span class="hl">pode pagar</span> uma hipoteca</div></div></div>
+    <div id="c20" class="card k-i"><div class="lab">Antes de comprar</div><div class="row"><div class="txt">Mas vale a pena <span class="hl">estudar os números</span></div></div></div>
+    <div id="c21" class="card k-c"><div class="ttl">Comente <span class="hl">CASA</span></div><div class="sub">e vamos estudar o seu financiamento</div><div class="sig">@drielehipotecas</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#c0", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.10);
+    tl.to("#c0", { opacity: 0, duration: 0.35, ease: "power1.in" }, 1.45);
+    tl.fromTo("#c1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 1.90);
+    tl.fromTo("#c1 .ic", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 2.15);
+    tl.to("#c1", { opacity: 0, duration: 0.35, ease: "power1.in" }, 5.00);
+    tl.fromTo("#c2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 5.45);
+    tl.fromTo("#c2 .ic", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 5.70);
+    tl.to("#c2", { opacity: 0, duration: 0.35, ease: "power1.in" }, 8.65);
+    tl.fromTo("#c3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 9.15);
+    tl.fromTo("#c3 .ic", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 9.40);
+    tl.to("#c3", { opacity: 0, duration: 0.35, ease: "power1.in" }, 15.45);
+    tl.fromTo("#c4", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 15.95);
+    tl.fromTo("#c4 .ic", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 16.20);
+    tl.to("#c4", { opacity: 0, duration: 0.35, ease: "power1.in" }, 20.15);
+    tl.fromTo("#c5", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 20.65);
+    tl.fromTo("#c5 .ic", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 20.90);
+    tl.to("#c5", { opacity: 0, duration: 0.35, ease: "power1.in" }, 24.55);
+    tl.fromTo("#c6", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 25.05);
+    tl.fromTo("#c6 .ic", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 25.30);
+    tl.to("#c6", { opacity: 0, duration: 0.35, ease: "power1.in" }, 30.05);
+    tl.fromTo("#c7", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 30.60);
+    tl.fromTo("#c7 .ic", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 30.85);
+    tl.to("#c7", { opacity: 0, duration: 0.35, ease: "power1.in" }, 34.80);
+    tl.fromTo("#c8", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 35.30);
+    tl.fromTo("#c8 .ic", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 35.55);
+    tl.to("#c8", { opacity: 0, duration: 0.35, ease: "power1.in" }, 38.45);
+    tl.fromTo("#c9", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 38.95);
+    tl.fromTo("#c9 .ic", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 39.20);
+    tl.to("#c9", { opacity: 0, duration: 0.35, ease: "power1.in" }, 42.85);
+    tl.fromTo("#c10", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 43.35);
+    tl.fromTo("#c10 .ic", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 43.60);
+    tl.to("#c10", { opacity: 0, duration: 0.35, ease: "power1.in" }, 47.30);
+    tl.fromTo("#c11", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 47.85);
+    tl.to("#c11", { opacity: 0, duration: 0.35, ease: "power1.in" }, 49.75);
+    tl.fromTo("#c12", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 50.30);
+    tl.fromTo("#c12 .ic", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 50.55);
+    tl.to("#c12", { opacity: 0, duration: 0.35, ease: "power1.in" }, 54.65);
+    tl.fromTo("#c13", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 55.10);
+    tl.fromTo("#c13 .ic", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 55.35);
+    tl.to("#c13", { opacity: 0, duration: 0.35, ease: "power1.in" }, 58.75);
+    tl.fromTo("#c14", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 59.25);
+    tl.fromTo("#c14 .ic", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 59.50);
+    tl.to("#c14", { opacity: 0, duration: 0.35, ease: "power1.in" }, 61.45);
+    tl.fromTo("#c15", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 61.95);
+    tl.fromTo("#c15 .ic", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 62.20);
+    tl.to("#c15", { opacity: 0, duration: 0.35, ease: "power1.in" }, 65.25);
+    tl.fromTo("#c16", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 65.75);
+    tl.fromTo("#c16 .ic", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "sine.out" }, 66.00);
+    tl.to("#c16", { opacity: 0, duration: 0.35, ease: "power1.in" }, 69.85);
+    tl.fromTo("#c17", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 70.35);
+    tl.to("#c17", { opacity: 0, duration: 0.35, ease: "power1.in" }, 74.80);
+    tl.fromTo("#c18", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 75.30);
+    tl.to("#c18", { opacity: 0, duration: 0.35, ease: "power1.in" }, 80.45);
+    tl.fromTo("#c19", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 83.10);
+    tl.to("#c19", { opacity: 0, duration: 0.35, ease: "power1.in" }, 86.85);
+    tl.fromTo("#c20", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 87.30);
+    tl.to("#c20", { opacity: 0, duration: 0.35, ease: "power1.in" }, 89.20);
+    tl.fromTo("#c21", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 89.70);
+    tl.to("#c21", { opacity: 0, duration: 0.35, ease: "power1.in" }, 94.20);
+    window.__timelines["cards"] = tl;
+  </script>
+</template>
