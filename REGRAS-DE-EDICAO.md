@@ -31,3 +31,5 @@ Regras pedidas pela cliente. Valem para TODOS os vídeos novos.
 - Movimento: fundidos suaves, sem rebote nem golpes de escala. Assinatura @drielehipotecas em cada peça.
 - Ícones de lista: ✕ terracota #A04A3C (ruim) e ✓ verde-sálvia #5C7A57 (bom), dentro de círculo, sem emoji.
 - Fontes em 04-projeto/aluguel/assets/fonts.
+
+- Voz dela: usar o som ORIGINAL da gravação, sem redução de ruído nem EQ (só volume). «O som ficou esquisito, deixa tal como estava a voz minha.»
