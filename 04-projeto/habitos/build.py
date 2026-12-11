@@ -34,8 +34,8 @@ ICON = {
  "clock": '<circle cx="24" cy="24" r="15"/><path d="M24 15v9l6 4"/>',
  "eyeoff": '<path d="M6 24s7-11 18-11 18 11 18 11-7 11-18 11S6 24 6 24z"/><circle cx="24" cy="24" r="5"/><path d="M10 38 38 10"/>',
 }
-def svg(name, size):
-    return (f'<svg width="{size}" height="{size}" viewBox="0 0 48 48" fill="none" stroke="{TINTA}" stroke-width="2.4" '
+def svg(name, size, color=LINHO, sw=2.9):
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 48 48" fill="none" stroke="{color}" stroke-width="{sw}" '
             f'stroke-linecap="round" stroke-linejoin="round">{ICON[name]}</svg>')
 
 # hábito i (1..12): frase do card, ícone, coluna (0 ajuda, 1 não vê, 2 atrapalha), atraso do «voo» após o início da resposta
@@ -140,7 +140,7 @@ for i in range(1, 13):
     t_fly = a["out"] + fly
     sx, sy = slots[i]
     # card central: disco com ícone + frase
-    cards.append(f'<div class="card" id="k{i}"><div class="kdisc" id="kd{i}">{svg(ic, 58)}</div>'
+    cards.append(f'<div class="card" id="k{i}"><div class="kdisc" id="kd{i}">{svg(ic, 62)}</div>'
                  f'<div class="kt">{html.escape(phrase)}</div></div>')
     # ícone que voa para a coluna (posição final = slot)
     icons.append(f'<div class="slot" id="s{i}" style="left:{sx:.1f}px;top:{sy}px">{svg(ic, 44)}</div>')
@@ -176,11 +176,11 @@ html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: {AREIA}
         letter-spacing: 0.04em; color: {TINTA}; text-transform: uppercase; }}
 .ul {{ width: 64px; height: 3px; background: {CARAMELO}; margin: 12px auto 0; transform: scaleX(0); }}
 .vline {{ position: absolute; top: 262px; width: 2px; height: 318px; background: {CINZA}; opacity: 0.55; transform-origin: top; }}
-.slot {{ position: absolute; width: {SLOT}px; height: {SLOT}px; border-radius: 50%; background: {LINHO};
-         border: 1.5px solid {PEDRA}; display: flex; align-items: center; justify-content: center; opacity: 0; }}
+.slot {{ position: absolute; width: {SLOT}px; height: {SLOT}px; border-radius: 50%; background: {CARAMELO};
+         border: none; display: flex; align-items: center; justify-content: center; opacity: 0; }}
 .card {{ position: absolute; top: {CARD_Y}px; left: {L}px; width: {R - L}px; height: {CARD_H}px; display: flex;
          align-items: center; justify-content: center; gap: 22px; opacity: 0; }}
-.kdisc {{ width: 96px; height: 96px; border-radius: 50%; background: {LINHO}; border: 1.5px solid {PEDRA};
+.kdisc {{ width: 104px; height: 104px; border-radius: 50%; background: {CARAMELO}; border: none;
           display: flex; align-items: center; justify-content: center; flex: none; }}
 .kt {{ font-family: 'Instrument Serif'; font-size: 58px; line-height: 1.02; color: {TINTA}; background: {LINHO};
        padding: 8px 22px 12px; border-radius: 14px; max-width: 700px; }}
