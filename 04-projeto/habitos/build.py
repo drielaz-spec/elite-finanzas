@@ -65,7 +65,7 @@ for k, p in enumerate(P):
         nxt = next(x for x in P[k + 1:] if x["kind"] == "a")
         ans[p["i"]] = nxt
 
-SLOT, GAP, ROW0, ROWH = 72, 12, 340, 82
+SLOT, GAP, ROW0, ROWH = 72, 12, 330, 84
 count = [0, 0, 0]
 slots = {}
 for i in range(1, 13):
@@ -101,65 +101,73 @@ for old, new in FIXES:
 words = [w for w in words if w[0]]
 KEY = re.compile(r"^(ajuda|atrapalha|depende|aten[çc][ãa]o|200|150|mil|poupan[çc]a|d[íi]vidas|extrato|coluna)", re.I)
 groups, cur = [], []
-for k, w in enumerate(words):
+ela = [w for w in words if w[4] == "ela"]
+for k, w in enumerate(ela):
     cur.append(w)
-    nxt = words[k + 1] if k + 1 < len(words) else None
-    brk = (nxt is None or nxt[4] != w[4] or w[3] or re.search(r"[.,?!:]$", w[0]) or (nxt[1] - w[2]) > 0.35
-           or len(cur) >= 3)
+    nxt = ela[k + 1] if k + 1 < len(ela) else None
+    brk = (nxt is None or w[3] or re.search(r"[.,?!:]$", w[0]) or (nxt[1] - w[2]) > 0.35 or len(cur) >= 3)
     if brk:
         groups.append(cur); cur = []
+QTXT = json.load(open("assets/questions.json"))
+QTXT[0] = "Hábitos do dia a dia: ajudam, o banco não vê, ou atrapalham a sua hipoteca?"
 caps_html, caps_js = [], []
 for gi, g in enumerate(groups):
     a = g[0][1]
     b = max(g[-1][2], a + 0.4)
-    nxt = groups[gi + 1][0][1] if gi + 1 < len(groups) else DUR
+    later = [x[0][1] for x in groups[gi + 1:]]
+    nxt = later[0] if later else DUR
     b = min(b + 0.25, nxt - 0.02)
-    who = g[0][4]
+    # não invadir a pergunta seguinte
+    for p in P:
+        if p["kind"] == "q" and a < p["out"] < b:
+            b = p["out"] - 0.02
     spans = []
     for w in g:
         t = html.escape(w[0].rstrip(","))
         cls = ' class="k"' if KEY.match(w[0]) else ""
         spans.append(f"<span{cls}>{t}</span>")
     cid = f"c{gi}"
-    caps_html.append(f'<div class="cap {who}" id="{cid}">{" ".join(spans)}</div>')
+    caps_html.append(f'<div class="cap ela" id="{cid}">{" ".join(spans)}</div>')
     caps_js.append(f'tl.set("#{cid}", {{ opacity: 1 }}, {a:.2f}); tl.set("#{cid}", {{ opacity: 0 }}, {b:.2f});')
+for p in P:
+    if p["kind"] != "q":
+        continue
+    i = p["i"]; cid = f"qa{i}"
+    caps_html.append(f'<div class="qcap" id="{cid}"><span>{html.escape(QTXT[i])}</span></div>')
+    caps_js.append(f'tl.fromTo("#{cid}", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }}, {p["voice_at"]:.2f}); '
+                   f'tl.set("#{cid}", {{ opacity: 0 }}, {p["out"] + p["dur"] - 0.02:.2f});')
 
 # ---------- cabeçalho, linhas, slots ----------
 head = []
 for c, name in enumerate(COLS):
     x = L + c * COLW
     head.append(f'<div class="colh" id="h{c}" style="left:{x:.1f}px;width:{COLW:.1f}px">{html.escape(name)}'
-                f'<div class="ul" id="u{c}"></div></div>')
+                '</div>')
 lines = "".join(f'<div class="vline" id="vl{c}" style="left:{L + c * COLW:.1f}px"></div>' for c in (1, 2))
 
-icons, cards, js = [], [], []
+TILE_X, TILE_Y, TILE = 96, 840, 124        # quadrado grande à esquerda do rosto (como na referência)
+icons, cards, js, sfx = [], [], [], []
 for i in range(1, 13):
     phrase, ic, c, fly = HAB[i]
     q, a = qpiece[i], ans[i]
     t_in = q["out"] + 0.05
     t_fly = a["out"] + fly
     sx, sy = slots[i]
-    # card central: disco com ícone + frase
-    cards.append(f'<div class="card" id="k{i}"><div class="kdisc" id="kd{i}">{svg(ic, 62)}</div>'
-                 f'<div class="kt">{html.escape(phrase)}</div></div>')
-    # ícone que voa para a coluna (posição final = slot)
     icons.append(f'<div class="slot" id="s{i}" style="left:{sx:.1f}px;top:{sy}px">{svg(ic, 44)}</div>')
-    js.append(f'tl.fromTo("#k{i}", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }}, {t_in:.2f});')
-    # o ícone sai do disco do card (centro) e vai para o slot
-    kd_x = CX - 34 - 0                       # aproximado; o card é centrado, o disco fica à esquerda do texto
-    js.append(f'tl.fromTo("#s{i}", {{ opacity: 0, scale: 1.5, x: () => cardDiscX({i}) - {sx + SLOT / 2:.1f}, y: {CARD_Y + CARD_H / 2 - sy - SLOT / 2:.1f} }}, '
-              f'{{ opacity: 1, scale: 1, x: 0, y: 0, duration: 0.75, ease: "power3.inOut" }}, {t_fly:.2f});')
-    js.append(f'tl.to("#kd{i}", {{ opacity: 0, duration: 0.15 }}, {t_fly:.2f});')
-    js.append(f'tl.to("#k{i}", {{ opacity: 0, duration: 0.4 }}, {t_fly + 0.55:.2f});')
-    js.append(f'tl.fromTo("#u{c}", {{ scaleX: 0 }}, {{ scaleX: 1, duration: 0.35, ease: "power2.out" }}, {t_fly + 0.6:.2f});')
-    js.append(f'tl.to("#u{c}", {{ scaleX: 0, duration: 0.35, ease: "power2.in" }}, {t_fly + 2.0:.2f});')
+    dx = TILE_X + TILE / 2 - (sx + SLOT / 2); dy = TILE_Y + TILE / 2 - (sy + SLOT / 2); sc = TILE / SLOT
+    js.append(f'tl.fromTo("#s{i}", {{ opacity: 0, scale: {sc * 0.7:.2f}, x: {dx:.1f}, y: {dy:.1f} }}, '
+              f'{{ opacity: 1, scale: {sc:.2f}, duration: 0.35, ease: "back.out(1.6)" }}, {t_in:.2f});')
+    js.append(f'tl.to("#s{i}", {{ scale: 1, x: 0, y: 0, duration: 0.7, ease: "power3.inOut" }}, {t_fly:.2f});')
+    sfx.append(("pop", round(t_in, 3)))
+    sfx.append(("whoosh", round(t_fly, 3)))
+json.dump(sfx, open("assets/sfx-times.json", "w"))
 
 # abertura: cabeçalhos entram enquanto a voz IA diz «ajudam, o banco não vê, ou atrapalham»
 q0 = qpiece[0]
 OPEN = json.load(open("assets/open-times.json"))      # instantes das três palavras na pergunta 0
 for c in range(3):
     js.insert(0, f'tl.fromTo("#h{c}", {{ opacity: 0, y: 10 }}, {{ opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }}, {OPEN[c]:.2f});')
-js.insert(0, 'tl.fromTo(".vline", { scaleY: 0 }, { scaleY: 1, duration: 0.6, ease: "power2.out", stagger: 0.15 }, 0.2);')
+js.insert(0, 'tl.fromTo(".vline", { scaleY: 0 }, { scaleY: 1, duration: 0.8, ease: "power2.out", stagger: 0.15 }, 0.2);')
 
 # fechamento / CTA
 cta_t = P[-1]["out"] + 0.6
@@ -172,30 +180,24 @@ css = f"""
 html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: {AREIA}; }}
 #root {{ position: relative; width: {W}px; height: {H}px; overflow: hidden; background: {AREIA}; }}
 #footage {{ position: absolute; inset: 0; width: {W}px; height: {H}px; object-fit: cover; }}
-.colh {{ position: absolute; top: 268px; text-align: center; font-family: 'Inter'; font-weight: 500; font-size: 28px; white-space: nowrap;
-        letter-spacing: 0.04em; color: {TINTA}; text-transform: uppercase; }}
-.ul {{ width: 64px; height: 3px; background: {CARAMELO}; margin: 12px auto 0; transform: scaleX(0); }}
-.vline {{ position: absolute; top: 262px; width: 2px; height: 318px; background: {CINZA}; opacity: 0.55; transform-origin: top; }}
-.slot {{ position: absolute; width: {SLOT}px; height: {SLOT}px; border-radius: 50%; background: {CARAMELO};
-         border: none; display: flex; align-items: center; justify-content: center; opacity: 0; }}
-.card {{ position: absolute; top: {CARD_Y}px; left: {L}px; width: {R - L}px; height: {CARD_H}px; display: flex;
-         align-items: center; justify-content: center; gap: 22px; opacity: 0; }}
-.kdisc {{ width: 104px; height: 104px; border-radius: 50%; background: {CARAMELO}; border: none;
-          display: flex; align-items: center; justify-content: center; flex: none; }}
-.kt {{ font-family: 'Instrument Serif'; font-size: 58px; line-height: 1.02; color: {TINTA}; background: {LINHO};
-       padding: 8px 22px 12px; border-radius: 14px; max-width: 700px; }}
-.cta .kt {{ font-size: 48px; text-align: center; max-width: 820px; }}
+.colh {{ position: absolute; top: 262px; text-align: center; font-family: 'Instrument Serif'; font-size: 42px; white-space: nowrap;
+        line-height: 1; color: {TINTA}; }}
+.vline {{ position: absolute; top: 262px; width: 0; height: 520px; border-left: 3px dashed {CARAMELO}; transform-origin: top; }}
+.slot {{ position: absolute; width: {SLOT}px; height: {SLOT}px; border-radius: 16px; background: {CARAMELO};
+         display: flex; align-items: center; justify-content: center; opacity: 0; }}
+.card {{ position: absolute; top: 600px; left: {L}px; width: {R - L}px; height: 112px; display: flex;
+         align-items: center; justify-content: center; opacity: 0; }}
+.kt {{ font-family: 'Instrument Serif'; font-size: 48px; line-height: 1.04; color: {TINTA}; background: {LINHO};
+       padding: 8px 22px 12px; border-radius: 14px; text-align: center; max-width: 820px; }}
 .acc {{ color: {CARAMELO}; }}
-.cap {{ position: absolute; top: 1330px; left: {L}px; width: {R - L}px; text-align: center; opacity: 0; }}
-.cap span {{ display: inline-block; font-family: 'Inter'; font-weight: 600; font-size: 46px; line-height: 1.25;
-             padding: 4px 10px; margin: 0 -2px; }}
-.cap.ela span {{ background: {LINHO}; color: {TINTA}; }}
-.cap.ia span {{ background: {TINTA}; color: {LINHO}; }}
-.cap.ela span.k {{ background: {PEDRA}; }}
-.cap.ia span.k {{ color: {PEDRA}; }}
-.cap span:first-child {{ border-radius: 10px 0 0 10px; }}
-.cap span:last-child {{ border-radius: 0 10px 10px 0; }}
-.cap span:only-child {{ border-radius: 10px; }}
+.cap {{ position: absolute; top: 1330px; left: {L}px; width: {R - L}px; text-align: center; opacity: 0;
+        font-family: 'Inter'; font-weight: 700; font-size: 52px; line-height: 1.15; color: {LINHO};
+        -webkit-text-stroke: 7px {TINTA}; paint-order: stroke fill; }}
+.cap span.k {{ font-weight: 800; color: {PEDRA}; }}
+.qcap {{ position: absolute; top: 1300px; left: {L}px; width: {R - L}px; text-align: center; opacity: 0;
+         font-family: 'Instrument Serif'; font-size: 62px; line-height: 1.25; }}
+.qcap span {{ background: {LINHO}; color: {TINTA}; padding: 2px 18px 8px; border-radius: 14px;
+              -webkit-box-decoration-break: clone; box-decoration-break: clone; }}
 """
 
 body = f"""<!doctype html>
@@ -210,7 +212,6 @@ body = f"""<!doctype html>
     {lines}
     {''.join(head)}
     {''.join(icons)}
-    {''.join(cards)}
     {cta}
     {''.join(caps_html)}
   </div>
@@ -218,11 +219,6 @@ body = f"""<!doctype html>
 <script>
   window.__timelines = window.__timelines || {{}};
   const tl = gsap.timeline({{ paused: true }});
-  function cardDiscX(i) {{
-    const k = document.getElementById("k" + i); const d = document.getElementById("kd" + i);
-    const was = k.style.opacity; const r = d.getBoundingClientRect(); const rr = document.getElementById("root").getBoundingClientRect();
-    return (r.left - rr.left) + r.width / 2;
-  }}
   {chr(10).join('  ' + j for j in js)}
   {chr(10).join('  ' + j for j in caps_js)}
   tl.set({{}}, {{}}, {DUR});

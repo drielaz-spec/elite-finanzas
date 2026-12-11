@@ -11,30 +11,24 @@
 html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F4EFE8; }
 #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #F4EFE8; }
 #footage { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
-.colh { position: absolute; top: 268px; text-align: center; font-family: 'Inter'; font-weight: 500; font-size: 28px; white-space: nowrap;
-        letter-spacing: 0.04em; color: #1E1B18; text-transform: uppercase; }
-.ul { width: 64px; height: 3px; background: #8A5C3A; margin: 12px auto 0; transform: scaleX(0); }
-.vline { position: absolute; top: 262px; width: 2px; height: 318px; background: #6B635B; opacity: 0.55; transform-origin: top; }
-.slot { position: absolute; width: 72px; height: 72px; border-radius: 50%; background: #8A5C3A;
-         border: none; display: flex; align-items: center; justify-content: center; opacity: 0; }
+.colh { position: absolute; top: 262px; text-align: center; font-family: 'Instrument Serif'; font-size: 42px; white-space: nowrap;
+        line-height: 1; color: #1E1B18; }
+.vline { position: absolute; top: 262px; width: 0; height: 520px; border-left: 3px dashed #8A5C3A; transform-origin: top; }
+.slot { position: absolute; width: 72px; height: 72px; border-radius: 16px; background: #8A5C3A;
+         display: flex; align-items: center; justify-content: center; opacity: 0; }
 .card { position: absolute; top: 600px; left: 80px; width: 850px; height: 112px; display: flex;
-         align-items: center; justify-content: center; gap: 22px; opacity: 0; }
-.kdisc { width: 104px; height: 104px; border-radius: 50%; background: #8A5C3A; border: none;
-          display: flex; align-items: center; justify-content: center; flex: none; }
-.kt { font-family: 'Instrument Serif'; font-size: 58px; line-height: 1.02; color: #1E1B18; background: #FBF8F3;
-       padding: 8px 22px 12px; border-radius: 14px; max-width: 700px; }
-.cta .kt { font-size: 48px; text-align: center; max-width: 820px; }
+         align-items: center; justify-content: center; opacity: 0; }
+.kt { font-family: 'Instrument Serif'; font-size: 48px; line-height: 1.04; color: #1E1B18; background: #FBF8F3;
+       padding: 8px 22px 12px; border-radius: 14px; text-align: center; max-width: 820px; }
 .acc { color: #8A5C3A; }
-.cap { position: absolute; top: 1330px; left: 80px; width: 850px; text-align: center; opacity: 0; }
-.cap span { display: inline-block; font-family: 'Inter'; font-weight: 600; font-size: 46px; line-height: 1.25;
-             padding: 4px 10px; margin: 0 -2px; }
-.cap.ela span { background: #FBF8F3; color: #1E1B18; }
-.cap.ia span { background: #1E1B18; color: #FBF8F3; }
-.cap.ela span.k { background: #D9CFC3; }
-.cap.ia span.k { color: #D9CFC3; }
-.cap span:first-child { border-radius: 10px 0 0 10px; }
-.cap span:last-child { border-radius: 0 10px 10px 0; }
-.cap span:only-child { border-radius: 10px; }
+.cap { position: absolute; top: 1330px; left: 80px; width: 850px; text-align: center; opacity: 0;
+        font-family: 'Inter'; font-weight: 700; font-size: 52px; line-height: 1.15; color: #FBF8F3;
+        -webkit-text-stroke: 7px #1E1B18; paint-order: stroke fill; }
+.cap span.k { font-weight: 800; color: #D9CFC3; }
+.qcap { position: absolute; top: 1300px; left: 80px; width: 850px; text-align: center; opacity: 0;
+         font-family: 'Instrument Serif'; font-size: 62px; line-height: 1.25; }
+.qcap span { background: #FBF8F3; color: #1E1B18; padding: 2px 18px 8px; border-radius: 14px;
+              -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 </style></head>
 <body>
 <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="125.4">
@@ -42,229 +36,154 @@ html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F4EFE
   <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="125.4" data-track-index="1"></audio>
   <div id="top" class="clip" data-start="0" data-duration="125.4" data-track-index="2" style="position:absolute;inset:0">
     <div class="vline" id="vl1" style="left:363.3px"></div><div class="vline" id="vl2" style="left:646.7px"></div>
-    <div class="colh" id="h0" style="left:80.0px;width:283.3px">Ajuda<div class="ul" id="u0"></div></div><div class="colh" id="h1" style="left:363.3px;width:283.3px">O banco não vê<div class="ul" id="u1"></div></div><div class="colh" id="h2" style="left:646.7px;width:283.3px">Atrapalha<div class="ul" id="u2"></div></div>
-    <div class="slot" id="s1" style="left:101.7px;top:340px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="13" width="34" height="24" rx="4"/><path d="M7 20h34"/><circle cx="33" cy="28" r="2"/></svg></div><div class="slot" id="s2" style="left:385.0px;top:340px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="38" height="22" rx="3"/><circle cx="24" cy="24" r="5"/><path d="M11 19v10M37 19v10"/></svg></div><div class="slot" id="s3" style="left:668.3px;top:340px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 31h34v-7l-4-8H11l-4 8z"/><circle cx="14" cy="33" r="3"/><circle cx="34" cy="33" r="3"/><path d="M7 24h34"/></svg></div><div class="slot" id="s4" style="left:752.3px;top:340px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 23 42 8 34 40 24 29z"/><path d="M24 29 42 8"/></svg></div><div class="slot" id="s5" style="left:836.3px;top:340px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="10" width="28" height="28" rx="6"/><circle cx="18" cy="18" r="1.6"/><circle cx="24" cy="24" r="1.6"/><circle cx="30" cy="30" r="1.6"/></svg></div><div class="slot" id="s6" style="left:668.3px;top:422px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M16 24h16"/></svg></div><div class="slot" id="s7" style="left:185.7px;top:340px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="24" rx="4"/><path d="M6 19h36M12 30h9"/></svg></div><div class="slot" id="s8" style="left:752.3px;top:422px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="7" width="24" height="30" rx="2"/><path d="M10 12v29h22M19 15h14M19 21h14M19 27h9"/></svg></div><div class="slot" id="s9" style="left:269.7px;top:340px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17h20v19a5 5 0 0 1-5 5H19a5 5 0 0 1-5-5z"/><path d="M17 10h14v7H17z"/><circle cx="24" cy="29" r="4"/></svg></div><div class="slot" id="s10" style="left:836.3px;top:422px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18h28l-2 22H12z"/><path d="M18 18v-4a6 6 0 0 1 12 0v4"/></svg></div><div class="slot" id="s11" style="left:668.3px;top:504px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M24 15v9l6 4"/></svg></div><div class="slot" id="s12" style="left:469.0px;top:340px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24s7-11 18-11 18 11 18 11-7 11-18 11S6 24 6 24z"/><circle cx="24" cy="24" r="5"/><path d="M10 38 38 10"/></svg></div>
-    <div class="card" id="k1"><div class="kdisc" id="kd1"><svg width="62" height="62" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="13" width="34" height="24" rx="4"/><path d="M7 20h34"/><circle cx="33" cy="28" r="2"/></svg></div><div class="kt">Salário sempre na mesma conta</div></div><div class="card" id="k2"><div class="kdisc" id="kd2"><svg width="62" height="62" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="38" height="22" rx="3"/><circle cx="24" cy="24" r="5"/><path d="M11 19v10M37 19v10"/></svg></div><div class="kt">Pagar o aluguel em dinheiro</div></div><div class="card" id="k3"><div class="kdisc" id="kd3"><svg width="62" height="62" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 31h34v-7l-4-8H11l-4 8z"/><circle cx="14" cy="33" r="3"/><circle cx="34" cy="33" r="3"/><path d="M7 24h34"/></svg></div><div class="kt">Financiar um carro</div></div><div class="card" id="k4"><div class="kdisc" id="kd4"><svg width="62" height="62" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 23 42 8 34 40 24 29z"/><path d="M24 29 42 8"/></svg></div><div class="kt">Mandar dinheiro à família</div></div><div class="card" id="k5"><div class="kdisc" id="kd5"><svg width="62" height="62" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="10" width="28" height="28" rx="6"/><circle cx="18" cy="18" r="1.6"/><circle cx="24" cy="24" r="1.6"/><circle cx="30" cy="30" r="1.6"/></svg></div><div class="kt">Apostas online</div></div><div class="card" id="k6"><div class="kdisc" id="kd6"><svg width="62" height="62" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M16 24h16"/></svg></div><div class="kt">Conta no negativo</div></div><div class="card" id="k7"><div class="kdisc" id="kd7"><svg width="62" height="62" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="24" rx="4"/><path d="M6 19h36M12 30h9"/></svg></div><div class="kt">Usar cartão de crédito</div></div><div class="card" id="k8"><div class="kdisc" id="kd8"><svg width="62" height="62" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="7" width="24" height="30" rx="2"/><path d="M10 12v29h22M19 15h14M19 21h14M19 27h9"/></svg></div><div class="kt">Vários empréstimos pequenos</div></div><div class="card" id="k9"><div class="kdisc" id="kd9"><svg width="62" height="62" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17h20v19a5 5 0 0 1-5 5H19a5 5 0 0 1-5-5z"/><path d="M17 10h14v7H17z"/><circle cx="24" cy="29" r="4"/></svg></div><div class="kt">Guardar dinheiro todo mês</div></div><div class="card" id="k10"><div class="kdisc" id="kd10"><svg width="62" height="62" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18h28l-2 22H12z"/><path d="M18 18v-4a6 6 0 0 1 12 0v4"/></svg></div><div class="kt">Comprar tudo parcelado</div></div><div class="card" id="k11"><div class="kdisc" id="kd11"><svg width="62" height="62" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M24 15v9l6 4"/></svg></div><div class="kt">Atrasar pagamentos</div></div><div class="card" id="k12"><div class="kdisc" id="kd12"><svg width="62" height="62" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24s7-11 18-11 18 11 18 11-7 11-18 11S6 24 6 24z"/><circle cx="24" cy="24" r="5"/><path d="M10 38 38 10"/></svg></div><div class="kt">Renda extra sem declarar</div></div>
+    <div class="colh" id="h0" style="left:80.0px;width:283.3px">Ajuda</div><div class="colh" id="h1" style="left:363.3px;width:283.3px">O banco não vê</div><div class="colh" id="h2" style="left:646.7px;width:283.3px">Atrapalha</div>
+    <div class="slot" id="s1" style="left:101.7px;top:330px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="13" width="34" height="24" rx="4"/><path d="M7 20h34"/><circle cx="33" cy="28" r="2"/></svg></div><div class="slot" id="s2" style="left:385.0px;top:330px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="13" width="38" height="22" rx="3"/><circle cx="24" cy="24" r="5"/><path d="M11 19v10M37 19v10"/></svg></div><div class="slot" id="s3" style="left:668.3px;top:330px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 31h34v-7l-4-8H11l-4 8z"/><circle cx="14" cy="33" r="3"/><circle cx="34" cy="33" r="3"/><path d="M7 24h34"/></svg></div><div class="slot" id="s4" style="left:752.3px;top:330px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 23 42 8 34 40 24 29z"/><path d="M24 29 42 8"/></svg></div><div class="slot" id="s5" style="left:836.3px;top:330px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="10" width="28" height="28" rx="6"/><circle cx="18" cy="18" r="1.6"/><circle cx="24" cy="24" r="1.6"/><circle cx="30" cy="30" r="1.6"/></svg></div><div class="slot" id="s6" style="left:668.3px;top:414px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M16 24h16"/></svg></div><div class="slot" id="s7" style="left:185.7px;top:330px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="24" rx="4"/><path d="M6 19h36M12 30h9"/></svg></div><div class="slot" id="s8" style="left:752.3px;top:414px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="7" width="24" height="30" rx="2"/><path d="M10 12v29h22M19 15h14M19 21h14M19 27h9"/></svg></div><div class="slot" id="s9" style="left:269.7px;top:330px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17h20v19a5 5 0 0 1-5 5H19a5 5 0 0 1-5-5z"/><path d="M17 10h14v7H17z"/><circle cx="24" cy="29" r="4"/></svg></div><div class="slot" id="s10" style="left:836.3px;top:414px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18h28l-2 22H12z"/><path d="M18 18v-4a6 6 0 0 1 12 0v4"/></svg></div><div class="slot" id="s11" style="left:668.3px;top:498px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="15"/><path d="M24 15v9l6 4"/></svg></div><div class="slot" id="s12" style="left:469.0px;top:330px"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#FBF8F3" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24s7-11 18-11 18 11 18 11-7 11-18 11S6 24 6 24z"/><circle cx="24" cy="24" r="5"/><path d="M10 38 38 10"/></svg></div>
     <div class="card cta" id="cta"><div class="kt">Comenta <span class="acc">EXTRATO</span><br>e diz em qual coluna cai o seu mês</div></div>
-    <div class="cap ia" id="c0"><span>Hábitos</span> <span>do</span> <span>dia</span></div><div class="cap ia" id="c1"><span>a</span> <span>dia.</span></div><div class="cap ia" id="c2"><span class="k">Ajudam</span></div><div class="cap ia" id="c3"><span>o</span> <span>banco</span> <span>não</span></div><div class="cap ia" id="c4"><span>vê</span></div><div class="cap ia" id="c5"><span>ou</span> <span class="k">atrapalham</span> <span>a</span></div><div class="cap ia" id="c6"><span>sua</span> <span>hipoteca?</span></div><div class="cap ia" id="c7"><span>Vamos</span> <span>ver.</span></div><div class="cap ia" id="c8"><span>Receber</span> <span>o</span> <span>salário</span></div><div class="cap ia" id="c9"><span>sempre</span> <span>na</span> <span>mesma</span></div><div class="cap ia" id="c10"><span>conta.</span></div><div class="cap ela" id="c11"><span class="k">Ajuda.</span></div><div class="cap ela" id="c12"><span class="k">Ajuda.</span></div><div class="cap ela" id="c13"><span>Facilita</span> <span>a</span> <span>comprovação</span></div><div class="cap ela" id="c14"><span>dos</span> <span>seus</span> <span>rendimentos.</span></div><div class="cap ia" id="c15"><span>Pagar</span> <span>o</span> <span>aluguel</span></div><div class="cap ia" id="c16"><span>em</span> <span>dinheiro</span> <span>vivo.</span></div><div class="cap ela" id="c17"><span>O</span> <span>banco</span> <span>pode</span></div><div class="cap ela" id="c18"><span>não</span> <span>identificar</span> <span>esse</span></div><div class="cap ela" id="c19"><span>pagamento</span> <span>nos</span> <span class="k">extratos.</span></div><div class="cap ela" id="c20"><span>Se</span> <span>puder</span></div><div class="cap ela" id="c21"><span>mantenha</span> <span>um</span> <span>comprovante</span></div><div class="cap ela" id="c22"><span>de</span> <span>pagamento.</span></div><div class="cap ia" id="c23"><span>Financiar</span> <span>um</span> <span>carro.</span></div><div class="cap ela" id="c24"><span class="k">Atrapalha.</span></div><div class="cap ela" id="c25"><span>Essa</span> <span>prestação</span> <span>não</span></div><div class="cap ela" id="c26"><span>pode</span> <span>aumentar</span> <span>a</span></div><div class="cap ela" id="c27"><span>sua</span> <span>taxa</span> <span>de</span></div><div class="cap ela" id="c28"><span>esforço</span></div><div class="cap ela" id="c29"><span>assim</span> <span>como</span> <span>qualquer</span></div><div class="cap ela" id="c30"><span>financiamento.</span></div><div class="cap ela" id="c31"><span>Mandar</span></div><div class="cap ia" id="c32"><span>dinheiro</span> <span>todo</span> <span>mês</span></div><div class="cap ia" id="c33"><span>para</span> <span>a</span> <span>família</span></div><div class="cap ia" id="c34"><span>no</span> <span>Brasil.</span></div><div class="cap ela" id="c35"><span class="k">Depende.</span></div><div class="cap ela" id="c36"><span>O</span> <span>banco</span> <span>pode</span></div><div class="cap ela" id="c37"><span>querer</span> <span>entender</span> <span>essas</span></div><div class="cap ela" id="c38"><span>transferências</span></div><div class="cap ela" id="c39"><span>e</span> <span>representam</span> <span>um</span></div><div class="cap ela" id="c40"><span>compromisso</span> <span>financeiro.</span></div><div class="cap ia" id="c41"><span>Fazer</span> <span>apostas</span> <span>online.</span></div><div class="cap ela" id="c42"><span class="k">Atenção.</span></div><div class="cap ela" id="c43"><span>Movimentos</span> <span>frequentes</span> <span>com</span></div><div class="cap ela" id="c44"><span>apostas</span> <span>podem</span> <span>levantar</span></div><div class="cap ela" id="c45"><span>questões</span></div><div class="cap ela" id="c46"><span>nas</span> <span>análises</span> <span>dos</span></div><div class="cap ela" id="c47"><span>seus</span> <span class="k">extratos</span> <span>e</span></div><div class="cap ela" id="c48"><span>das</span> <span>suas</span> <span>despesas.</span></div><div class="cap ia" id="c49"><span>Deixar</span> <span>a</span> <span>conta</span></div><div class="cap ia" id="c50"><span>no</span> <span>negativo.</span></div><div class="cap ela" id="c51"><span class="k">Atrapalha</span> <span>e</span> <span>muito.</span></div><div class="cap ela" id="c52"><span>Pode</span> <span>indicar</span> <span>dificuldades</span></div><div class="cap ela" id="c53"><span>de</span> <span>gerir</span> <span>o</span></div><div class="cap ela" id="c54"><span>seu</span> <span>orçamento.</span></div><div class="cap ia" id="c55"><span>Usar</span> <span>cartão</span> <span>de</span></div><div class="cap ia" id="c56"><span>crédito.</span></div><div class="cap ela" id="c57"><span class="k">Ajuda.</span></div><div class="cap ela" id="c58"><span>Desde</span> <span>que</span> <span>você</span></div><div class="cap ela" id="c59"><span>mantenha</span> <span>as</span> <span>prestações</span></div><div class="cap ela" id="c60"><span>controladas</span></div><div class="cap ela" id="c61"><span>e</span> <span>não</span> <span>acumule</span></div><div class="cap ela" id="c62"><span class="k">dívidas.</span></div><div class="cap ela" id="c63"><span>Ter</span></div><div class="cap ia" id="c64"><span>vários</span> <span>empréstimos</span> <span>pequenos.</span></div><div class="cap ela" id="c65"><span class="k">Atrapalha.</span></div><div class="cap ela" id="c66"><span>Todas</span> <span>essas</span> <span class="k">dívidas</span></div><div class="cap ela" id="c67"><span>podem</span> <span>reduzir</span> <span>a</span></div><div class="cap ela" id="c68"><span>sua</span> <span>capacidade</span> <span>de</span></div><div class="cap ela" id="c69"><span>conseguir</span> <span>hipoteca.</span></div><div class="cap ela" id="c70"><span>Ou</span> <span>seja</span></div><div class="cap ela" id="c71"><span>em</span> <span>vez</span> <span>de</span></div><div class="cap ela" id="c72"><span>você</span> <span>conseguir</span> <span>uma</span></div><div class="cap ela" id="c73"><span>hipoteca</span> <span>de</span> <span class="k">200</span></div><div class="cap ela" id="c74"><span class="k">mil</span></div><div class="cap ela" id="c75"><span>você</span> <span>pode</span> <span>conseguir</span></div><div class="cap ela" id="c76"><span>até</span> <span>uma</span> <span>de</span></div><div class="cap ela" id="c77"><span class="k">150</span></div><div class="cap ela" id="c78"><span>por</span> <span>exemplo.</span></div><div class="cap ia" id="c79"><span>Guardar</span> <span>um</span> <span>pouco</span></div><div class="cap ia" id="c80"><span>de</span> <span>dinheiro</span> <span>todo</span></div><div class="cap ia" id="c81"><span>mês.</span></div><div class="cap ela" id="c82"><span class="k">Ajuda.</span></div><div class="cap ela" id="c83"><span>Demonstra</span> <span>sua</span> <span>capacidade</span></div><div class="cap ela" id="c84"><span>de</span> <span class="k">poupança</span> <span>e</span></div><div class="cap ela" id="c85"><span>organização</span> <span>financeira.</span></div><div class="cap ia" id="c86"><span>Comprar</span> <span>tudo</span> <span>parcelado.</span></div><div class="cap ela" id="c87"><span class="k">Atenção.</span></div><div class="cap ela" id="c88"><span>As</span> <span>prestações</span> <span>acumuladas</span></div><div class="cap ela" id="c89"><span>podem</span> <span>comprometer</span></div><div class="cap ela" id="c90"><span>a</span> <span>sua</span> <span>capacidade</span></div><div class="cap ela" id="c91"><span>de</span> <span>pagamento.</span></div><div class="cap ia" id="c92"><span>Atrasar</span> <span>o</span> <span>pagamento</span></div><div class="cap ia" id="c93"><span>das</span> <span>contas.</span></div><div class="cap ela" id="c94"><span class="k">Atrapalha</span> <span>muito.</span></div><div class="cap ela" id="c95"><span>Os</span> <span>atrasos</span> <span>podem</span></div><div class="cap ela" id="c96"><span>comprometer</span> <span>seriamente</span></div><div class="cap ela" id="c97"><span>análises</span> <span>de</span> <span>risco</span></div><div class="cap ela" id="c98"><span>do</span> <span>banco.</span></div><div class="cap ia" id="c99"><span>Ter</span> <span>uma</span> <span>renda</span></div><div class="cap ia" id="c100"><span>extra</span> <span>sem</span> <span>declarar.</span></div><div class="cap ela" id="c101"><span>O</span> <span>banco</span> <span>pode</span></div><div class="cap ela" id="c102"><span>não</span> <span>considerar</span> <span>essa</span></div><div class="cap ela" id="c103"><span>renda</span></div><div class="cap ela" id="c104"><span>se</span> <span>você</span> <span>não</span></div><div class="cap ela" id="c105"><span>conseguir</span> <span>comprová</span> <span>-la</span></div><div class="cap ela" id="c106"><span>documentalmente.</span></div><div class="cap ia" id="c107"><span>E</span> <span>no</span> <span>fim</span></div><div class="cap ia" id="c108"><span>das</span> <span>contas</span></div><div class="cap ia" id="c109"><span>o</span> <span>que</span> <span>o</span></div><div class="cap ia" id="c110"><span>banco</span> <span>analisa?</span></div><div class="cap ela" id="c111"><span>O</span> <span>banco</span> <span>não</span></div><div class="cap ela" id="c112"><span>olha</span> <span>apenas</span> <span>quanto</span></div><div class="cap ela" id="c113"><span>você</span> <span>ganha</span></div><div class="cap ela" id="c114"><span>mas</span> <span>também</span> <span>as</span></div><div class="cap ela" id="c115"><span>suas</span> <span class="k">dívidas</span></div><div class="cap ela" id="c116"><span>os</span> <span>seus</span> <span>compromissos</span></div><div class="cap ela" id="c117"><span>a</span> <span>sua</span> <span>capacidade</span></div><div class="cap ela" id="c118"><span>de</span> <span>pagamento.</span></div><div class="cap ela" id="c119"><span>Por</span> <span>isso</span></div><div class="cap ela" id="c120"><span>se</span> <span>você</span> <span>pensa</span></div><div class="cap ela" id="c121"><span>em</span> <span>comprar</span> <span>a</span></div><div class="cap ela" id="c122"><span>casa</span> <span>na</span> <span>Espanha</span></div><div class="cap ela" id="c123"><span>comece</span></div><div class="cap ela" id="c124"><span>a</span> <span>organizar</span> <span>suas</span></div><div class="cap ela" id="c125"><span>finanças</span> <span>antes</span> <span>de</span></div><div class="cap ela" id="c126"><span>pedir</span> <span>qualquer</span> <span>hipoteca.</span></div><div class="cap ela" id="c127"><span>Comenta</span> <span class="k">EXTRATO</span> <span>e</span></div><div class="cap ela" id="c128"><span>me</span> <span>diz</span> <span>em</span></div><div class="cap ela" id="c129"><span>qual</span> <span class="k">coluna</span> <span>cai</span></div><div class="cap ela" id="c130"><span>o</span> <span>seu</span> <span>mês.</span></div>
+    <div class="cap ela" id="c0"><span class="k">Ajuda.</span></div><div class="cap ela" id="c1"><span class="k">Ajuda.</span></div><div class="cap ela" id="c2"><span>Facilita</span> <span>a</span> <span>comprovação</span></div><div class="cap ela" id="c3"><span>dos</span> <span>seus</span> <span>rendimentos.</span></div><div class="cap ela" id="c4"><span>O</span> <span>banco</span> <span>pode</span></div><div class="cap ela" id="c5"><span>não</span> <span>identificar</span> <span>esse</span></div><div class="cap ela" id="c6"><span>pagamento</span> <span>nos</span> <span class="k">extratos.</span></div><div class="cap ela" id="c7"><span>Se</span> <span>puder</span></div><div class="cap ela" id="c8"><span>mantenha</span> <span>um</span> <span>comprovante</span></div><div class="cap ela" id="c9"><span>de</span> <span>pagamento.</span></div><div class="cap ela" id="c10"><span class="k">Atrapalha.</span></div><div class="cap ela" id="c11"><span>Essa</span> <span>prestação</span> <span>não</span></div><div class="cap ela" id="c12"><span>pode</span> <span>aumentar</span> <span>a</span></div><div class="cap ela" id="c13"><span>sua</span> <span>taxa</span> <span>de</span></div><div class="cap ela" id="c14"><span>esforço</span></div><div class="cap ela" id="c15"><span>assim</span> <span>como</span> <span>qualquer</span></div><div class="cap ela" id="c16"><span>financiamento.</span></div><div class="cap ela" id="c17"><span>Mandar</span></div><div class="cap ela" id="c18"><span class="k">Depende.</span></div><div class="cap ela" id="c19"><span>O</span> <span>banco</span> <span>pode</span></div><div class="cap ela" id="c20"><span>querer</span> <span>entender</span> <span>essas</span></div><div class="cap ela" id="c21"><span>transferências</span></div><div class="cap ela" id="c22"><span>e</span> <span>representam</span> <span>um</span></div><div class="cap ela" id="c23"><span>compromisso</span> <span>financeiro.</span></div><div class="cap ela" id="c24"><span class="k">Atenção.</span></div><div class="cap ela" id="c25"><span>Movimentos</span> <span>frequentes</span> <span>com</span></div><div class="cap ela" id="c26"><span>apostas</span> <span>podem</span> <span>levantar</span></div><div class="cap ela" id="c27"><span>questões</span></div><div class="cap ela" id="c28"><span>nas</span> <span>análises</span> <span>dos</span></div><div class="cap ela" id="c29"><span>seus</span> <span class="k">extratos</span> <span>e</span></div><div class="cap ela" id="c30"><span>das</span> <span>suas</span> <span>despesas.</span></div><div class="cap ela" id="c31"><span class="k">Atrapalha</span> <span>e</span> <span>muito.</span></div><div class="cap ela" id="c32"><span>Pode</span> <span>indicar</span> <span>dificuldades</span></div><div class="cap ela" id="c33"><span>de</span> <span>gerir</span> <span>o</span></div><div class="cap ela" id="c34"><span>seu</span> <span>orçamento.</span></div><div class="cap ela" id="c35"><span class="k">Ajuda.</span></div><div class="cap ela" id="c36"><span>Desde</span> <span>que</span> <span>você</span></div><div class="cap ela" id="c37"><span>mantenha</span> <span>as</span> <span>prestações</span></div><div class="cap ela" id="c38"><span>controladas</span></div><div class="cap ela" id="c39"><span>e</span> <span>não</span> <span>acumule</span></div><div class="cap ela" id="c40"><span class="k">dívidas.</span></div><div class="cap ela" id="c41"><span>Ter</span></div><div class="cap ela" id="c42"><span class="k">Atrapalha.</span></div><div class="cap ela" id="c43"><span>Todas</span> <span>essas</span> <span class="k">dívidas</span></div><div class="cap ela" id="c44"><span>podem</span> <span>reduzir</span> <span>a</span></div><div class="cap ela" id="c45"><span>sua</span> <span>capacidade</span> <span>de</span></div><div class="cap ela" id="c46"><span>conseguir</span> <span>hipoteca.</span></div><div class="cap ela" id="c47"><span>Ou</span> <span>seja</span></div><div class="cap ela" id="c48"><span>em</span> <span>vez</span> <span>de</span></div><div class="cap ela" id="c49"><span>você</span> <span>conseguir</span> <span>uma</span></div><div class="cap ela" id="c50"><span>hipoteca</span> <span>de</span> <span class="k">200</span></div><div class="cap ela" id="c51"><span class="k">mil</span></div><div class="cap ela" id="c52"><span>você</span> <span>pode</span> <span>conseguir</span></div><div class="cap ela" id="c53"><span>até</span> <span>uma</span> <span>de</span></div><div class="cap ela" id="c54"><span class="k">150</span></div><div class="cap ela" id="c55"><span>por</span> <span>exemplo.</span></div><div class="cap ela" id="c56"><span class="k">Ajuda.</span></div><div class="cap ela" id="c57"><span>Demonstra</span> <span>sua</span> <span>capacidade</span></div><div class="cap ela" id="c58"><span>de</span> <span class="k">poupança</span> <span>e</span></div><div class="cap ela" id="c59"><span>organização</span> <span>financeira.</span></div><div class="cap ela" id="c60"><span class="k">Atenção.</span></div><div class="cap ela" id="c61"><span>As</span> <span>prestações</span> <span>acumuladas</span></div><div class="cap ela" id="c62"><span>podem</span> <span>comprometer</span></div><div class="cap ela" id="c63"><span>a</span> <span>sua</span> <span>capacidade</span></div><div class="cap ela" id="c64"><span>de</span> <span>pagamento.</span></div><div class="cap ela" id="c65"><span class="k">Atrapalha</span> <span>muito.</span></div><div class="cap ela" id="c66"><span>Os</span> <span>atrasos</span> <span>podem</span></div><div class="cap ela" id="c67"><span>comprometer</span> <span>seriamente</span></div><div class="cap ela" id="c68"><span>análises</span> <span>de</span> <span>risco</span></div><div class="cap ela" id="c69"><span>do</span> <span>banco.</span></div><div class="cap ela" id="c70"><span>O</span> <span>banco</span> <span>pode</span></div><div class="cap ela" id="c71"><span>não</span> <span>considerar</span> <span>essa</span></div><div class="cap ela" id="c72"><span>renda</span></div><div class="cap ela" id="c73"><span>se</span> <span>você</span> <span>não</span></div><div class="cap ela" id="c74"><span>conseguir</span> <span>comprová</span> <span>-la</span></div><div class="cap ela" id="c75"><span>documentalmente.</span></div><div class="cap ela" id="c76"><span>O</span> <span>banco</span> <span>não</span></div><div class="cap ela" id="c77"><span>olha</span> <span>apenas</span> <span>quanto</span></div><div class="cap ela" id="c78"><span>você</span> <span>ganha</span></div><div class="cap ela" id="c79"><span>mas</span> <span>também</span> <span>as</span></div><div class="cap ela" id="c80"><span>suas</span> <span class="k">dívidas</span></div><div class="cap ela" id="c81"><span>os</span> <span>seus</span> <span>compromissos</span></div><div class="cap ela" id="c82"><span>a</span> <span>sua</span> <span>capacidade</span></div><div class="cap ela" id="c83"><span>de</span> <span>pagamento.</span></div><div class="cap ela" id="c84"><span>Por</span> <span>isso</span></div><div class="cap ela" id="c85"><span>se</span> <span>você</span> <span>pensa</span></div><div class="cap ela" id="c86"><span>em</span> <span>comprar</span> <span>a</span></div><div class="cap ela" id="c87"><span>casa</span> <span>na</span> <span>Espanha</span></div><div class="cap ela" id="c88"><span>comece</span></div><div class="cap ela" id="c89"><span>a</span> <span>organizar</span> <span>suas</span></div><div class="cap ela" id="c90"><span>finanças</span> <span>antes</span> <span>de</span></div><div class="cap ela" id="c91"><span>pedir</span> <span>qualquer</span> <span>hipoteca.</span></div><div class="cap ela" id="c92"><span>Comenta</span> <span class="k">EXTRATO</span> <span>e</span></div><div class="cap ela" id="c93"><span>me</span> <span>diz</span> <span>em</span></div><div class="cap ela" id="c94"><span>qual</span> <span class="k">coluna</span> <span>cai</span></div><div class="cap ela" id="c95"><span>o</span> <span>seu</span> <span>mês.</span></div><div class="qcap" id="qa0"><span>Hábitos do dia a dia: ajudam, o banco não vê, ou atrapalham a sua hipoteca?</span></div><div class="qcap" id="qa1"><span>Receber o salário sempre na mesma conta?</span></div><div class="qcap" id="qa2"><span>Pagar o aluguel em dinheiro vivo?</span></div><div class="qcap" id="qa3"><span>Financiar um carro?</span></div><div class="qcap" id="qa4"><span>Mandar dinheiro todo mês para a família no Brasil?</span></div><div class="qcap" id="qa5"><span>Fazer apostas online?</span></div><div class="qcap" id="qa6"><span>Deixar a conta no negativo?</span></div><div class="qcap" id="qa7"><span>Usar cartão de crédito?</span></div><div class="qcap" id="qa8"><span>Ter vários empréstimos pequenos?</span></div><div class="qcap" id="qa9"><span>Guardar um pouco de dinheiro todo mês?</span></div><div class="qcap" id="qa10"><span>Comprar tudo parcelado?</span></div><div class="qcap" id="qa11"><span>Atrasar o pagamento das contas?</span></div><div class="qcap" id="qa12"><span>Ter uma renda extra sem declarar?</span></div><div class="qcap" id="qa13"><span>E no fim das contas, o que o banco analisa?</span></div>
   </div>
 </div>
 <script>
   window.__timelines = window.__timelines || {};
   const tl = gsap.timeline({ paused: true });
-  function cardDiscX(i) {
-    const k = document.getElementById("k" + i); const d = document.getElementById("kd" + i);
-    const was = k.style.opacity; const r = d.getBoundingClientRect(); const rr = document.getElementById("root").getBoundingClientRect();
-    return (r.left - rr.left) + r.width / 2;
-  }
-    tl.fromTo(".vline", { scaleY: 0 }, { scaleY: 1, duration: 0.6, ease: "power2.out", stagger: 0.15 }, 0.2);
+    tl.fromTo(".vline", { scaleY: 0 }, { scaleY: 1, duration: 0.8, ease: "power2.out", stagger: 0.15 }, 0.2);
   tl.fromTo("#h2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 2.96);
   tl.fromTo("#h1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 2.10);
   tl.fromTo("#h0", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 1.50);
-  tl.fromTo("#k1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 5.28);
-  tl.fromTo("#s1", { opacity: 0, scale: 1.5, x: () => cardDiscX(1) - 137.7, y: 280.0 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.75, ease: "power3.inOut" }, 8.83);
-  tl.to("#kd1", { opacity: 0, duration: 0.15 }, 8.83);
-  tl.to("#k1", { opacity: 0, duration: 0.4 }, 9.38);
-  tl.fromTo("#u0", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, 9.43);
-  tl.to("#u0", { scaleX: 0, duration: 0.35, ease: "power2.in" }, 10.83);
-  tl.fromTo("#k2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 11.92);
-  tl.fromTo("#s2", { opacity: 0, scale: 1.5, x: () => cardDiscX(2) - 421.0, y: 280.0 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.75, ease: "power3.inOut" }, 16.53);
-  tl.to("#kd2", { opacity: 0, duration: 0.15 }, 16.53);
-  tl.to("#k2", { opacity: 0, duration: 0.4 }, 17.08);
-  tl.fromTo("#u1", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, 17.13);
-  tl.to("#u1", { scaleX: 0, duration: 0.35, ease: "power2.in" }, 18.53);
-  tl.fromTo("#k3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 20.75);
-  tl.fromTo("#s3", { opacity: 0, scale: 1.5, x: () => cardDiscX(3) - 704.3, y: 280.0 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.75, ease: "power3.inOut" }, 23.13);
-  tl.to("#kd3", { opacity: 0, duration: 0.15 }, 23.13);
-  tl.to("#k3", { opacity: 0, duration: 0.4 }, 23.68);
-  tl.fromTo("#u2", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, 23.73);
-  tl.to("#u2", { scaleX: 0, duration: 0.35, ease: "power2.in" }, 25.13);
-  tl.fromTo("#k4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 27.52);
-  tl.fromTo("#s4", { opacity: 0, scale: 1.5, x: () => cardDiscX(4) - 788.3, y: 280.0 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.75, ease: "power3.inOut" }, 31.63);
-  tl.to("#kd4", { opacity: 0, duration: 0.15 }, 31.63);
-  tl.to("#k4", { opacity: 0, duration: 0.4 }, 32.18);
-  tl.fromTo("#u2", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, 32.23);
-  tl.to("#u2", { scaleX: 0, duration: 0.35, ease: "power2.in" }, 33.63);
-  tl.fromTo("#k5", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 36.55);
-  tl.fromTo("#s5", { opacity: 0, scale: 1.5, x: () => cardDiscX(5) - 872.3, y: 280.0 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.75, ease: "power3.inOut" }, 39.40);
-  tl.to("#kd5", { opacity: 0, duration: 0.15 }, 39.40);
-  tl.to("#k5", { opacity: 0, duration: 0.4 }, 39.95);
-  tl.fromTo("#u2", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, 40.00);
-  tl.to("#u2", { scaleX: 0, duration: 0.35, ease: "power2.in" }, 41.40);
-  tl.fromTo("#k6", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 47.25);
-  tl.fromTo("#s6", { opacity: 0, scale: 1.5, x: () => cardDiscX(6) - 704.3, y: 198.0 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.75, ease: "power3.inOut" }, 50.47);
-  tl.to("#kd6", { opacity: 0, duration: 0.15 }, 50.47);
-  tl.to("#k6", { opacity: 0, duration: 0.4 }, 51.02);
-  tl.fromTo("#u2", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, 51.07);
-  tl.to("#u2", { scaleX: 0, duration: 0.35, ease: "power2.in" }, 52.47);
-  tl.fromTo("#k7", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 53.78);
-  tl.fromTo("#s7", { opacity: 0, scale: 1.5, x: () => cardDiscX(7) - 221.7, y: 280.0 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.75, ease: "power3.inOut" }, 56.57);
-  tl.to("#kd7", { opacity: 0, duration: 0.15 }, 56.57);
-  tl.to("#k7", { opacity: 0, duration: 0.4 }, 57.12);
-  tl.fromTo("#u0", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, 57.17);
-  tl.to("#u0", { scaleX: 0, duration: 0.35, ease: "power2.in" }, 58.57);
-  tl.fromTo("#k8", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 61.12);
-  tl.fromTo("#s8", { opacity: 0, scale: 1.5, x: () => cardDiscX(8) - 788.3, y: 198.0 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.75, ease: "power3.inOut" }, 64.37);
-  tl.to("#kd8", { opacity: 0, duration: 0.15 }, 64.37);
-  tl.to("#k8", { opacity: 0, duration: 0.4 }, 64.92);
-  tl.fromTo("#u2", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, 64.97);
-  tl.to("#u2", { scaleX: 0, duration: 0.35, ease: "power2.in" }, 66.37);
-  tl.fromTo("#k9", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 73.88);
-  tl.fromTo("#s9", { opacity: 0, scale: 1.5, x: () => cardDiscX(9) - 305.7, y: 280.0 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.75, ease: "power3.inOut" }, 77.33);
-  tl.to("#kd9", { opacity: 0, duration: 0.15 }, 77.33);
-  tl.to("#k9", { opacity: 0, duration: 0.4 }, 77.88);
-  tl.fromTo("#u0", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, 77.93);
-  tl.to("#u0", { scaleX: 0, duration: 0.35, ease: "power2.in" }, 79.33);
-  tl.fromTo("#k10", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 81.48);
-  tl.fromTo("#s10", { opacity: 0, scale: 1.5, x: () => cardDiscX(10) - 872.3, y: 198.0 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.75, ease: "power3.inOut" }, 84.40);
-  tl.to("#kd10", { opacity: 0, duration: 0.15 }, 84.40);
-  tl.to("#k10", { opacity: 0, duration: 0.4 }, 84.95);
-  tl.fromTo("#u2", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, 85.00);
-  tl.to("#u2", { scaleX: 0, duration: 0.35, ease: "power2.in" }, 86.40);
-  tl.fromTo("#k11", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 87.88);
-  tl.fromTo("#s11", { opacity: 0, scale: 1.5, x: () => cardDiscX(11) - 704.3, y: 116.0 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.75, ease: "power3.inOut" }, 90.97);
-  tl.to("#kd11", { opacity: 0, duration: 0.15 }, 90.97);
-  tl.to("#k11", { opacity: 0, duration: 0.4 }, 91.52);
-  tl.fromTo("#u2", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, 91.57);
-  tl.to("#u2", { scaleX: 0, duration: 0.35, ease: "power2.in" }, 92.97);
-  tl.fromTo("#k12", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 95.55);
-  tl.fromTo("#s12", { opacity: 0, scale: 1.5, x: () => cardDiscX(12) - 505.0, y: 280.0 }, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.75, ease: "power3.inOut" }, 100.33);
-  tl.to("#kd12", { opacity: 0, duration: 0.15 }, 100.33);
-  tl.to("#k12", { opacity: 0, duration: 0.4 }, 100.88);
-  tl.fromTo("#u1", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, 100.93);
-  tl.to("#u1", { scaleX: 0, duration: 0.35, ease: "power2.in" }, 102.33);
+  tl.fromTo("#s1", { opacity: 0, scale: 1.21, x: 20.3, y: 536.0 }, { opacity: 1, scale: 1.72, duration: 0.35, ease: "back.out(1.6)" }, 5.28);
+  tl.to("#s1", { scale: 1, x: 0, y: 0, duration: 0.7, ease: "power3.inOut" }, 8.83);
+  tl.fromTo("#s2", { opacity: 0, scale: 1.21, x: -263.0, y: 536.0 }, { opacity: 1, scale: 1.72, duration: 0.35, ease: "back.out(1.6)" }, 11.92);
+  tl.to("#s2", { scale: 1, x: 0, y: 0, duration: 0.7, ease: "power3.inOut" }, 16.53);
+  tl.fromTo("#s3", { opacity: 0, scale: 1.21, x: -546.3, y: 536.0 }, { opacity: 1, scale: 1.72, duration: 0.35, ease: "back.out(1.6)" }, 20.75);
+  tl.to("#s3", { scale: 1, x: 0, y: 0, duration: 0.7, ease: "power3.inOut" }, 23.13);
+  tl.fromTo("#s4", { opacity: 0, scale: 1.21, x: -630.3, y: 536.0 }, { opacity: 1, scale: 1.72, duration: 0.35, ease: "back.out(1.6)" }, 27.52);
+  tl.to("#s4", { scale: 1, x: 0, y: 0, duration: 0.7, ease: "power3.inOut" }, 31.63);
+  tl.fromTo("#s5", { opacity: 0, scale: 1.21, x: -714.3, y: 536.0 }, { opacity: 1, scale: 1.72, duration: 0.35, ease: "back.out(1.6)" }, 36.55);
+  tl.to("#s5", { scale: 1, x: 0, y: 0, duration: 0.7, ease: "power3.inOut" }, 39.40);
+  tl.fromTo("#s6", { opacity: 0, scale: 1.21, x: -546.3, y: 452.0 }, { opacity: 1, scale: 1.72, duration: 0.35, ease: "back.out(1.6)" }, 47.25);
+  tl.to("#s6", { scale: 1, x: 0, y: 0, duration: 0.7, ease: "power3.inOut" }, 50.47);
+  tl.fromTo("#s7", { opacity: 0, scale: 1.21, x: -63.7, y: 536.0 }, { opacity: 1, scale: 1.72, duration: 0.35, ease: "back.out(1.6)" }, 53.78);
+  tl.to("#s7", { scale: 1, x: 0, y: 0, duration: 0.7, ease: "power3.inOut" }, 56.57);
+  tl.fromTo("#s8", { opacity: 0, scale: 1.21, x: -630.3, y: 452.0 }, { opacity: 1, scale: 1.72, duration: 0.35, ease: "back.out(1.6)" }, 61.12);
+  tl.to("#s8", { scale: 1, x: 0, y: 0, duration: 0.7, ease: "power3.inOut" }, 64.37);
+  tl.fromTo("#s9", { opacity: 0, scale: 1.21, x: -147.7, y: 536.0 }, { opacity: 1, scale: 1.72, duration: 0.35, ease: "back.out(1.6)" }, 73.88);
+  tl.to("#s9", { scale: 1, x: 0, y: 0, duration: 0.7, ease: "power3.inOut" }, 77.33);
+  tl.fromTo("#s10", { opacity: 0, scale: 1.21, x: -714.3, y: 452.0 }, { opacity: 1, scale: 1.72, duration: 0.35, ease: "back.out(1.6)" }, 81.48);
+  tl.to("#s10", { scale: 1, x: 0, y: 0, duration: 0.7, ease: "power3.inOut" }, 84.40);
+  tl.fromTo("#s11", { opacity: 0, scale: 1.21, x: -546.3, y: 368.0 }, { opacity: 1, scale: 1.72, duration: 0.35, ease: "back.out(1.6)" }, 87.88);
+  tl.to("#s11", { scale: 1, x: 0, y: 0, duration: 0.7, ease: "power3.inOut" }, 90.97);
+  tl.fromTo("#s12", { opacity: 0, scale: 1.21, x: -347.0, y: 536.0 }, { opacity: 1, scale: 1.72, duration: 0.35, ease: "back.out(1.6)" }, 95.55);
+  tl.to("#s12", { scale: 1, x: 0, y: 0, duration: 0.7, ease: "power3.inOut" }, 100.33);
   tl.fromTo("#cta", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 120.83);
-    tl.set("#c0", { opacity: 1 }, 0.00); tl.set("#c0", { opacity: 0 }, 0.72);
-  tl.set("#c1", { opacity: 1 }, 0.74); tl.set("#c1", { opacity: 0 }, 1.39);
-  tl.set("#c2", { opacity: 1 }, 1.50); tl.set("#c2", { opacity: 0 }, 2.00);
-  tl.set("#c3", { opacity: 1 }, 2.02); tl.set("#c3", { opacity: 0 }, 2.46);
-  tl.set("#c4", { opacity: 1 }, 2.48); tl.set("#c4", { opacity: 0 }, 2.70);
-  tl.set("#c5", { opacity: 1 }, 2.72); tl.set("#c5", { opacity: 0 }, 3.56);
-  tl.set("#c6", { opacity: 1 }, 3.58); tl.set("#c6", { opacity: 0 }, 4.32);
-  tl.set("#c7", { opacity: 1 }, 4.34); tl.set("#c7", { opacity: 0 }, 5.05);
-  tl.set("#c8", { opacity: 1 }, 5.12); tl.set("#c8", { opacity: 0 }, 6.26);
-  tl.set("#c9", { opacity: 1 }, 6.28); tl.set("#c9", { opacity: 0 }, 7.04);
-  tl.set("#c10", { opacity: 1 }, 7.06); tl.set("#c10", { opacity: 0 }, 7.73);
-  tl.set("#c11", { opacity: 1 }, 8.50); tl.set("#c11", { opacity: 0 }, 9.26);
-  tl.set("#c12", { opacity: 1 }, 9.28); tl.set("#c12", { opacity: 0 }, 9.78);
-  tl.set("#c13", { opacity: 1 }, 9.80); tl.set("#c13", { opacity: 0 }, 10.76);
-  tl.set("#c14", { opacity: 1 }, 10.78); tl.set("#c14", { opacity: 0 }, 11.79);
-  tl.set("#c15", { opacity: 1 }, 11.86); tl.set("#c15", { opacity: 0 }, 12.72);
-  tl.set("#c16", { opacity: 1 }, 12.74); tl.set("#c16", { opacity: 0 }, 13.85);
-  tl.set("#c17", { opacity: 1 }, 14.48); tl.set("#c17", { opacity: 0 }, 15.38);
-  tl.set("#c18", { opacity: 1 }, 15.40); tl.set("#c18", { opacity: 0 }, 16.22);
-  tl.set("#c19", { opacity: 1 }, 16.24); tl.set("#c19", { opacity: 0 }, 17.30);
-  tl.set("#c20", { opacity: 1 }, 17.32); tl.set("#c20", { opacity: 0 }, 18.08);
-  tl.set("#c21", { opacity: 1 }, 18.10); tl.set("#c21", { opacity: 0 }, 19.58);
-  tl.set("#c22", { opacity: 1 }, 19.60); tl.set("#c22", { opacity: 0 }, 20.69);
-  tl.set("#c23", { opacity: 1 }, 20.72); tl.set("#c23", { opacity: 0 }, 21.91);
-  tl.set("#c24", { opacity: 1 }, 22.50); tl.set("#c24", { opacity: 0 }, 23.02);
-  tl.set("#c25", { opacity: 1 }, 23.04); tl.set("#c25", { opacity: 0 }, 23.76);
-  tl.set("#c26", { opacity: 1 }, 23.78); tl.set("#c26", { opacity: 0 }, 24.62);
-  tl.set("#c27", { opacity: 1 }, 24.64); tl.set("#c27", { opacity: 0 }, 25.10);
-  tl.set("#c28", { opacity: 1 }, 25.12); tl.set("#c28", { opacity: 0 }, 25.62);
-  tl.set("#c29", { opacity: 1 }, 25.64); tl.set("#c29", { opacity: 0 }, 26.34);
-  tl.set("#c30", { opacity: 1 }, 26.36); tl.set("#c30", { opacity: 0 }, 27.08);
-  tl.set("#c31", { opacity: 1 }, 27.10); tl.set("#c31", { opacity: 0 }, 27.80);
-  tl.set("#c32", { opacity: 1 }, 27.82); tl.set("#c32", { opacity: 0 }, 28.96);
-  tl.set("#c33", { opacity: 1 }, 28.98); tl.set("#c33", { opacity: 0 }, 29.70);
-  tl.set("#c34", { opacity: 1 }, 29.72); tl.set("#c34", { opacity: 0 }, 30.43);
-  tl.set("#c35", { opacity: 1 }, 30.72); tl.set("#c35", { opacity: 0 }, 31.50);
-  tl.set("#c36", { opacity: 1 }, 31.52); tl.set("#c36", { opacity: 0 }, 32.18);
-  tl.set("#c37", { opacity: 1 }, 32.20); tl.set("#c37", { opacity: 0 }, 33.12);
-  tl.set("#c38", { opacity: 1 }, 33.14); tl.set("#c38", { opacity: 0 }, 33.82);
-  tl.set("#c39", { opacity: 1 }, 33.84); tl.set("#c39", { opacity: 0 }, 35.26);
-  tl.set("#c40", { opacity: 1 }, 35.28); tl.set("#c40", { opacity: 0 }, 36.44);
-  tl.set("#c41", { opacity: 1 }, 36.46); tl.set("#c41", { opacity: 0 }, 37.97);
-  tl.set("#c42", { opacity: 1 }, 38.64); tl.set("#c42", { opacity: 0 }, 39.42);
-  tl.set("#c43", { opacity: 1 }, 39.44); tl.set("#c43", { opacity: 0 }, 40.58);
-  tl.set("#c44", { opacity: 1 }, 40.60); tl.set("#c44", { opacity: 0 }, 42.24);
-  tl.set("#c45", { opacity: 1 }, 42.26); tl.set("#c45", { opacity: 0 }, 43.94);
-  tl.set("#c46", { opacity: 1 }, 43.96); tl.set("#c46", { opacity: 0 }, 44.96);
-  tl.set("#c47", { opacity: 1 }, 44.98); tl.set("#c47", { opacity: 0 }, 46.02);
-  tl.set("#c48", { opacity: 1 }, 46.04); tl.set("#c48", { opacity: 0 }, 47.09);
-  tl.set("#c49", { opacity: 1 }, 47.16); tl.set("#c49", { opacity: 0 }, 48.04);
-  tl.set("#c50", { opacity: 1 }, 48.06); tl.set("#c50", { opacity: 0 }, 49.03);
-  tl.set("#c51", { opacity: 1 }, 49.34); tl.set("#c51", { opacity: 0 }, 50.68);
-  tl.set("#c52", { opacity: 1 }, 50.70); tl.set("#c52", { opacity: 0 }, 51.80);
-  tl.set("#c53", { opacity: 1 }, 51.82); tl.set("#c53", { opacity: 0 }, 52.80);
-  tl.set("#c54", { opacity: 1 }, 52.82); tl.set("#c54", { opacity: 0 }, 53.65);
-  tl.set("#c55", { opacity: 1 }, 53.70); tl.set("#c55", { opacity: 0 }, 54.62);
-  tl.set("#c56", { opacity: 1 }, 54.64); tl.set("#c56", { opacity: 0 }, 55.57);
-  tl.set("#c57", { opacity: 1 }, 55.88); tl.set("#c57", { opacity: 0 }, 56.54);
-  tl.set("#c58", { opacity: 1 }, 56.56); tl.set("#c58", { opacity: 0 }, 57.20);
-  tl.set("#c59", { opacity: 1 }, 57.22); tl.set("#c59", { opacity: 0 }, 58.24);
-  tl.set("#c60", { opacity: 1 }, 58.26); tl.set("#c60", { opacity: 0 }, 58.96);
-  tl.set("#c61", { opacity: 1 }, 58.98); tl.set("#c61", { opacity: 0 }, 60.34);
-  tl.set("#c62", { opacity: 1 }, 60.36); tl.set("#c62", { opacity: 0 }, 60.92);
-  tl.set("#c63", { opacity: 1 }, 60.94); tl.set("#c63", { opacity: 0 }, 61.16);
-  tl.set("#c64", { opacity: 1 }, 61.18); tl.set("#c64", { opacity: 0 }, 63.21);
-  tl.set("#c65", { opacity: 1 }, 63.60); tl.set("#c65", { opacity: 0 }, 64.22);
-  tl.set("#c66", { opacity: 1 }, 64.24); tl.set("#c66", { opacity: 0 }, 65.08);
-  tl.set("#c67", { opacity: 1 }, 65.10); tl.set("#c67", { opacity: 0 }, 65.80);
-  tl.set("#c68", { opacity: 1 }, 65.82); tl.set("#c68", { opacity: 0 }, 66.60);
-  tl.set("#c69", { opacity: 1 }, 66.62); tl.set("#c69", { opacity: 0 }, 67.54);
-  tl.set("#c70", { opacity: 1 }, 67.56); tl.set("#c70", { opacity: 0 }, 68.16);
-  tl.set("#c71", { opacity: 1 }, 68.18); tl.set("#c71", { opacity: 0 }, 68.46);
-  tl.set("#c72", { opacity: 1 }, 68.48); tl.set("#c72", { opacity: 0 }, 69.14);
-  tl.set("#c73", { opacity: 1 }, 69.16); tl.set("#c73", { opacity: 0 }, 69.88);
-  tl.set("#c74", { opacity: 1 }, 69.90); tl.set("#c74", { opacity: 0 }, 70.66);
-  tl.set("#c75", { opacity: 1 }, 70.68); tl.set("#c75", { opacity: 0 }, 71.92);
-  tl.set("#c76", { opacity: 1 }, 71.94); tl.set("#c76", { opacity: 0 }, 72.62);
-  tl.set("#c77", { opacity: 1 }, 72.64); tl.set("#c77", { opacity: 0 }, 73.16);
-  tl.set("#c78", { opacity: 1 }, 73.18); tl.set("#c78", { opacity: 0 }, 73.76);
-  tl.set("#c79", { opacity: 1 }, 73.78); tl.set("#c79", { opacity: 0 }, 74.64);
-  tl.set("#c80", { opacity: 1 }, 74.66); tl.set("#c80", { opacity: 0 }, 75.66);
-  tl.set("#c81", { opacity: 1 }, 75.68); tl.set("#c81", { opacity: 0 }, 76.33);
-  tl.set("#c82", { opacity: 1 }, 76.64); tl.set("#c82", { opacity: 0 }, 77.38);
-  tl.set("#c83", { opacity: 1 }, 77.40); tl.set("#c83", { opacity: 0 }, 78.62);
-  tl.set("#c84", { opacity: 1 }, 78.64); tl.set("#c84", { opacity: 0 }, 79.94);
-  tl.set("#c85", { opacity: 1 }, 79.96); tl.set("#c85", { opacity: 0 }, 81.31);
-  tl.set("#c86", { opacity: 1 }, 81.38); tl.set("#c86", { opacity: 0 }, 83.25);
-  tl.set("#c87", { opacity: 1 }, 83.56); tl.set("#c87", { opacity: 0 }, 84.18);
-  tl.set("#c88", { opacity: 1 }, 84.20); tl.set("#c88", { opacity: 0 }, 85.50);
-  tl.set("#c89", { opacity: 1 }, 85.52); tl.set("#c89", { opacity: 0 }, 86.26);
-  tl.set("#c90", { opacity: 1 }, 86.28); tl.set("#c90", { opacity: 0 }, 86.86);
-  tl.set("#c91", { opacity: 1 }, 86.88); tl.set("#c91", { opacity: 0 }, 87.79);
-  tl.set("#c92", { opacity: 1 }, 87.86); tl.set("#c92", { opacity: 0 }, 88.92);
-  tl.set("#c93", { opacity: 1 }, 88.94); tl.set("#c93", { opacity: 0 }, 90.01);
-  tl.set("#c94", { opacity: 1 }, 90.46); tl.set("#c94", { opacity: 0 }, 91.36);
-  tl.set("#c95", { opacity: 1 }, 91.38); tl.set("#c95", { opacity: 0 }, 92.00);
-  tl.set("#c96", { opacity: 1 }, 92.02); tl.set("#c96", { opacity: 0 }, 93.45);
-  tl.set("#c97", { opacity: 1 }, 93.96); tl.set("#c97", { opacity: 0 }, 94.86);
-  tl.set("#c98", { opacity: 1 }, 94.88); tl.set("#c98", { opacity: 0 }, 95.40);
-  tl.set("#c99", { opacity: 1 }, 95.42); tl.set("#c99", { opacity: 0 }, 96.22);
-  tl.set("#c100", { opacity: 1 }, 96.24); tl.set("#c100", { opacity: 0 }, 97.65);
-  tl.set("#c101", { opacity: 1 }, 98.42); tl.set("#c101", { opacity: 0 }, 99.30);
-  tl.set("#c102", { opacity: 1 }, 99.32); tl.set("#c102", { opacity: 0 }, 100.18);
-  tl.set("#c103", { opacity: 1 }, 100.20); tl.set("#c103", { opacity: 0 }, 100.44);
-  tl.set("#c104", { opacity: 1 }, 100.46); tl.set("#c104", { opacity: 0 }, 101.06);
-  tl.set("#c105", { opacity: 1 }, 101.08); tl.set("#c105", { opacity: 0 }, 102.04);
-  tl.set("#c106", { opacity: 1 }, 102.06); tl.set("#c106", { opacity: 0 }, 103.00);
-  tl.set("#c107", { opacity: 1 }, 103.02); tl.set("#c107", { opacity: 0 }, 103.40);
-  tl.set("#c108", { opacity: 1 }, 103.42); tl.set("#c108", { opacity: 0 }, 104.12);
-  tl.set("#c109", { opacity: 1 }, 104.14); tl.set("#c109", { opacity: 0 }, 104.42);
-  tl.set("#c110", { opacity: 1 }, 104.44); tl.set("#c110", { opacity: 0 }, 105.41);
-  tl.set("#c111", { opacity: 1 }, 106.32); tl.set("#c111", { opacity: 0 }, 107.18);
-  tl.set("#c112", { opacity: 1 }, 107.20); tl.set("#c112", { opacity: 0 }, 108.16);
-  tl.set("#c113", { opacity: 1 }, 108.18); tl.set("#c113", { opacity: 0 }, 108.96);
-  tl.set("#c114", { opacity: 1 }, 108.98); tl.set("#c114", { opacity: 0 }, 110.56);
-  tl.set("#c115", { opacity: 1 }, 110.58); tl.set("#c115", { opacity: 0 }, 111.30);
-  tl.set("#c116", { opacity: 1 }, 111.32); tl.set("#c116", { opacity: 0 }, 112.00);
-  tl.set("#c117", { opacity: 1 }, 112.02); tl.set("#c117", { opacity: 0 }, 112.56);
-  tl.set("#c118", { opacity: 1 }, 112.58); tl.set("#c118", { opacity: 0 }, 113.36);
-  tl.set("#c119", { opacity: 1 }, 113.38); tl.set("#c119", { opacity: 0 }, 114.00);
-  tl.set("#c120", { opacity: 1 }, 114.02); tl.set("#c120", { opacity: 0 }, 114.92);
-  tl.set("#c121", { opacity: 1 }, 114.94); tl.set("#c121", { opacity: 0 }, 115.36);
-  tl.set("#c122", { opacity: 1 }, 115.38); tl.set("#c122", { opacity: 0 }, 115.92);
-  tl.set("#c123", { opacity: 1 }, 115.94); tl.set("#c123", { opacity: 0 }, 116.26);
-  tl.set("#c124", { opacity: 1 }, 116.28); tl.set("#c124", { opacity: 0 }, 116.80);
-  tl.set("#c125", { opacity: 1 }, 116.82); tl.set("#c125", { opacity: 0 }, 118.30);
-  tl.set("#c126", { opacity: 1 }, 118.32); tl.set("#c126", { opacity: 0 }, 119.53);
-  tl.set("#c127", { opacity: 1 }, 122.06); tl.set("#c127", { opacity: 0 }, 123.04);
-  tl.set("#c128", { opacity: 1 }, 123.06); tl.set("#c128", { opacity: 0 }, 123.56);
-  tl.set("#c129", { opacity: 1 }, 123.58); tl.set("#c129", { opacity: 0 }, 124.46);
-  tl.set("#c130", { opacity: 1 }, 124.48); tl.set("#c130", { opacity: 0 }, 125.21);
+    tl.set("#c0", { opacity: 1 }, 8.50); tl.set("#c0", { opacity: 0 }, 9.26);
+  tl.set("#c1", { opacity: 1 }, 9.28); tl.set("#c1", { opacity: 0 }, 9.78);
+  tl.set("#c2", { opacity: 1 }, 9.80); tl.set("#c2", { opacity: 0 }, 10.76);
+  tl.set("#c3", { opacity: 1 }, 10.78); tl.set("#c3", { opacity: 0 }, 11.79);
+  tl.set("#c4", { opacity: 1 }, 14.48); tl.set("#c4", { opacity: 0 }, 15.38);
+  tl.set("#c5", { opacity: 1 }, 15.40); tl.set("#c5", { opacity: 0 }, 16.22);
+  tl.set("#c6", { opacity: 1 }, 16.24); tl.set("#c6", { opacity: 0 }, 17.30);
+  tl.set("#c7", { opacity: 1 }, 17.32); tl.set("#c7", { opacity: 0 }, 18.08);
+  tl.set("#c8", { opacity: 1 }, 18.10); tl.set("#c8", { opacity: 0 }, 19.58);
+  tl.set("#c9", { opacity: 1 }, 19.60); tl.set("#c9", { opacity: 0 }, 20.69);
+  tl.set("#c10", { opacity: 1 }, 22.50); tl.set("#c10", { opacity: 0 }, 23.02);
+  tl.set("#c11", { opacity: 1 }, 23.04); tl.set("#c11", { opacity: 0 }, 23.76);
+  tl.set("#c12", { opacity: 1 }, 23.78); tl.set("#c12", { opacity: 0 }, 24.62);
+  tl.set("#c13", { opacity: 1 }, 24.64); tl.set("#c13", { opacity: 0 }, 25.10);
+  tl.set("#c14", { opacity: 1 }, 25.12); tl.set("#c14", { opacity: 0 }, 25.62);
+  tl.set("#c15", { opacity: 1 }, 25.64); tl.set("#c15", { opacity: 0 }, 26.34);
+  tl.set("#c16", { opacity: 1 }, 26.36); tl.set("#c16", { opacity: 0 }, 27.08);
+  tl.set("#c17", { opacity: 1 }, 27.10); tl.set("#c17", { opacity: 0 }, 27.45);
+  tl.set("#c18", { opacity: 1 }, 30.72); tl.set("#c18", { opacity: 0 }, 31.50);
+  tl.set("#c19", { opacity: 1 }, 31.52); tl.set("#c19", { opacity: 0 }, 32.18);
+  tl.set("#c20", { opacity: 1 }, 32.20); tl.set("#c20", { opacity: 0 }, 33.12);
+  tl.set("#c21", { opacity: 1 }, 33.14); tl.set("#c21", { opacity: 0 }, 33.82);
+  tl.set("#c22", { opacity: 1 }, 33.84); tl.set("#c22", { opacity: 0 }, 35.26);
+  tl.set("#c23", { opacity: 1 }, 35.28); tl.set("#c23", { opacity: 0 }, 36.47);
+  tl.set("#c24", { opacity: 1 }, 38.64); tl.set("#c24", { opacity: 0 }, 39.42);
+  tl.set("#c25", { opacity: 1 }, 39.44); tl.set("#c25", { opacity: 0 }, 40.58);
+  tl.set("#c26", { opacity: 1 }, 40.60); tl.set("#c26", { opacity: 0 }, 42.24);
+  tl.set("#c27", { opacity: 1 }, 42.26); tl.set("#c27", { opacity: 0 }, 43.94);
+  tl.set("#c28", { opacity: 1 }, 43.96); tl.set("#c28", { opacity: 0 }, 44.96);
+  tl.set("#c29", { opacity: 1 }, 44.98); tl.set("#c29", { opacity: 0 }, 46.02);
+  tl.set("#c30", { opacity: 1 }, 46.04); tl.set("#c30", { opacity: 0 }, 47.09);
+  tl.set("#c31", { opacity: 1 }, 49.34); tl.set("#c31", { opacity: 0 }, 50.68);
+  tl.set("#c32", { opacity: 1 }, 50.70); tl.set("#c32", { opacity: 0 }, 51.80);
+  tl.set("#c33", { opacity: 1 }, 51.82); tl.set("#c33", { opacity: 0 }, 52.80);
+  tl.set("#c34", { opacity: 1 }, 52.82); tl.set("#c34", { opacity: 0 }, 53.65);
+  tl.set("#c35", { opacity: 1 }, 55.88); tl.set("#c35", { opacity: 0 }, 56.54);
+  tl.set("#c36", { opacity: 1 }, 56.56); tl.set("#c36", { opacity: 0 }, 57.20);
+  tl.set("#c37", { opacity: 1 }, 57.22); tl.set("#c37", { opacity: 0 }, 58.24);
+  tl.set("#c38", { opacity: 1 }, 58.26); tl.set("#c38", { opacity: 0 }, 58.96);
+  tl.set("#c39", { opacity: 1 }, 58.98); tl.set("#c39", { opacity: 0 }, 60.34);
+  tl.set("#c40", { opacity: 1 }, 60.36); tl.set("#c40", { opacity: 0 }, 60.92);
+  tl.set("#c41", { opacity: 1 }, 60.94); tl.set("#c41", { opacity: 0 }, 61.05);
+  tl.set("#c42", { opacity: 1 }, 63.60); tl.set("#c42", { opacity: 0 }, 64.22);
+  tl.set("#c43", { opacity: 1 }, 64.24); tl.set("#c43", { opacity: 0 }, 65.08);
+  tl.set("#c44", { opacity: 1 }, 65.10); tl.set("#c44", { opacity: 0 }, 65.80);
+  tl.set("#c45", { opacity: 1 }, 65.82); tl.set("#c45", { opacity: 0 }, 66.60);
+  tl.set("#c46", { opacity: 1 }, 66.62); tl.set("#c46", { opacity: 0 }, 67.54);
+  tl.set("#c47", { opacity: 1 }, 67.56); tl.set("#c47", { opacity: 0 }, 68.16);
+  tl.set("#c48", { opacity: 1 }, 68.18); tl.set("#c48", { opacity: 0 }, 68.46);
+  tl.set("#c49", { opacity: 1 }, 68.48); tl.set("#c49", { opacity: 0 }, 69.14);
+  tl.set("#c50", { opacity: 1 }, 69.16); tl.set("#c50", { opacity: 0 }, 69.88);
+  tl.set("#c51", { opacity: 1 }, 69.90); tl.set("#c51", { opacity: 0 }, 70.66);
+  tl.set("#c52", { opacity: 1 }, 70.68); tl.set("#c52", { opacity: 0 }, 71.92);
+  tl.set("#c53", { opacity: 1 }, 71.94); tl.set("#c53", { opacity: 0 }, 72.62);
+  tl.set("#c54", { opacity: 1 }, 72.64); tl.set("#c54", { opacity: 0 }, 73.16);
+  tl.set("#c55", { opacity: 1 }, 73.18); tl.set("#c55", { opacity: 0 }, 73.83);
+  tl.set("#c56", { opacity: 1 }, 76.64); tl.set("#c56", { opacity: 0 }, 77.38);
+  tl.set("#c57", { opacity: 1 }, 77.40); tl.set("#c57", { opacity: 0 }, 78.62);
+  tl.set("#c58", { opacity: 1 }, 78.64); tl.set("#c58", { opacity: 0 }, 79.94);
+  tl.set("#c59", { opacity: 1 }, 79.96); tl.set("#c59", { opacity: 0 }, 81.31);
+  tl.set("#c60", { opacity: 1 }, 83.56); tl.set("#c60", { opacity: 0 }, 84.18);
+  tl.set("#c61", { opacity: 1 }, 84.20); tl.set("#c61", { opacity: 0 }, 85.50);
+  tl.set("#c62", { opacity: 1 }, 85.52); tl.set("#c62", { opacity: 0 }, 86.26);
+  tl.set("#c63", { opacity: 1 }, 86.28); tl.set("#c63", { opacity: 0 }, 86.86);
+  tl.set("#c64", { opacity: 1 }, 86.88); tl.set("#c64", { opacity: 0 }, 87.79);
+  tl.set("#c65", { opacity: 1 }, 90.46); tl.set("#c65", { opacity: 0 }, 91.36);
+  tl.set("#c66", { opacity: 1 }, 91.38); tl.set("#c66", { opacity: 0 }, 92.00);
+  tl.set("#c67", { opacity: 1 }, 92.02); tl.set("#c67", { opacity: 0 }, 93.45);
+  tl.set("#c68", { opacity: 1 }, 93.96); tl.set("#c68", { opacity: 0 }, 94.86);
+  tl.set("#c69", { opacity: 1 }, 94.88); tl.set("#c69", { opacity: 0 }, 95.48);
+  tl.set("#c70", { opacity: 1 }, 98.42); tl.set("#c70", { opacity: 0 }, 99.30);
+  tl.set("#c71", { opacity: 1 }, 99.32); tl.set("#c71", { opacity: 0 }, 100.18);
+  tl.set("#c72", { opacity: 1 }, 100.20); tl.set("#c72", { opacity: 0 }, 100.44);
+  tl.set("#c73", { opacity: 1 }, 100.46); tl.set("#c73", { opacity: 0 }, 101.06);
+  tl.set("#c74", { opacity: 1 }, 101.08); tl.set("#c74", { opacity: 0 }, 102.04);
+  tl.set("#c75", { opacity: 1 }, 102.06); tl.set("#c75", { opacity: 0 }, 102.98);
+  tl.set("#c76", { opacity: 1 }, 106.32); tl.set("#c76", { opacity: 0 }, 107.18);
+  tl.set("#c77", { opacity: 1 }, 107.20); tl.set("#c77", { opacity: 0 }, 108.16);
+  tl.set("#c78", { opacity: 1 }, 108.18); tl.set("#c78", { opacity: 0 }, 108.96);
+  tl.set("#c79", { opacity: 1 }, 108.98); tl.set("#c79", { opacity: 0 }, 110.56);
+  tl.set("#c80", { opacity: 1 }, 110.58); tl.set("#c80", { opacity: 0 }, 111.30);
+  tl.set("#c81", { opacity: 1 }, 111.32); tl.set("#c81", { opacity: 0 }, 112.00);
+  tl.set("#c82", { opacity: 1 }, 112.02); tl.set("#c82", { opacity: 0 }, 112.56);
+  tl.set("#c83", { opacity: 1 }, 112.58); tl.set("#c83", { opacity: 0 }, 113.36);
+  tl.set("#c84", { opacity: 1 }, 113.38); tl.set("#c84", { opacity: 0 }, 114.00);
+  tl.set("#c85", { opacity: 1 }, 114.02); tl.set("#c85", { opacity: 0 }, 114.92);
+  tl.set("#c86", { opacity: 1 }, 114.94); tl.set("#c86", { opacity: 0 }, 115.36);
+  tl.set("#c87", { opacity: 1 }, 115.38); tl.set("#c87", { opacity: 0 }, 115.92);
+  tl.set("#c88", { opacity: 1 }, 115.94); tl.set("#c88", { opacity: 0 }, 116.26);
+  tl.set("#c89", { opacity: 1 }, 116.28); tl.set("#c89", { opacity: 0 }, 116.80);
+  tl.set("#c90", { opacity: 1 }, 116.82); tl.set("#c90", { opacity: 0 }, 118.30);
+  tl.set("#c91", { opacity: 1 }, 118.32); tl.set("#c91", { opacity: 0 }, 119.53);
+  tl.set("#c92", { opacity: 1 }, 122.06); tl.set("#c92", { opacity: 0 }, 123.04);
+  tl.set("#c93", { opacity: 1 }, 123.06); tl.set("#c93", { opacity: 0 }, 123.56);
+  tl.set("#c94", { opacity: 1 }, 123.58); tl.set("#c94", { opacity: 0 }, 124.46);
+  tl.set("#c95", { opacity: 1 }, 124.48); tl.set("#c95", { opacity: 0 }, 125.21);
+  tl.fromTo("#qa0", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.10); tl.set("#qa0", { opacity: 0 }, 5.21);
+  tl.fromTo("#qa1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 5.33); tl.set("#qa1", { opacity: 0 }, 7.91);
+  tl.fromTo("#qa2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 11.97); tl.set("#qa2", { opacity: 0 }, 14.11);
+  tl.fromTo("#qa3", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 20.80); tl.set("#qa3", { opacity: 0 }, 22.21);
+  tl.fromTo("#qa4", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 27.57); tl.set("#qa4", { opacity: 0 }, 30.61);
+  tl.fromTo("#qa5", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 36.60); tl.set("#qa5", { opacity: 0 }, 38.38);
+  tl.fromTo("#qa6", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 47.30); tl.set("#qa6", { opacity: 0 }, 49.25);
+  tl.fromTo("#qa7", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 53.83); tl.set("#qa7", { opacity: 0 }, 55.75);
+  tl.fromTo("#qa8", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 61.17); tl.set("#qa8", { opacity: 0 }, 63.45);
+  tl.fromTo("#qa9", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 73.93); tl.set("#qa9", { opacity: 0 }, 76.51);
+  tl.fromTo("#qa10", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 81.53); tl.set("#qa10", { opacity: 0 }, 83.38);
+  tl.fromTo("#qa11", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 87.93); tl.set("#qa11", { opacity: 0 }, 90.15);
+  tl.fromTo("#qa12", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 95.60); tl.set("#qa12", { opacity: 0 }, 97.71);
+  tl.fromTo("#qa13", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 103.10); tl.set("#qa13", { opacity: 0 }, 105.61);
   tl.set({}, {}, 125.4);
   window.__timelines["main"] = tl;
 </script>
