@@ -1,14 +1,14 @@
 """«Esperar juntar tudo pode te deixar no aluguel» — Reel editorial em tela dividida (Kit de Marca Driele Hipotecas).
-- 0–4,6 s: tela escura (Tinta), gancho no centro, voz com efeito de microfone de podcast (só aqui), som ambiente discreto.
+- 0–3,9 s: rosto dela em filme antigo P&B, gancho abaixo do queixo, voz com efeito de microfone de podcast (só aqui), som ambiente discreto.
 - Depois: em cima (1/3) imagens de apoio desenhadas em linha, fundo Areia; embaixo (2/3) a Driele (vídeo original).
 - Legendas Inter, grupos de 3 palavras, numa caixa Linho abaixo do queixo.
-Cortes no bruto: repetição do gancho (3,9–9,8 s) e a frase «seria 65 mil euros financiados» (número errado: seriam 160 mil).
+Sem cortes. Única troca: a frase «seria 65 mil euros financiados» (34,40–37,47 s do bruto) foi substituída pela regravação dela «Seriam 160 mil euros financiados» (01-bruto/esperar-juntar/fix/fix.mp4); tudo depois anda +1,0 s.
 Zonas seguras: conteúdo entre y 260 e 1450, esquerda ≥ 80, direita ≥ 150.
 python3 build.py → index.html + compositions/*.html
 """
 import html, json, re
 
-W, H, DUR = 1080, 1920, 61.2
+W, H, DUR = 1080, 1920, 62.2
 SPLIT = 640                    # 1/3 de cima
 VSTART = 3.88                  # fim do gancho (filme P&B) → tela dividida
 AREIA, LINHO, PEDRA, TINTA, CINZA, CARAMELO = "#F4EFE8", "#FBF8F3", "#D9CFC3", "#1E1B18", "#6B635B", "#8A5C3A"
@@ -19,7 +19,7 @@ FONTS = """
 """
 
 # ---------- mapa bruto → saída ----------
-SEGS = [(0.0, 61.3, 0.0)]   # sem cortes: tempo do bruto = tempo final
+SEGS = [(0.0, 62.3, 0.0)]   # sem cortes: tempo do bruto = tempo final
 def out(t):
     for a, b, o in SEGS:
         if a - 0.05 <= t < b - 0.01:
@@ -53,7 +53,7 @@ FIX = {"Da": "da", "Que": "que", "E": "e"}
 for k, w in enumerate(words):
     if k and w[0] in FIX and not re.search(r"[.?!]$", words[k - 1][0]):
         w[0] = FIX[w[0]]
-KEY = re.compile(r"^(65\.000|80%|40\.000|impostos|€|200\.000)")
+KEY = re.compile(r"^(65\.000|160\.000|80%|40\.000|impostos|€|200\.000)")
 groups, cur = [], []
 for k, w in enumerate(words):
     cur.append(w)
@@ -94,20 +94,20 @@ SCENES = [
     ("s3", 20.14, 28.98, f'''<div class="row">{CASA}<div class="col">{label("Financiamento")}
         <div class="big">Normalmente, o banco financia até <span class="hl">80%</span></div>
         <div class="mid" id="s3b">Você precisa da parte que falta: entrada e gastos</div></div></div>''', [("#s3b", 25.62)]),
-    ("s4", 28.98, 38.98, f'''<div class="ex">{label("Exemplo")}
+    ("s4", 28.98, 39.98, f'''<div class="ex">{label("Exemplo")}
         <div class="big">Imóvel de 200.000 €</div>
         <div class="bar" id="s4bar"><div class="fin" id="s4fin"><span>80%</span></div><div class="ent" id="s4ent" data-layout-allow-occlusion><span data-layout-allow-occlusion>20%</span></div></div>
         <div class="legend"><div id="s4l1"><b>Financiamento</b> 160.000 €</div><div id="s4l2" class="r"><b class="hl">Entrada 40.000 €</b></div></div>
-        <div class="note" id="s4n">Impostos e despesas da compra à parte</div></div>''', [("#s4l1", 34.20), ("#s4l2", 37.52), ("#s4n", 37.52)]),
-    ("s5", 38.98, 47.32, f'''<div class="center">{label("Além da entrada")}
+        <div class="note" id="s4n">Impostos e despesas da compra à parte</div></div>''', [("#s4l1", 34.45), ("#s4l2", 38.52), ("#s4n", 38.52)]),
+    ("s5", 39.98, 48.32, f'''<div class="center">{label("Além da entrada")}
         <div class="big">Reserve para <span class="hl">impostos e despesas</span></div>
-        <div class="mid soft" id="s5b">Variam conforme a região e se o imóvel é novo ou usado</div></div>''', [("#s5b", 43.08)]),
-    ("s6", 47.32, 51.30, f'''<div class="center">{label("O que era verdade")}
-        <div class="quote" id="s6b">«Não gastar o que você não tem.»</div></div>''', [("#s6b", 49.28)]),
-    ("s7", 51.30, 57.42, f'''<div class="center list">{label("Para quem serve")}
+        <div class="mid soft" id="s5b">Variam conforme a região e se o imóvel é novo ou usado</div></div>''', [("#s5b", 44.08)]),
+    ("s6", 48.32, 52.30, f'''<div class="center">{label("O que era verdade")}
+        <div class="quote" id="s6b">«Não gastar o que você não tem.»</div></div>''', [("#s6b", 50.28)]),
+    ("s7", 52.30, 58.42, f'''<div class="center list">{label("Para quem serve")}
         <div class="li"><span class="dot ok"></span>Renda estável e contas em dia</div>
-        <div class="li" id="s7b"><span class="dot no"></span>Não serve com dívida atrasada</div></div>''', [("#s7b", 54.70)]),
-    ("s8", 57.42, DUR, f'''<div class="center">
+        <div class="li" id="s7b"><span class="dot no"></span>Não serve com dívida atrasada</div></div>''', [("#s7b", 55.70)]),
+    ("s8", 58.42, DUR, f'''<div class="center">
         <div class="brand">Driele Hipotecas</div><div class="lab c">Bróker hipotecária independente</div>
         <div class="cta">Quer saber quanto pode financiar?<br>Envie <span class="hl">CASA</span> no privado.</div></div>''', []),
 ]
@@ -121,7 +121,7 @@ for sid, a, b, body, extra in SCENES:
         sc_js.append(f'    tl.fromTo("{sel}", {{ opacity: 0, y: 8 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }}, {t:.2f});')
 # barra 80/20 cresce quando ela fala «o 80%»
 sc_js.append('    tl.fromTo("#s4fin", { width: "0%" }, { width: "80%", duration: 1.0, ease: "power2.inOut" }, 31.90);')
-sc_js.append('    tl.fromTo("#s4ent", { width: "0%" }, { width: "20%", duration: 0.6, ease: "power2.out" }, 37.52);')
+sc_js.append('    tl.fromTo("#s4ent", { width: "0%" }, { width: "20%", duration: 0.6, ease: "power2.out" }, 38.52);')
 
 top = f"""<template>
   <style>{FONTS}
