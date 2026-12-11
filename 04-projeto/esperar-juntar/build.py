@@ -8,9 +8,9 @@ python3 build.py → index.html + compositions/*.html
 """
 import html, json, re
 
-W, H, DUR = 1080, 1920, 52.83
+W, H, DUR = 1080, 1920, 61.2
 SPLIT = 640                    # 1/3 de cima
-VSTART = 4.60                  # entrada do vídeo dela
+VSTART = 3.88                  # fim do gancho (filme P&B) → tela dividida
 AREIA, LINHO, PEDRA, TINTA, CINZA, CARAMELO = "#F4EFE8", "#FBF8F3", "#D9CFC3", "#1E1B18", "#6B635B", "#8A5C3A"
 FONTS = """
 @font-face { font-family: 'Instrument Serif'; src: url('assets/fonts/instrumentserif-400-normal.woff2') format('woff2'); font-style: normal; }
@@ -19,7 +19,7 @@ FONTS = """
 """
 
 # ---------- mapa bruto → saída ----------
-SEGS = [(0.25, 3.88, 0.30), (9.72, 34.18, VSTART), (37.48, 61.20, VSTART + (34.18 - 9.72))]
+SEGS = [(0.0, 61.3, 0.0)]   # sem cortes: tempo do bruto = tempo final
 def out(t):
     for a, b, o in SEGS:
         if a - 0.05 <= t < b - 0.01:
@@ -82,29 +82,32 @@ CASA = f'''<svg viewBox="0 0 220 200" width="190" height="173"><path d="M20 95L1
 def label(t): return f'<div class="lab">{t}</div>'
 
 # Cenas da parte de cima: (id, entra, sai, html, [animações extra (seletor, tempo)])
+KEY_INK = KEY_SVG.replace(AREIA, TINTA)
 SCENES = [
-    ("s1", VSTART, 11.66, f'''<div class="row">{RECIBO}<div class="col">{label("Recibo de aluguel")}
+    ("s0", 3.90, 9.78, f'''<div class="center">{KEY_INK}{label("O que quase ninguém diz")}
+        <div class="big">Esperar juntar tudo pode te deixar no aluguel <span class="hl">para sempre</span></div></div>''', []),
+    ("s1", 9.78, 16.78, f'''<div class="row">{RECIBO}<div class="col">{label("Recibo de aluguel")}
         <div class="big" id="s1a">Só compra casa quem tem o dinheiro todo?</div>
-        <div class="mid" id="s1b"><span class="hl">13 anos</span> no aluguel esperando juntar</div></div></div>''', [("#s1b", 8.28)]),
-    ("s2", 11.66, 15.02, f'''<div class="center">{label("Pagos em aluguel")}
+        <div class="mid" id="s1b"><span class="hl">13 anos</span> no aluguel esperando juntar</div></div></div>''', [("#s1b", 13.40)]),
+    ("s2", 16.78, 20.14, f'''<div class="center">{label("Pagos em aluguel")}
         <div class="num"><span class="hl">65.000 €</span></div><div class="mid soft">em cerca de 13 anos</div></div>''', []),
-    ("s3", 15.02, 23.86, f'''<div class="row">{CASA}<div class="col">{label("Financiamento")}
+    ("s3", 20.14, 28.98, f'''<div class="row">{CASA}<div class="col">{label("Financiamento")}
         <div class="big">Normalmente, o banco financia até <span class="hl">80%</span></div>
-        <div class="mid" id="s3b">Você precisa da parte que falta: entrada e gastos</div></div></div>''', [("#s3b", 20.50)]),
-    ("s4", 23.86, 30.56, f'''<div class="ex">{label("Exemplo")}
+        <div class="mid" id="s3b">Você precisa da parte que falta: entrada e gastos</div></div></div>''', [("#s3b", 25.62)]),
+    ("s4", 28.98, 38.98, f'''<div class="ex">{label("Exemplo")}
         <div class="big">Imóvel de 200.000 €</div>
-        <div class="bar" id="s4bar"><div class="fin" id="s4fin"><span>80%</span></div><div class="ent" id="s4ent"><span>20%</span></div></div>
+        <div class="bar" id="s4bar"><div class="fin" id="s4fin"><span>80%</span></div><div class="ent" id="s4ent" data-layout-allow-occlusion><span data-layout-allow-occlusion>20%</span></div></div>
         <div class="legend"><div id="s4l1"><b>Financiamento</b> 160.000 €</div><div id="s4l2" class="r"><b class="hl">Entrada 40.000 €</b></div></div>
-        <div class="note" id="s4n">Impostos e despesas da compra à parte</div></div>''', [("#s4l1", 26.78), ("#s4l2", 29.10), ("#s4n", 29.10)]),
-    ("s5", 30.56, 38.90, f'''<div class="center">{label("Além da entrada")}
+        <div class="note" id="s4n">Impostos e despesas da compra à parte</div></div>''', [("#s4l1", 34.20), ("#s4l2", 37.52), ("#s4n", 37.52)]),
+    ("s5", 38.98, 47.32, f'''<div class="center">{label("Além da entrada")}
         <div class="big">Reserve para <span class="hl">impostos e despesas</span></div>
-        <div class="mid soft" id="s5b">Variam conforme a região e se o imóvel é novo ou usado</div></div>''', [("#s5b", 34.66)]),
-    ("s6", 38.90, 42.88, f'''<div class="center">{label("O que era verdade")}
-        <div class="quote" id="s6b">«Não gastar o que você não tem.»</div></div>''', [("#s6b", 40.86)]),
-    ("s7", 42.88, 49.00, f'''<div class="center list">{label("Para quem serve")}
+        <div class="mid soft" id="s5b">Variam conforme a região e se o imóvel é novo ou usado</div></div>''', [("#s5b", 43.08)]),
+    ("s6", 47.32, 51.30, f'''<div class="center">{label("O que era verdade")}
+        <div class="quote" id="s6b">«Não gastar o que você não tem.»</div></div>''', [("#s6b", 49.28)]),
+    ("s7", 51.30, 57.42, f'''<div class="center list">{label("Para quem serve")}
         <div class="li"><span class="dot ok"></span>Renda estável e contas em dia</div>
-        <div class="li" id="s7b"><span class="dot no"></span>Não serve com dívida atrasada</div></div>''', [("#s7b", 46.28)]),
-    ("s8", 49.00, DUR, f'''<div class="center">
+        <div class="li" id="s7b"><span class="dot no"></span>Não serve com dívida atrasada</div></div>''', [("#s7b", 54.70)]),
+    ("s8", 57.42, DUR, f'''<div class="center">
         <div class="brand">Driele Hipotecas</div><div class="lab c">Bróker hipotecária independente</div>
         <div class="cta">Quer saber quanto pode financiar?<br>Envie <span class="hl">CASA</span> no privado.</div></div>''', []),
 ]
@@ -117,8 +120,8 @@ for sid, a, b, body, extra in SCENES:
     for sel, t in extra:
         sc_js.append(f'    tl.fromTo("{sel}", {{ opacity: 0, y: 8 }}, {{ opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }}, {t:.2f});')
 # barra 80/20 cresce quando ela fala «o 80%»
-sc_js.append('    tl.fromTo("#s4fin", { width: "0%" }, { width: "80%", duration: 1.0, ease: "power2.inOut" }, 26.78);')
-sc_js.append('    tl.fromTo("#s4ent", { width: "0%" }, { width: "20%", duration: 0.6, ease: "power2.out" }, 29.10);')
+sc_js.append('    tl.fromTo("#s4fin", { width: "0%" }, { width: "80%", duration: 1.0, ease: "power2.inOut" }, 31.90);')
+sc_js.append('    tl.fromTo("#s4ent", { width: "0%" }, { width: "20%", duration: 0.6, ease: "power2.out" }, 37.52);')
 
 top = f"""<template>
   <style>{FONTS}
@@ -196,16 +199,17 @@ open("index.html", "w").write(f"""<!doctype html>
       #frame {{ position: absolute; left: 0; top: {SPLIT}px; width: {W}px; height: {H - SPLIT}px; overflow: hidden; }}
       #footage {{ position: absolute; left: 0; top: -500px; width: {W}px; height: {H}px; object-fit: cover; }}
       #rule {{ position: absolute; left: 80px; right: 150px; top: {SPLIT - 1}px; height: 1px; background: {PEDRA}; }}
-      #intro {{ position: absolute; inset: 0; background: {TINTA}; display: flex; flex-direction: column; align-items: center; justify-content: center; }}
-      #hook {{ font-family: 'Instrument Serif'; font-size: 84px; line-height: 1.04; letter-spacing: -0.02em; color: {AREIA};
-               text-align: center; padding: 0 150px 0 80px; margin-top: 34px; }}
-      #hook .hl {{ color: #C99A73; font-style: italic; }}
+      #intro {{ position: absolute; inset: 0; }}
+      #film {{ position: absolute; left: 0; top: 0; width: {W}px; height: {H}px; object-fit: cover; }}
+      #hook {{ position: absolute; left: 80px; right: 150px; top: 1190px; font-family: 'Instrument Serif'; font-size: 76px; line-height: 1.04;
+               letter-spacing: -0.02em; color: #fff; text-align: center; }}
+      #hook .hl {{ font-style: italic; }}
     </style>
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{DUR}" data-width="{W}" data-height="{H}">
       <div id="frame">
-        <video id="footage" class="clip" src="assets/footage.mp4" data-start="{VSTART}" data-duration="{DUR - VSTART:.2f}" data-track-index="0" muted playsinline></video>
+        <video id="footage" class="clip" src="assets/footage.mp4" data-start="0" data-duration="{DUR}" data-track-index="0" muted playsinline></video>
       </div>
       <div id="rule"></div>
       <audio id="mix" class="clip" src="assets/mix.wav" data-start="0" data-duration="{DUR}" data-track-index="1" data-volume="1"></audio>
@@ -214,15 +218,15 @@ open("index.html", "w").write(f"""<!doctype html>
       <div id="caps" data-composition-id="caps" data-composition-src="compositions/caps.html" data-start="0" data-duration="{DUR}"
            data-track-index="3" data-track-kind="captions" data-width="{W}" data-height="{H}" style="z-index:4"></div>
       <div id="intro" style="z-index:6">
-        <div id="key">{KEY_SVG}</div>
+        <video id="film" class="clip" src="assets/film.mp4" data-start="0" data-duration="4.6" data-track-index="5" muted playsinline></video>
         <div id="hook">Esperar juntar tudo pode te deixar no aluguel <span class="hl">para sempre.</span></div>
       </div>
     </div>
     <script>
       const tl = gsap.timeline({{ paused: true }});
-      tl.fromTo("#key", {{ opacity: 0 }}, {{ opacity: 0.9, duration: 0.8, ease: "sine.out" }}, 0.15);
       tl.fromTo("#hook", {{ opacity: 0, y: 12 }}, {{ opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }}, 0.30);
-      tl.to("#intro", {{ opacity: 0, duration: 0.6, ease: "sine.inOut" }}, 4.15);
+      tl.to("#hook", {{ opacity: 0, duration: 0.3 }}, 3.70);
+      tl.to("#intro", {{ opacity: 0, duration: 0.3, ease: "sine.inOut" }}, 3.88);
       window.__timelines["main"] = tl;
     </script>
   </body>

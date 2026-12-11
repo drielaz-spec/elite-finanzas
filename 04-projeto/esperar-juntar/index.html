@@ -15,34 +15,34 @@
       #frame { position: absolute; left: 0; top: 640px; width: 1080px; height: 1280px; overflow: hidden; }
       #footage { position: absolute; left: 0; top: -500px; width: 1080px; height: 1920px; object-fit: cover; }
       #rule { position: absolute; left: 80px; right: 150px; top: 639px; height: 1px; background: #D9CFC3; }
-      #intro { position: absolute; inset: 0; background: #1E1B18; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-      #hook { font-family: 'Instrument Serif'; font-size: 84px; line-height: 1.04; letter-spacing: -0.02em; color: #F4EFE8;
-               text-align: center; padding: 0 150px 0 80px; margin-top: 34px; }
-      #hook .hl { color: #C99A73; font-style: italic; }
+      #intro { position: absolute; inset: 0; }
+      #film { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      #hook { position: absolute; left: 80px; right: 150px; top: 1190px; font-family: 'Instrument Serif'; font-size: 76px; line-height: 1.04;
+               letter-spacing: -0.02em; color: #fff; text-align: center; }
+      #hook .hl { font-style: italic; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="52.83" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="61.2" data-width="1080" data-height="1920">
       <div id="frame">
-        <video id="footage" class="clip" src="assets/footage.mp4" data-start="4.6" data-duration="48.23" data-track-index="0" muted playsinline></video>
+        <video id="footage" class="clip" src="assets/footage.mp4" data-start="0" data-duration="61.2" data-track-index="0" muted playsinline></video>
       </div>
       <div id="rule"></div>
-      <audio id="mix" class="clip" src="assets/mix.wav" data-start="0" data-duration="52.83" data-track-index="1" data-volume="1"></audio>
-      <div id="top" data-composition-id="top" data-composition-src="compositions/top.html" data-start="0" data-duration="52.83"
+      <audio id="mix" class="clip" src="assets/mix.wav" data-start="0" data-duration="61.2" data-track-index="1" data-volume="1"></audio>
+      <div id="top" data-composition-id="top" data-composition-src="compositions/top.html" data-start="0" data-duration="61.2"
            data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
-      <div id="caps" data-composition-id="caps" data-composition-src="compositions/caps.html" data-start="0" data-duration="52.83"
+      <div id="caps" data-composition-id="caps" data-composition-src="compositions/caps.html" data-start="0" data-duration="61.2"
            data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:4"></div>
       <div id="intro" style="z-index:6">
-        <div id="key"><svg viewBox="0 0 200 90" width="200" height="90"><circle cx="40" cy="45" r="26" fill="none" stroke="#F4EFE8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="40" cy="45" r="8" fill="none" stroke="#F4EFE8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 45H186M150 45v18M170 45v14" fill="none" stroke="#F4EFE8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <video id="film" class="clip" src="assets/film.mp4" data-start="0" data-duration="4.6" data-track-index="5" muted playsinline></video>
         <div id="hook">Esperar juntar tudo pode te deixar no aluguel <span class="hl">para sempre.</span></div>
       </div>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#key", { opacity: 0 }, { opacity: 0.9, duration: 0.8, ease: "sine.out" }, 0.15);
       tl.fromTo("#hook", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 0.30);
-      tl.to("#intro", { opacity: 0, duration: 0.6, ease: "sine.inOut" }, 4.15);
+      tl.to("#hook", { opacity: 0, duration: 0.3 }, 3.70);
+      tl.to("#intro", { opacity: 0, duration: 0.3, ease: "sine.inOut" }, 3.88);
       window.__timelines["main"] = tl;
     </script>
   </body>
