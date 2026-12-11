@@ -1,0 +1,94 @@
+<template>
+  <style>
+@font-face { font-family: 'Instrument Serif'; src: url('assets/fonts/instrumentserif-400-normal.woff2') format('woff2'); font-style: normal; }
+@font-face { font-family: 'Instrument Serif'; src: url('assets/fonts/instrumentserif-400-italic.woff2') format('woff2'); font-style: italic; }
+@font-face { font-family: 'Inter'; src: url('assets/fonts/inter-var.woff2') format('woff2'); font-weight: 100 900; }
+
+    #root { position: absolute; inset: 0; }
+    .scene { position: absolute; left: 80px; right: 150px; top: 262px; height: 360px; opacity: 0; color: #1E1B18;
+              display: flex; align-items: center; justify-content: center; }
+    .row { display: flex; align-items: center; gap: 34px; width: 100%; }
+    .col { flex: 1; }
+    .center { text-align: center; width: 100%; }
+    .lab { font-family: 'Inter'; font-weight: 500; font-size: 22px; letter-spacing: .16em; text-transform: uppercase; color: #6B635B; margin-bottom: 12px; }
+    .lab.c { margin-top: 8px; }
+    .big { font-family: 'Instrument Serif'; font-size: 58px; line-height: 1.02; letter-spacing: -0.02em; }
+    .mid { font-family: 'Inter'; font-weight: 500; font-size: 32px; line-height: 1.25; margin-top: 14px; }
+    .soft { color: #6B635B; }
+    .num { font-family: 'Instrument Serif'; font-style: italic; font-size: 150px; line-height: 1; letter-spacing: -0.02em; }
+    .hl { color: #8A5C3A; }
+    .ex { width: 100%; }
+    .ex .big { font-size: 54px; }
+    .bar { display: flex; height: 58px; margin-top: 20px; border-radius: 10px; overflow: hidden; background: #FBF8F3; }
+    .fin { overflow: hidden; background: #D9CFC3; display: flex; align-items: center; padding-left: 16px; }
+    .ent { overflow: hidden; background: #8A5C3A; display: flex; align-items: center; justify-content: center; color: #FBF8F3; }
+    .bar span { font-family: 'Inter'; font-weight: 600; font-size: 26px; white-space: nowrap; }
+    .legend { display: flex; justify-content: space-between; margin-top: 12px; font-family: 'Inter'; font-size: 28px; }
+    .legend b { font-weight: 600; }
+    .note { font-family: 'Inter'; font-size: 24px; color: #6B635B; margin-top: 12px; }
+    .quote { font-family: 'Instrument Serif'; font-style: italic; font-size: 72px; line-height: 1.05; letter-spacing: -0.02em; }
+    .list .li { font-family: 'Inter'; font-weight: 500; font-size: 36px; margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 16px; }
+    .dot { width: 16px; height: 16px; border-radius: 50%; flex: none; }
+    .dot.ok { background: #1E1B18; }
+    .dot.no { background: none; border: 3px solid #1E1B18; width: 18px; height: 18px; }
+    .brand { font-family: 'Instrument Serif'; font-size: 84px; line-height: 1; letter-spacing: -0.025em; }
+    .cta { font-family: 'Inter'; font-weight: 500; font-size: 32px; line-height: 1.3; margin-top: 22px; }
+  </style>
+  <div id="root" data-composition-id="top" data-width="1080" data-height="1920">
+    <div id="s1" class="scene"><div class="row"><svg viewBox="0 0 200 260" width="170" height="221"><path d="M20 10h160v230l-20-12-20 12-20-12-20 12-20-12-20 12-20-12-20 12z" fill="none" stroke="#1E1B18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M45 50h110M45 80h80M45 110h95M45 140h60" fill="none" stroke="#1E1B18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 190h50" fill="none" stroke="#1E1B18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 182h35v20h-35z" fill="none" stroke="#1E1B18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="col"><div class="lab">Recibo de aluguel</div>
+        <div class="big" id="s1a">Só compra casa quem tem o dinheiro todo?</div>
+        <div class="mid" id="s1b"><span class="hl">13 anos</span> no aluguel esperando juntar</div></div></div></div>
+    <div id="s2" class="scene"><div class="center"><div class="lab">Pagos em aluguel</div>
+        <div class="num"><span class="hl">65.000 €</span></div><div class="mid soft">em cerca de 13 anos</div></div></div>
+    <div id="s3" class="scene"><div class="row"><svg viewBox="0 0 220 200" width="190" height="173"><path d="M20 95L110 20l90 75" fill="none" stroke="#1E1B18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 80v105h140V80" fill="none" stroke="#1E1B18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M92 185v-55h36v55" fill="none" stroke="#1E1B18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 105h22v22H60zM138 105h22v22h-22z" fill="none" stroke="#1E1B18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 45V22h18v38" fill="none" stroke="#1E1B18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="col"><div class="lab">Financiamento</div>
+        <div class="big">Normalmente, o banco financia até <span class="hl">80%</span></div>
+        <div class="mid" id="s3b">Você precisa da parte que falta: entrada e gastos</div></div></div></div>
+    <div id="s4" class="scene"><div class="ex"><div class="lab">Exemplo</div>
+        <div class="big">Imóvel de 200.000 €</div>
+        <div class="bar" id="s4bar"><div class="fin" id="s4fin"><span>80%</span></div><div class="ent" id="s4ent"><span>20%</span></div></div>
+        <div class="legend"><div id="s4l1"><b>Financiamento</b> 160.000 €</div><div id="s4l2" class="r"><b class="hl">Entrada 40.000 €</b></div></div>
+        <div class="note" id="s4n">Impostos e despesas da compra à parte</div></div></div>
+    <div id="s5" class="scene"><div class="center"><div class="lab">Além da entrada</div>
+        <div class="big">Reserve para <span class="hl">impostos e despesas</span></div>
+        <div class="mid soft" id="s5b">Variam conforme a região e se o imóvel é novo ou usado</div></div></div>
+    <div id="s6" class="scene"><div class="center"><div class="lab">O que era verdade</div>
+        <div class="quote" id="s6b">«Não gastar o que você não tem.»</div></div></div>
+    <div id="s7" class="scene"><div class="center list"><div class="lab">Para quem serve</div>
+        <div class="li"><span class="dot ok"></span>Renda estável e contas em dia</div>
+        <div class="li" id="s7b"><span class="dot no"></span>Não serve com dívida atrasada</div></div></div>
+    <div id="s8" class="scene"><div class="center">
+        <div class="brand">Driele Hipotecas</div><div class="lab c">Bróker hipotecária independente</div>
+        <div class="cta">Quer saber quanto pode financiar?<br>Envie <span class="hl">CASA</span> no privado.</div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 4.65);
+    tl.to("#s1", { opacity: 0, duration: 0.4, ease: "power1.in" }, 11.26);
+    tl.fromTo("#s1b", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 8.28);
+    tl.fromTo("#s2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 11.71);
+    tl.to("#s2", { opacity: 0, duration: 0.4, ease: "power1.in" }, 14.62);
+    tl.fromTo("#s3", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 15.07);
+    tl.to("#s3", { opacity: 0, duration: 0.4, ease: "power1.in" }, 23.46);
+    tl.fromTo("#s3b", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 20.50);
+    tl.fromTo("#s4", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 23.91);
+    tl.to("#s4", { opacity: 0, duration: 0.4, ease: "power1.in" }, 30.16);
+    tl.fromTo("#s4l1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 26.78);
+    tl.fromTo("#s4l2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 29.10);
+    tl.fromTo("#s4n", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 29.10);
+    tl.fromTo("#s5", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 30.61);
+    tl.to("#s5", { opacity: 0, duration: 0.4, ease: "power1.in" }, 38.50);
+    tl.fromTo("#s5b", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 34.66);
+    tl.fromTo("#s6", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 38.95);
+    tl.to("#s6", { opacity: 0, duration: 0.4, ease: "power1.in" }, 42.48);
+    tl.fromTo("#s6b", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 40.86);
+    tl.fromTo("#s7", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 42.93);
+    tl.to("#s7", { opacity: 0, duration: 0.4, ease: "power1.in" }, 48.60);
+    tl.fromTo("#s7b", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 46.28);
+    tl.fromTo("#s8", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 49.05);
+    tl.fromTo("#s4fin", { width: "0%" }, { width: "80%", duration: 1.0, ease: "power2.inOut" }, 26.78);
+    tl.fromTo("#s4ent", { width: "0%" }, { width: "20%", duration: 0.6, ease: "power2.out" }, 29.10);
+    window.__timelines["top"] = tl;
+  </script>
+</template>
