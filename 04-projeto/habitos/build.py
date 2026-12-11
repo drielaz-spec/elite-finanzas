@@ -65,7 +65,7 @@ for k, p in enumerate(P):
         nxt = next(x for x in P[k + 1:] if x["kind"] == "a")
         ans[p["i"]] = nxt
 
-SLOT, GAP, ROW0, ROWH = 70, 14, 336, 80
+SLOT, GAP, ROW0, ROWH = 72, 12, 340, 82
 count = [0, 0, 0]
 slots = {}
 for i in range(1, 13):
@@ -80,7 +80,7 @@ CX = (L + R) / 2
 
 # ---------- legendas (transcrição das duas vozes juntas) ----------
 d = json.load(open("assets/transcript-voices.json"))
-FIXW = json.load(open("assets/caption-fixes.json"))     # correções do Whisper (palavras que ela realmente disse)
+FIXES = json.load(open("assets/caption-fixes.json"))    # correções do Whisper (o que foi realmente dito)
 def speaker(t):
     for p in P:
         if p["out"] - 0.05 <= t < p["out"] + p["dur"]:
@@ -92,8 +92,13 @@ for s in d["segments"]:
         t = w["word"].strip()
         if not t:
             continue
-        t = FIXW.get(t, t)
         words.append([t, w["start"], w["end"], w is s["words"][-1], speaker((w["start"] + w["end"]) / 2)])
+for old, new in FIXES:
+    for k in range(len(words) - len(old) + 1):
+        if [w[0] for w in words[k:k + len(old)]] == old:
+            for j, n in enumerate(new):
+                words[k + j][0] = n
+words = [w for w in words if w[0]]
 KEY = re.compile(r"^(ajuda|atrapalha|depende|aten[çc][ãa]o|200|150|mil|poupan[çc]a|d[íi]vidas|extrato|coluna)", re.I)
 groups, cur = [], []
 for k, w in enumerate(words):
@@ -138,7 +143,7 @@ for i in range(1, 13):
     cards.append(f'<div class="card" id="k{i}"><div class="kdisc" id="kd{i}">{svg(ic, 58)}</div>'
                  f'<div class="kt">{html.escape(phrase)}</div></div>')
     # ícone que voa para a coluna (posição final = slot)
-    icons.append(f'<div class="slot" id="s{i}" style="left:{sx:.1f}px;top:{sy}px">{svg(ic, 40)}</div>')
+    icons.append(f'<div class="slot" id="s{i}" style="left:{sx:.1f}px;top:{sy}px">{svg(ic, 44)}</div>')
     js.append(f'tl.fromTo("#k{i}", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }}, {t_in:.2f});')
     # o ícone sai do disco do card (centro) e vai para o slot
     kd_x = CX - 34 - 0                       # aproximado; o card é centrado, o disco fica à esquerda do texto
@@ -158,7 +163,7 @@ js.insert(0, 'tl.fromTo(".vline", { scaleY: 0 }, { scaleY: 1, duration: 0.6, eas
 
 # fechamento / CTA
 cta_t = P[-1]["out"] + 0.6
-cta = (f'<div class="card cta" id="cta"><div class="kt">Comenta <span class="acc">EXTRATO</span> e diz em qual coluna cai o seu mês</div></div>')
+cta = (f'<div class="card cta" id="cta"><div class="kt">Comenta <span class="acc">EXTRATO</span><br>e diz em qual coluna cai o seu mês</div></div>')
 js.append(f'tl.fromTo("#cta", {{ opacity: 0, y: 14 }}, {{ opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }}, {cta_t:.2f});')
 
 css = f"""
@@ -167,8 +172,8 @@ css = f"""
 html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: {AREIA}; }}
 #root {{ position: relative; width: {W}px; height: {H}px; overflow: hidden; background: {AREIA}; }}
 #footage {{ position: absolute; inset: 0; width: {W}px; height: {H}px; object-fit: cover; }}
-.colh {{ position: absolute; top: 268px; text-align: center; font-family: 'Inter'; font-weight: 500; font-size: 25px;
-        letter-spacing: 0.14em; color: {TINTA}; text-transform: uppercase; }}
+.colh {{ position: absolute; top: 268px; text-align: center; font-family: 'Inter'; font-weight: 500; font-size: 28px; white-space: nowrap;
+        letter-spacing: 0.04em; color: {TINTA}; text-transform: uppercase; }}
 .ul {{ width: 64px; height: 3px; background: {CARAMELO}; margin: 12px auto 0; transform: scaleX(0); }}
 .vline {{ position: absolute; top: 262px; width: 2px; height: 318px; background: {CINZA}; opacity: 0.55; transform-origin: top; }}
 .slot {{ position: absolute; width: {SLOT}px; height: {SLOT}px; border-radius: 50%; background: {LINHO};
@@ -179,9 +184,9 @@ html, body {{ width: {W}px; height: {H}px; overflow: hidden; background: {AREIA}
           display: flex; align-items: center; justify-content: center; flex: none; }}
 .kt {{ font-family: 'Instrument Serif'; font-size: 58px; line-height: 1.02; color: {TINTA}; background: {LINHO};
        padding: 8px 22px 12px; border-radius: 14px; max-width: 700px; }}
-.cta .kt {{ font-size: 50px; text-align: center; max-width: 820px; }}
+.cta .kt {{ font-size: 48px; text-align: center; max-width: 820px; }}
 .acc {{ color: {CARAMELO}; }}
-.cap {{ position: absolute; top: 1262px; left: {L}px; width: {R - L}px; text-align: center; opacity: 0; }}
+.cap {{ position: absolute; top: 1330px; left: {L}px; width: {R - L}px; text-align: center; opacity: 0; }}
 .cap span {{ display: inline-block; font-family: 'Inter'; font-weight: 600; font-size: 46px; line-height: 1.25;
              padding: 4px 10px; margin: 0 -2px; }}
 .cap.ela span {{ background: {LINHO}; color: {TINTA}; }}
