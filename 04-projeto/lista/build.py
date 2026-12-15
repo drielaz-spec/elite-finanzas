@@ -1,6 +1,6 @@
 import json, html
 cl=json.load(open("edl.json")); DUR=round(sum(c['dur'] for c in cl),4)
-T={c['item']:c['at'] for c in cl if c['item']}
+T={int(k):v for k,v in json.load(open('items.json')).items()}
 ITEMS=["Carro financiado? Cuidado","Novo aluguel? Faça contas","Primeiro o patrimônio","O aluguel pode virar plano",
 "Declare a renda real","Sem 20%? Há alternativas","1º imóvel ≠ dos sonhos","40 m² já é um começo",
 "Perfeito não existe","Prestação = patrimônio","Simulação ≠ aprovação","Comprove a sua renda",

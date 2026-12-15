@@ -1,37 +1,33 @@
+# Só corta silêncios: mantém TODAS as falas (inclusive repetições), sem sobreposição.
 import json, subprocess, re
-B="/home/user/elite-finanzas/01-bruto/lista"
-d=json.load(open(f"{B}/audio16k.json"))
-# segment starts to keep, with list item number (0 = continuation / CTA)
-KEEP=[(0.00,1),(4.80,2),(7.50,0),(15.08,3),(18.66,4),(24.54,5),(29.62,0),(32.34,6),(40.00,0),
-      (55.04,7),(76.80,0),(90.84,8),(110.90,0),(122.32,9),(135.12,0),(138.18,0),(150.34,10),
-      (168.60,11),(175.02,0),(198.20,12),(213.86,13),(264.38,14),(272.52,0),(277.96,0),(300.38,15),
-      (327.18,-1),(328.02,0),(329.26,0),(338.14,0),(355.60,0)]
-seg={round(s['start'],2):s for s in d['segments']}
-out=subprocess.run(["ffmpeg","-i",f"{B}/audio16k.wav","-af","silencedetect=n=-42dB:d=0.28","-f","null","-"],capture_output=True,text=True).stderr
+B="/home/user/elite-finanzas/01-bruto/lista"; TOTAL=358.58
+out=subprocess.run(["ffmpeg","-i",f"{B}/audio16k.wav","-af","silencedetect=n=-42dB:d=0.35","-f","null","-"],capture_output=True,text=True).stderr
 st=[float(x) for x in re.findall(r"silence_start: ([\d.]+)",out)]; en=[float(x) for x in re.findall(r"silence_end: ([\d.]+)",out)]
-sil=list(zip(st,en))
-PAD_IN,PAD_OUT=0.08,0.14
-clips=[]
-for t,item in KEEP:
-    s=seg[t]; a,b=s['words'][0]['start'],s['words'][-1]['end']
-    # speech runs inside [a,b]
-    runs=[]; cur=a
-    for s0,s1 in sil:
-        if s1<=a or s0>=b: continue
-        if s0>cur: runs.append([cur,s0])
-        cur=max(cur,s1)
-    if cur<b: runs.append([cur,b])
-    runs=[[max(a,x-PAD_IN),min(b+0.25,y+PAD_OUT)] for x,y in runs if y-x>0.06]
-    merged=[]
-    for r in runs:
-        if merged and r[0]-merged[-1][1]<0.15: merged[-1][1]=r[1]
-        else: merged.append(r)
-    for k,(x,y) in enumerate(merged):
-        clips.append(dict(src=round(x,3),dur=round(round((y-x)*30)/30,4),item=item if k==0 else 0,seg=t))
-clips=[c for c in clips if c['src'] not in (156.069,339.146)]  # respiração/ruído
-tl=0
-for c in clips: c['at']=round(tl,4); tl+=c['dur']
+if len(en)<len(st): en.append(TOTAL)
+speech=[]; cur=0.0
+for s0,s1 in zip(st,en):
+    if s0>cur: speech.append([cur,s0])
+    cur=s1
+if cur<TOTAL: speech.append([cur,TOTAL])
+PAD_IN,PAD_OUT=0.10,0.18
+r=[[max(0,a-PAD_IN),min(TOTAL,b+PAD_OUT)] for a,b in speech if b-a>0.12]
+m=[]
+for a,b in r:
+    if m and a<=m[-1][1]+0.05: m[-1][1]=max(m[-1][1],b)   # funde: nunca sobrepõe
+    else: m.append([a,b])
+clips=[]; tl=0
+for a,b in m:
+    d=round(round((b-a)*30)/30,4)
+    if d<0.2: continue
+    clips.append(dict(src=round(a,3),dur=d,at=round(tl,4))); tl+=d
+# itens: primeira vez que ela diz cada dica (tempo no bruto)
+ITEM_SRC={1:0.0,2:4.80,3:11.46,4:18.66,5:24.54,6:32.34,7:55.04,8:90.84,9:122.32,10:150.34,11:168.60,
+          12:198.20,13:213.86,14:228.10,15:288.06,-1:324.48}
+def tmap(t):
+    for c in clips:
+        if t<c['src']+c['dur']: return round(c['at']+max(0,t-c['src']),3)
+    return round(tl,3)
 json.dump(clips,open("edl.json","w"),indent=0)
-print(len(clips),"clips",round(tl,2),"s")
-for c in clips:
-    if c['item']: print(c['item'],c['at'])
+json.dump({str(k):tmap(v) for k,v in ITEM_SRC.items()},open("items.json","w"),indent=0)
+print(len(clips),"clips",round(tl,2),"s"); print(json.load(open("items.json")))
+for i in range(1,len(clips)): assert clips[i]['src']>=clips[i-1]['src']+clips[i-1]['dur']-0.001
