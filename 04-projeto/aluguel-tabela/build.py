@@ -26,12 +26,14 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #F4EF
 .st {{ -webkit-text-stroke: 9px #1E1B18; paint-order: stroke fill; }}
 #title {{ position: absolute; top: 262px; left: 80px; width: 850px; text-align: center; opacity: 0;
           font-family: 'Inter'; font-weight: 800; font-size: 56px; line-height: 1.13; color: #FBF8F3; }}
-#title em {{ font-style: normal; color: #D9CFC3; }}
+#title em {{ font-style: normal; color: #E5483A; }}
+#title em.g {{ color: #43C463; }}
 #card {{ position: absolute; top: 560px; left: 60px; width: 900px; opacity: 0; }}
 .hdr {{ display: flex; margin-bottom: 14px; }}
 .hd {{ width: 50%; text-align: center; font-family: 'Inter'; font-weight: 700; font-size: 30px; color: #FBF8F3; line-height: 1.2; }}
 .hd b {{ display: block; font-family: 'Inter'; font-weight: 900; font-size: 68px; line-height: 1.1; color: #FBF8F3; }}
-.hd.c2 b {{ color: #8A5C3A; -webkit-text-stroke: 9px #FBF8F3; }}
+.hd b {{ color: #E5483A; }}
+.hd.c2 b {{ color: #43C463; }}
 .row {{ display: flex; opacity: 0; }}
 .row span {{ width: 50%; text-align: center; font-family: 'Inter'; font-weight: 800; font-size: 68px; line-height: 1.16; color: #FBF8F3; }}
 #foot {{ margin-top: 20px; font-family: 'Inter'; font-weight: 600; font-size: 26px; line-height: 1.4; color: #FBF8F3; text-align: center; opacity: 0;
@@ -44,7 +46,7 @@ html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #F4EF
   <video id="footage" class="clip" src="assets/footage.mp4" data-start="0" data-duration="{DUR}" data-track-index="0" muted playsinline></video>
   <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="{DUR}" data-track-index="1"></audio>
   <div id="dim" class="clip" data-start="0" data-duration="{DUR}" data-track-index="5"></div>
-  <div id="title" class="clip st" data-start="0" data-duration="{DUR}" data-track-index="2">Se você paga este <em>aluguel</em> na Espanha, veja que <em>casa</em> poderia comprar com uma prestação parecida…</div>
+  <div id="title" class="clip st" data-start="0" data-duration="{DUR}" data-track-index="2">Se você paga este <em>aluguel</em> na Espanha, veja que <em class="g">casa</em> poderia comprar com uma prestação parecida…</div>
   <div id="card" class="clip" data-start="0" data-duration="{DUR}" data-track-index="3">
     <div class="hdr"><div class="hd st"><b>Aluguel</b>por mês</div><div class="hd c2 st"><b>Casa própria</b>valor de compra</div></div>
     {rows}
