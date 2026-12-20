@@ -9,36 +9,35 @@
 html, body { width: 1080px; height: 1920px; overflow: hidden; background: #F4EFE8; }
 #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #F4EFE8; }
 #footage { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+#dim { position: absolute; inset: 0; background: rgba(30,27,24,0.30); }
+.st { -webkit-text-stroke: 9px #1E1B18; paint-order: stroke fill; }
 #title { position: absolute; top: 262px; left: 80px; width: 850px; text-align: center; opacity: 0;
-          font-family: 'Instrument Serif'; font-size: 60px; line-height: 1.12; color: #1E1B18; }
-#title span { background: #FBF8F3; padding: 2px 20px 8px; border-radius: 14px;
-               -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-#card { position: absolute; top: 560px; left: 80px; width: 850px; background: #FBF8F3; border-radius: 28px;
-         padding: 36px 44px 30px; opacity: 0; }
-.hdr { display: flex; justify-content: space-between; border-bottom: 2px solid #D9CFC3; padding-bottom: 16px; margin-bottom: 10px; }
-.hd { width: 50%; font-family: 'Inter'; font-weight: 500; font-size: 26px; color: #6B635B; line-height: 1.25; }
-.hd b { display: block; font-family: 'Instrument Serif'; font-weight: 400; font-size: 52px; color: #1E1B18; }
-.hd.c2 { text-align: right; } .hd.c2 b { color: #8A5C3A; }
-.row { display: flex; justify-content: space-between; opacity: 0; padding: 4px 0; border-bottom: 1px solid #EDE6DC; }
-.row span { font-family: 'Instrument Serif'; font-style: italic; font-size: 58px; line-height: 1.12; color: #1E1B18; }
-.row .r { color: #8A5C3A; }
-#foot { margin-top: 18px; font-family: 'Inter'; font-weight: 500; font-size: 25px; line-height: 1.4; color: #6B635B; text-align: center; opacity: 0; }
-#cta { position: absolute; top: 1500px; left: 80px; width: 850px; text-align: center; opacity: 0;
-        font-family: 'Inter'; font-weight: 600; font-size: 34px; line-height: 1.3; color: #1E1B18; }
-#cta span { background: #FBF8F3; padding: 6px 18px 8px; border-radius: 12px;
-             -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+          font-family: 'Inter'; font-weight: 800; font-size: 56px; line-height: 1.13; color: #FBF8F3; }
+#title em { font-style: normal; color: #D9CFC3; }
+#card { position: absolute; top: 560px; left: 60px; width: 900px; opacity: 0; }
+.hdr { display: flex; margin-bottom: 14px; }
+.hd { width: 50%; text-align: center; font-family: 'Inter'; font-weight: 700; font-size: 30px; color: #FBF8F3; line-height: 1.2; }
+.hd b { display: block; font-family: 'Inter'; font-weight: 900; font-size: 68px; line-height: 1.1; color: #FBF8F3; }
+.hd.c2 b { color: #8A5C3A; -webkit-text-stroke: 9px #FBF8F3; }
+.row { display: flex; opacity: 0; }
+.row span { width: 50%; text-align: center; font-family: 'Inter'; font-weight: 800; font-size: 68px; line-height: 1.16; color: #FBF8F3; }
+#foot { margin-top: 20px; font-family: 'Inter'; font-weight: 600; font-size: 26px; line-height: 1.4; color: #FBF8F3; text-align: center; opacity: 0;
+         -webkit-text-stroke: 6px #1E1B18; paint-order: stroke fill; }
+#cta { position: absolute; top: 1440px; left: 80px; width: 850px; text-align: center; opacity: 0;
+        font-family: 'Inter'; font-weight: 800; font-size: 46px; line-height: 1.2; color: #FBF8F3; }
 </style></head>
 <body>
 <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="12">
   <video id="footage" class="clip" src="assets/footage.mp4" data-start="0" data-duration="12" data-track-index="0" muted playsinline></video>
   <audio id="mix" src="assets/mix.wav" data-start="0" data-duration="12" data-track-index="1"></audio>
-  <div id="title" class="clip" data-start="0" data-duration="12" data-track-index="2"><span>Se você paga este aluguel na Espanha, veja que casa poderia comprar com uma prestação parecida</span></div>
+  <div id="dim" class="clip" data-start="0" data-duration="12" data-track-index="5"></div>
+  <div id="title" class="clip st" data-start="0" data-duration="12" data-track-index="2">Se você paga este <em>aluguel</em> na Espanha, veja que <em>casa</em> poderia comprar com uma prestação parecida…</div>
   <div id="card" class="clip" data-start="0" data-duration="12" data-track-index="3">
-    <div class="hdr"><div class="hd"><b>Aluguel</b>por mês</div><div class="hd c2"><b>Casa própria</b>valor de compra</div></div>
-    <div class="row" id="r0"><span class="l">506 €</span><span class="r">150.000 €</span></div><div class="row" id="r1"><span class="l">675 €</span><span class="r">200.000 €</span></div><div class="row" id="r2"><span class="l">843 €</span><span class="r">250.000 €</span></div><div class="row" id="r3"><span class="l">1.012 €</span><span class="r">300.000 €</span></div><div class="row" id="r4"><span class="l">1.180 €</span><span class="r">350.000 €</span></div><div class="row" id="r5"><span class="l">1.349 €</span><span class="r">400.000 €</span></div><div class="row" id="r6"><span class="l">1.518 €</span><span class="r">450.000 €</span></div><div class="row" id="r7"><span class="l">1.686 €</span><span class="r">500.000 €</span></div>
+    <div class="hdr"><div class="hd st"><b>Aluguel</b>por mês</div><div class="hd c2 st"><b>Casa própria</b>valor de compra</div></div>
+    <div class="row st" id="r0"><span class="l">506 €</span><span class="r">150.000 €</span></div><div class="row st" id="r1"><span class="l">675 €</span><span class="r">200.000 €</span></div><div class="row st" id="r2"><span class="l">843 €</span><span class="r">250.000 €</span></div><div class="row st" id="r3"><span class="l">1.012 €</span><span class="r">300.000 €</span></div><div class="row st" id="r4"><span class="l">1.180 €</span><span class="r">350.000 €</span></div><div class="row st" id="r5"><span class="l">1.349 €</span><span class="r">400.000 €</span></div><div class="row st" id="r6"><span class="l">1.518 €</span><span class="r">450.000 €</span></div><div class="row st" id="r7"><span class="l">1.686 €</span><span class="r">500.000 €</span></div>
     <div id="foot">Hipoteca a 30 anos · 3% fixo · 80% de financiamento<br>Requer 20% de entrada + impostos e gastos, e aprovação do banco</div>
   </div>
-  <div id="cta" class="clip" data-start="0" data-duration="12" data-track-index="4"><span>Salve este vídeo e envie para quem paga aluguel e quer a casa própria</span></div>
+  <div id="cta" class="clip st" data-start="0" data-duration="12" data-track-index="4">Salve este vídeo e envie para quem paga aluguel e quer a casa própria!</div>
 </div>
 <script>
   window.__timelines = window.__timelines || {};
